@@ -13,7 +13,7 @@ Files are grouped by family, taken from each filename's leading token. No file h
 | [coverage-and-state/](coverage-and-state/) | 21 | coverage records, research state, ledgers and inventories |
 | [governance/](governance/) | 42 | governance records, clearances, adoption records and changelogs |
 | [handoffs/](handoffs/) | 10 | handoff records and dev records passed between agents |
-| [method-and-specs/](method-and-specs/) | 58 | method notes, specifications, templates, run sheets and assumptions |
+| [method-and-specs/](method-and-specs/) | 57 | method notes, specifications, templates, run sheets and assumptions |
 | [numbered-series/](numbered-series/) | 123 | the numbered document series, 00 to 26, including its lettered variants (04b, 05b, 05c and so on); the account-rules series and the simulation notes sit inside it |
 | [preregistrations/](preregistrations/) | 40 | preregistrations, slot registrations and pre-specifications, one per experiment round |
 | [registers/](registers/) | 55 | the strategy register waves and their hash registers |
@@ -187,7 +187,6 @@ Files are grouped by family, taken from each filename's leading token. No file h
 - `NOTE-FILL-CONVENTION-091a341c.md` — Note for the audit agent: the stop-fill convention and which published numbers it voids
 - `NOTE-SIMULATOR-RECONCILIATION-6a51ea8e.md` — Note: the two account simulators, reconciled on the same trade file
 - `PIPELINE_README-36fdad86.md` — Post-entry study: pipeline, provenance, how to re-run
-- `PROGRAMME-COMPLETE-CORRECTED-a0e5d1f8.md` — Next-stage research programme, corrected revision
 - `RUNPLAN_v1a_multiindex-36afe08a.md` — Run plan: grid idx_daily_v1a on new index panels
 - `RUNSHEET-0882f9fd.md` — USDJPY London ORB 90m / 16h — MT5 run sheet
 - `RUNSHEET-5c3e9ba1.md` — USDJPY London ORB 90m / 16h — MT5 run sheet

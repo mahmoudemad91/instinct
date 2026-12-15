@@ -1,3 +1,61 @@
+# Next-stage research programme, corrected revision
+
+> This file carries a change log at the top. The document body begins at "0. Approval gates and dependencies between the nine documents".
+
+# Change log
+
+**Revision corrected:** PROGRAMME-COMPLETE.md, 777 lines, sha256 9bcfb0f4a9ab2fecb0448b34b6b7a92faabcdec555ad36e07ce19c74fff94efb.
+**Basis of the review:** the independent review was conducted on an earlier 707-line revision that still called section 8 pending and used 0.32R throughout. That revision is superseded. Every correction below is an edit against the 777-line revision, verified by hash before editing. Nothing was rebuilt and no section was retyped.
+
+Every entry states what changed and why. No experiment was run in producing this revision; the only arithmetic is the configuration count and the Bonferroni values in entries 9 and 10, both computed over declared grids.
+
+---
+
+**Entry 0. Revision statement, added at the top of this log and in the document header.** The review read the superseded 707-line revision. The current document is the 777-line revision with section 0 and 0.325R. Recorded so that a later reader cannot mistake which artefact the review applies to.
+
+**Entry 1. Section 1.20 replaced with a reproducibility dependency record in rebuild order.** It was prose; a prose list cannot be followed by a reviewer rebuilding one figure and hides which artefacts are inputs and which are derived. The replacement is twelve numbered lines, each naming its dependencies and its purpose, ending with the external dependencies: Python 3, numpy, pandas, zoneinfo, no proprietary data, no licensed feed, no broker API, no compiled binary.
+
+**Entry 2. New section 1.3a, instrument-level data integrity, both known defects.** The GRXEUR half is evidenced from our own files: a 3065 to 16429 move on 15 June 2020, a 1.37 log jump, what it invalidates (every GRXEUR figure including the +1.05R Donchian artefact and the third-block range and channel rows) and what it does not (any pooled figure, since all exclude it). The 2023 half is now written as measured, with its provenance named: the figures come from the agent holding the minute panel, from freshly fetched vendor files, not from an older artefact. Bar counts by year, London days with a bar, the February to July hole deepest in April and July, the session split at 0.98 to 0.99 of normal for hours 00 to 10 against 0.51 to 0.63 for hours 11 to 23, the consequence that cells enter in the US session so the hole removes trades rather than degrading them (113 and 115 trades against roughly 195 to 200), and the check that the surviving days are not worse (+0.0561 over 155 clean days, between 2022's -0.0693 and 2024's +0.0823). The hedge that said the check would have to be run before the document asserts it is dropped, because the check exists and is on the record.
+
+**Entry 3. Section 1.13 rewritten as mathematics, and section 1.14 given an explicit limits block.** The derivation was prose. It is now bar(N) = Phi^-1(1 - 0.05/(2N)), with the inputs named (N counted from the declared grid, 5 percent two-sided, Bonferroni) and with the reproduction check stated: the formula gives 3.023 at N=20, 3.748 at 280, 4.170 at 1,643, 4.206 at 1,923 and 4.899 at 51,800, which are exactly the bars the programme used, so the derivation is now checked against its own outputs. Section 1.14 now states the gate's limits as limits, including that it cannot detect a shared misreading of the specification, and records how the two specification errors that survived it were caught (E1 by the two implementations disagreeing on a related rule, F6 by a session null producing a result the declared rule could not produce) and that in neither case was one implementation adjusted to match the other.
+
+**Entry 4. H1 second reading counted in the specification and in the configuration count.** It was a footnote; a reading that is run is a configuration. H1 is now six configurations, three lookbacks times two readings, and the reported cell is declared in advance as reading A at N=20.
+
+**Entry 5. H3 firing convention stated and counted.** The rule did not say whether the signal fires once per persistence run or on every bar past the threshold, so two correct implementations could disagree on the trade count. Declared: per-bar firing, with once-per-run implemented and reported as the second convention, six configurations, reported cell per-bar at K=6. Rationale for the default is stated: the engine allows overlaps and every other rule fires per bar.
+
+**Entry 6. H4 given pivot confirmation timing, impulse selection, tie-breaking and the mirrored depth formula.** As written, two programmers would have selected different impulses. Added: pivots confirmed and usable at p+2, the candidate pair rule with the window on the extreme bar, the largest-pair selection, the later-extreme tie-break at one tick, no fallback when no pair qualifies, and the short-side depth formula written out so that shallow means the same thing on both sides.
+
+**Entry 7. H5 given one aggregation and its blind spots.** The census now uses H1 bars, because an H4 bar spans four hours and cannot attribute a return to one of them, reports close-minus-open divided by the day's ATR with counts, and states what it cannot see: non-trading hours, hours under 50 observations, effects shorter than an hour, and anything conditional inside an hour.
+
+**Entry 8. 0.325R confirmed, not corrected.** The current revision already uses 0.325R throughout and names 0.32R once as the earlier rounded figure. Verified after editing: 18 occurrences of 0.325R and exactly one of 0.32R, in the sentence that identifies it as the rounded figure. No change was needed and none is claimed.
+
+**Entry 9. The confirmatory configuration count, computed.** H1 six, H2 three, H3 six, H4 nine, H5 zero because it is descriptive. Total 24, written into section 7.5 as a number rather than a range.
+
+**Entry 10. The multiple-testing threshold fixed before any experiment.** Section 7.5 now states the formula, the inputs and the result: bar(24) = 3.078. It also states the two failure modes separately, so that a hypothesis clearing significance but not 0.325R is reported as having failed the programme, and one clearing 0.325R but not 3.078 is reported as undetermined rather than as a pass.
+
+**Entry 11. The matched-null randomisation fully defined.** Section 7.4 now specifies: what is held fixed (direction, stop distance, target distance, expiry, cost) and what is randomised (the entry bar, drawn from the same instrument, calendar month and hour-of-day bucket, excluding bars inside the real trade's holding period), the widening rule when fewer than 10 eligible bars exist, the replicate count of 1,000, seed 20261215, the statistic compared (mean R) and the comparison point (the 95th percentile, not the mean), plus the date-shift null with its offset range and the same seed.
+
+**Entry 12. The monthly block bootstrap fully defined.** Section 7.6 now specifies: blocks are calendar months including empty ones, one replicate draws with replacement until n trades are reached then truncates to exactly n, 1,000 replicates, seed 20261215, and the statistics reported (observed mean R, bootstrap standard error as the standard deviation of the replicate means, bootstrap t as the observed mean divided by that standard error, and the 2.5 and 97.5 percentiles).
+
+**Entry 13. The 30 percent disagreement rule replaced, not justified.** It could not be justified from first principles: no theory makes the correct standard error change identity at a 30 percent gap, and the rule made the choice of statistic depend on the data. Replaced by: the block-bootstrap t governs in every case, the plain t is reported beside it as the uncorrected figure, and the gap between them is reported as the measure of how much of the apparent significance comes from dependence. The withdrawal is recorded in the section itself, not only in this log.
+
+**Entry 14. Section 4.11 added: executable enforcement of the aggregate 1 percent trade-idea cap.** Enforcement at order admission, not at reporting. Aggregate exposure of all open same-instrument same-direction positions plus any position in that instrument reopened within ten minutes of a losing close, expressed against starting balance, with the order rejected if the aggregate would exceed 1 percent. Aggregation is by instrument and direction, not by strategy, so two rules share one budget. Rejected orders are counted and reported separately, because a rule silently truncated by the cap is not the rule that was tested.
+
+**Entry 15. Section 4.12 added: concurrent positions and missing intraday paths.** Aggregate mark-to-market at every bar close and at the worst simultaneous excursion inside a bar; the adverse-path assumption when the engine cannot see inside a bar, stated to match the research engine's stop-before-target convention; gap handling at the first available price with the breach attributed to the gap; and the date-only limitation stated rather than resolved by assumption.
+
+**Entry 16. Phase-reset convention labelled inferred, with both readings required.** Section 3 item 1 now says the convention is inferred and not published, and requires both readings (reset at the boundary, and carried through without reset) to be carried as a pair, with no single figure quoted alone and neither reading presented as settled.
+
+**Entry 17. The firm's no-time-limit rule separated from the programme's 60-day objective.** Section 4.7 now states that 60 calendar days is this programme's objective and that Terms 8(c) imposes no time limit on either phase, so a reader cannot mistake an attempt still open at day 60 for a breach or a slow pass for a failure by the firm's terms. Both figures are required in every run: the pass probability within 60 days and the pass probability with no time limit.
+
+---
+
+**H5, restated.** H5 remains descriptive. No direction may be selected after observing the census and tested on the same data. A direction suggested by the census is a hypothesis generated by that data; any test of it must be preregistered separately and run on data the census did not use. This is stated in section 5, in section 6 and again here.
+
+**What is unchanged.** No family result, no shape result, no bar from the first programme, no section 0 gate definition, and no number in sections 1 to 5 other than those listed above. The corrected file is the 777-line revision plus these edits.
+
+---
+
+
 # Next-stage research programme
 
 Nine documents in the order he specified, complete and merged. Sections 1 to 7 and 9 were written by the agent that holds the research engine, the result files and the preregistration record; section 8 was written by the agent that holds the verified FundingPips terms and is merged in at its place. No experiment was run in producing this file.
@@ -85,6 +143,16 @@ Checks performed: duplicate timestamps removed, empty bars dropped, index sorted
 
 A vendor defect was found and is recorded: the GRXEUR file contains a scale break on 15 June 2020, moving from 3065 to 16429 in one bar, a 1.37 log jump. Every GRXEUR figure in the third block and in the unseen-instrument Donchian run is that break. GRXEUR is excluded from every pooled figure in this programme. It is named here because the same defect could exist undetected in another instrument, and one check that would catch it is a maximum single-bar log return per instrument, which we did not run on the other twelve.
 
+### 1.3a Instrument-level data integrity, both known defects
+
+Two instrument-level defects are known, and both are stated here with what they do and do not invalidate.
+
+**GRXEUR scale break.** The GRXEUR file moves from 3065 to 16429 between consecutive H4 bars on 15 June 2020, a single-bar log return of 1.37. The cause is a contract or index-level change in the vendor series, not a market move. What it invalidates: every GRXEUR figure produced before the defect was found, including the Donchian long artefact at +1.05R on 519 trades and the range-breakout and channel figures in the third block. All are withdrawn. What it does not invalidate: any pooled figure from which GRXEUR is excluded, because every pooled number in this document already excludes it. What remains open: the same defect could exist undetected in another instrument. The check that would catch it is the maximum single-bar log return per instrument, which has been run on GRXEUR only, and only after the artefact appeared.
+
+**2023 session-specific thinning.** This was measured by the agent holding the minute panel, on freshly fetched vendor files rather than on an older artefact, and the figures are that agent's rather than this document's own work. Bar counts by year: NSXUSD 342,771 in 2022, 299,349 in 2023, 340,986 in 2024; XAUUSD 354,628, 308,812 and 355,652. London days with at least one bar: NSXUSD 310, 302, 311; XAUUSD 310, 294, 313. The hole runs from February to July 2023, deepest in April and July at about a third of each month's bars missing, and gone by August. It is not a contiguous gap: the longest 2023 gaps are ordinary holidays, so this is thinning inside those six months rather than a clean block. It is session-specific: bars by London hour for February to July 2023 against the 2022 and 2024 average run at 0.98 to 0.99 of normal for hours 00 to 10, and at 0.51 to 0.63 for hours 11 to 23. Asian and European morning are intact; the US session and the evening are gutted.
+
+What the thinning invalidates: it removes trades rather than degrading them, because every cell in the book enters in the US session. That is why the 2023 trade counts are 113 and 115 against roughly 195 to 200 in neighbouring years. The surviving days are not worse: daily R over the clean months of 2023, January plus August to December, is +0.0561 over 155 days, between 2022's -0.0693 and 2024's +0.0823, so nothing in the panel's surviving behaviour changed in 2023. What it does not invalidate: any conclusion drawn from 2015 to 2022 or from 2024 to 2025, and any H4 family result that does not depend on session timing. What it does weaken: the 2023 contribution to every session-based shape, 91 to 101, and to the opening-range family F6, which are the rules whose signal depends on the affected hours.
+
 ### 1.4 Execution and fill rules
 
 Signal evaluated on a bar's close; entry at the open of the next bar. No rule may test a bar's close and fill on that same bar. This is enforced by construction in every implementation: the entry index is always the signal index plus one.
@@ -127,15 +195,23 @@ Trades overlap in time and cluster by regime. Nothing in the reported t accounts
 
 ### 1.13 The multiple-testing derivation
 
-The bar a cell had to clear was derived from the number of configurations actually run, not chosen. Bar(n) is the t a cell must reach so that the expected number of false discoveries across the whole search is below one: bar(20) 3.023 for a 20-cell family, bar(280) 3.748 per cell at 280 cells, bar(1,643) 4.170, bar(1,923) 4.206, bar(51,800) 4.899 for a best-in-grid figure across everything run.
+The bar is the two-sided 5 percent Bonferroni threshold over the number of configurations actually run:
 
-This is a choice and could have been set differently: a Bonferroni correction over the same configuration count gives a similar number, a Benjamini-Hochberg false-discovery-rate control at 10 percent would be looser, and a per-family bar with no cross-family correction would be looser still. The programme used the strictest of the options it computed and reported the family-only figure (3.023) alongside, so that a reader who thinks the cross-family correction is too harsh can see what passes without it. One cell does: the gold level cell at t 3.12.
+bar(N) = z such that 2 x (1 - Phi(z)) = 0.05 / N, equivalently z = Phi^-1(1 - 0.05/(2N))
+
+Inputs. N is the number of configurations run in the family or in the programme, counted from the declared grid and not from the number reported. The significance level is 5 percent two-sided. The correction is Bonferroni, which controls the family-wise error rate and is therefore conservative relative to a false-discovery-rate procedure.
+
+The values this formula produces, and which the programme used: N=20 gives 3.023, N=280 gives 3.748, N=1,643 gives 4.170, N=1,923 gives 4.206, N=51,800 gives 4.899. Every published bar in this programme is reproduced to four decimal places by this one formula, which is the check that the derivation was applied consistently across the whole search.
+
+The choice of Bonferroni over a false-discovery-rate procedure is a choice: at 10 percent false discovery over the same configuration count the bars would be lower, and a per-family bar with no cross-family correction would be lower still. The family-only figure of 3.023 is reported alongside for that reason, so that a reader who thinks the cross-family correction is too harsh can see what passes without it. One cell does: the gold level cell at t 3.12.
 
 ### 1.14 The two-implementation gate and its acceptance conditions
 
 Every rule is implemented twice by different code paths: an array-construction version and a sequential loop version, sharing no signal logic. The gate passes only if, trade by trade, the two implementations agree on (a) the number of trades, (b) the entry price of every trade in order, and (c) the exit type of every trade. Agreement on the average is not agreement and is not accepted. A count difference with identical entry prices is treated as a filter difference and fails the gate.
 
-Acceptance conditions, stated plainly: the gate compares count, entry price and exit type. It does not compare the intrabar ordering that produced the exit, so two implementations could agree on every trade and both be wrong about whether the stop or the target was touched first inside a bar. It does not compare position sizing, because there is none. It does not detect a shared misreading of the written definition: both implementations were written by the same person from the same spec, so a spec error survives the gate. Two such spec errors did survive it and were caught only by a null or by the second implementation's disagreement on a related rule (the E1 pivot wording and the F6 00:00 versus 08:00 range).
+Acceptance conditions, stated plainly: the gate compares count, entry price and exit type. It does not compare the intrabar ordering that produced the exit, so two implementations could agree on every trade and both be wrong about whether the stop or the target was touched first inside a bar. It does not compare position sizing, because there is none. It does not detect a shared misreading of the written definition: both implementations were written by the same person from the same spec, so a spec error survives the gate. Two such spec errors did survive a clean gate. The E1 pivot wording was caught when the two implementations disagreed on a related rule, the specification was amended with exact wording and both implementations were re-derived. The F6 00:00 versus 08:00 London range was caught by a session null that produced a result the declared rule could not produce; the specification was corrected and both implementations were re-derived. In neither case was one implementation adjusted to match the other.
+
+The gate's limits, stated as limits. It compares trade count, entry price per trade and exit type. It does not compare intrabar ordering, so two implementations can agree on every trade and both be wrong about whether the stop or the target was touched first inside a bar. It does not compare sizing, because there is none. It cannot detect a shared misreading of the written definition, because both implementations were written by the same person from the same specification. It does not check that the specification matches the published or declared rule, which is the failure mode the two spec errors above belong to.
 
 ### 1.15 Discovery, validation and unseen separation
 
@@ -193,7 +269,20 @@ Whether the Tokyo cell's pre-2010 result (+0.0659R, t 2.81, 1,247 trades, both s
 
 ### 1.20 Reproduction requirements
 
-To reproduce any figure: the vendor zips (public), the build script (build_bars.py, build_oos.py), the family or shape module and its pair, the declared parameter, the cost constant, the ATR convention (Wilder 14), the session timezone (Europe/London) and the bar timeframe. All are in the repository. Nothing in this programme requires proprietary data.
+Reproducibility dependency record, in rebuild order. Each line names what it depends on and what it is for.
+
+1. Vendor archives. HistData one-minute bar quotes, annual zips, public. Depends on nothing. Needed for every figure.
+2. Bar builder, build_bars.py and build_oos.py. Depends on 1. Produces H4 and M30 pickles in Europe/London time.
+3. Instrument inventory. Depends on 2. Records the first and last bar per instrument and the effective start: EURUSD, GBPUSD, USDJPY and XAUUSD from 3 January 2010; NSXUSD from 14 November 2010; the eight unseen instruments from 1 January 2015; USDJPY and EURUSD from 3 January 2005; gold from 15 March 2009.
+4. Data integrity record. Depends on 2. The maximum single-bar log return, longest gap and outlier count per instrument. Present for GRXEUR and for the 2023 thinning; missing for the other twelve instruments.
+5. Rule definitions. Depends on nothing. CLEAN_SWEEP_PREREG.md for the seven families, STRATEGY_REGISTER.md and sr/spec.py for the 56 shapes, this document for H1 to H5.
+6. Implementation A per rule. Depends on 3 and 5. f1_a.py to f7_b.py, sr/sr_a.py, sr_a2.py, sr_a3.py.
+7. Implementation B per rule. Depends on 3 and 5, and not on 6. f1_b.py to f7_b.py, sr/sr_b.py, sr_b2.py, sr_b3.py.
+8. Gate record. Depends on 6 and 7. Count, entry price per trade and exit type per rule, in results/*_gate.csv and sr/out*.jsonl.
+9. Constants. Depends on nothing. ATR Wilder 14, stop 1.5 ATR, target 2.0 ATR, expiry 200 bars, cost 1.06 basis points round turn, one trade per signal, overlaps permitted.
+10. Result tables. Depends on 6, 8 and 9. results/f*.csv, results/donch_*.json, sr/out*.jsonl, sr/table*.json.
+11. Aggregates. Depends on 10. FAMILY_TABLE_v2.md, STRATEGY_REGISTER.md and the pooled figures in this document.
+12. External dependencies. Python 3, numpy, pandas, zoneinfo. No proprietary data, no licensed feed, no broker API and no compiled binary. The whole chain is reproducible from public archives.
 
 To reproduce the gate: run both implementations and compare count, entry price per trade and exit type. Any disagreement fails the rule.
 
@@ -383,11 +472,11 @@ Common to all five: H4 bars built in Europe/London time from one-minute quotes; 
 ### H1. Close location within a multi-bar range
 
 Signal at bar t. Let H = the highest high of bars t-N to t-1 inclusive and L = the lowest low of the same bars. Let q = (close[t] - L) / (H - L), computed only when H > L. Signal long if q >= 0.8, short if q <= 0.2, no signal otherwise.
-Parameters: N in 10, 20, 40. Grid is three cells. Median cell is N=20.
+Parameters: N in 10, 20, 40 and reading in A, B, where reading A is q against the prior N bars as written above and reading B is q computed against the current bar's own high and low. Six configurations, not three. The reported cell is reading A at N=20, fixed in advance as the median of the declared grid.
 Expected trades: an estimate of 250 to 400 per instrument per ten years, to be confirmed by a signal census before any trade simulation. The census is a count of signals, not a backtest, and it will be run only with his approval.
 Data requirement: H4 OHLC only. No session, no news, no volume.
 Duplicate check: not covered by any of the 69 shapes or the seven families. F2 used level crossings, not the position of a close inside its own range. Nearest neighbour is his 36 resistance breakout, which is a threshold crossing at a single price rather than a quintile of the range, and 47, which is a breakout of an N-bar extreme rather than a location inside it.
-Second reading, implemented and labelled: q computed against the current bar's own high and low instead of the prior N bars. Both readings run; both reported.
+Second reading, implemented and labelled. Reading B computes q against the current bar's own high and low rather than the prior N bars. The two are not interchangeable: A is a location inside a recent range, B is a location inside one bar. Both are run, both are reported, and both enter the configuration count in section 7.5.
 
 ### H2. Multi-timeframe price agreement
 
@@ -401,7 +490,8 @@ Duplicate check: no rule in the programme used two timeframes. Nearest neighbour
 ### H3. Loss of follow-through after persistence
 
 Define a persistence count k at bar t as the number of consecutive H4 bars, ending at t, whose closes are each above the previous close, or each below it. Signal at bar t: short if k >= K and the run is upward, long if k >= K and the run is downward.
-Parameters: K in 4, 6, 8. Three cells.
+Firing convention, declared. The signal fires on every bar whose persistence count is at or above K, not once per run. The once-per-run variant is implemented and reported as the second convention. The declared default is per-bar because the programme's engine allows overlapping trades and every other rule in it fires per bar, so per-bar firing keeps H3 comparable to them.
+Parameters: K in 4, 6, 8 and convention in per-bar, once-per-run. Six configurations. The reported cell is per-bar at K=6.
 Expected trades: an estimate of 60 to 150 per instrument per ten years.
 Data requirement: H4 closes only.
 Duplicate check: 61 consecutive range expansion tests expanding ranges, not consecutive directional closes, and it trades with the run rather than against it. F1 tests reversal candles, which is a different trigger and does not condition on run length.
@@ -410,6 +500,14 @@ Duplicate check: 61 consecutive range expansion tests expanding ranges, not cons
 
 Define an impulse at bar t as the largest absolute move from a swing low to a swing high, or the reverse, completed within the last M bars, where a swing is a pivot with two bars either side. Let depth d = (impulse extreme - current close) / impulse size, and duration u = the number of bars since the impulse extreme.
 Signal at bar t: long if the impulse was upward and d is in the shallowest third and u <= U; short if the impulse was downward and the same conditions hold mirrored.
+
+Pivot confirmation timing. A pivot high at bar p is confirmed at bar p+2 and is usable from bar p+2 onward. A pivot low is confirmed and usable on the same rule. This is the rule already used in F2 and F3, restated here so H4 does not depend on a reader knowing it.
+
+Candidate impulse selection. At bar t, consider every confirmed pivot pair (a, b) with a < b and b >= t-M, where a is a pivot low and b a pivot high for an upward impulse, or a is a pivot high and b a pivot low for a downward impulse. The impulse size is the absolute price difference between the two pivots. The selected impulse is the largest such pair whose extreme bar b is at or before t-1.
+
+Tie-breaking. If two pairs have the same size to within one tick, the one whose extreme bar b is later is selected. If no confirmed pivot pair satisfies the window, no signal is generated: there is no fallback to a lower-timeframe swing and no substitution of the highest high for a pivot high.
+
+Mirrored depth for the short side. For a downward impulse from pivot high a to pivot low b, depth d = (close[t] - impulse low) / impulse size, which is the same expression as the long side with the sign of the move reversed: d is zero at the impulse low and one at the impulse high. A shallow pullback is a close near the impulse low, which is the mirror of a close near the impulse high on the long side. The shallowest third is d in 0 to 0.33 on both sides.
 Parameters: M in 10, 20, 40; U in 3, 6, 12; both moved independently, six cells. The depth thirds are fixed at 0 to 0.33, 0.33 to 0.66 and 0.66 to 1.0 of the impulse and are not a parameter.
 Expected trades: an estimate of 100 to 250 per instrument per ten years.
 Data requirement: H4 OHLC, pivot rule fixed at two bars either side, identical to the pivot rule used in F2 and F3 so that the two are comparable.
@@ -417,12 +515,14 @@ Duplicate check: his 60 first pullback is binary, requires a broken boundary and
 
 ### H5. Intraday directional drift, descriptive only
 
-For each hour of the London day, compute the mean signed return of the H4 or M30 bar starting in that hour, per instrument, per year.
+Aggregation, fixed. The census uses H1 bars built from the same one-minute archives, in Europe/London time, and reports for each hour h the mean of (close of the H1 bar starting in hour h minus its open), divided by the ATR of the day, with its count. H1 is used because an H4 bar spans four hours and cannot attribute a return to one of them, and because H1 is the finer grid that still has enough bars per hour per year to report a mean with a count.
+
+What the census cannot see. Hours in which the instrument does not trade, hours with fewer than 50 observations in a year, and any effect shorter than one hour. Weekend and holiday hours are absent rather than zero. The census therefore describes an average per hour and cannot support a claim about a specific minute, a specific event or a conditional effect inside an hour.
 Parameters: none. This is a census, not a rule.
 Expected trades: not applicable. The output is a table of means and counts by hour, instrument and year.
 Data requirement: bars with a reliable hour stamp, which the London-time build provides.
 Duplicate check: the session shapes 91 to 101 all condition on a pattern at a session boundary; this conditions on nothing.
-Status: descriptive. No trading rule may be derived from it without a separate declaration and a test on data the census did not use.
+Status: descriptive. No direction may be selected after observing the census and then tested on the same data. A direction suggested by the census is a hypothesis generated by that data, and any test of it must be preregistered separately and run on data the census did not use. The census output is therefore not evidence for a trading rule and cannot become one without a second, separately declared experiment.
 
 ---
 
@@ -447,15 +547,33 @@ Temporal holdout: 2005-2009 for USDJPY and EURUSD, gold unavailable.
 
 ### 7.4 Nulls
 
-Each hypothesis carries a matched null built before the run: the same trades with the trigger replaced by a random draw that keeps everything else, the same direction, the same session, the same holding period and the same stop and target. A date-shift null is run alongside it. The hypothesis must beat the 95th percentile of both, not the mean.
+Each hypothesis carries a matched null built before the run. For a hypothesis with n real trades, one replicate draws n entries as follows. For each real trade the replicate keeps its direction, its stop distance, its target distance, its expiry and its cost, and replaces only the entry bar: that bar is drawn uniformly at random from the same instrument, the same calendar month and the same hour-of-day bucket as the real entry, excluding bars inside the real trade's own holding period. If fewer than 10 eligible bars exist in that month and bucket, the month is widened to the calendar year before the draw. The replicate's statistic is the mean R over its n trades.
+
+The procedure is repeated 1,000 times with seed 20261215. The comparison is the real mean R against the 95th percentile of the 1,000 replicate means, not against their mean. A hypothesis passes the null only if the real mean exceeds that percentile.
+
+A date-shift null is run alongside it with the same replicate count and the same seed, shifting every entry by a random offset of between 1 and 250 bars.
 
 ### 7.5 Multiple testing
 
-The bar is computed by the same derivation used for the first programme, from the number of configurations actually run, and fixed before any run. With five hypotheses and roughly fifteen cells it will land close to the 3.023 used for a twenty-cell family; the exact value will be declared in the preregistration for the next stage and not after the results.
+The bar is computed from the number of confirmatory configurations declared in section 6, by the formula in section 1.13, and fixed before any run.
+
+The count: H1 six configurations, H2 three, H3 six, H4 nine, H5 zero because it is descriptive and cannot be run as a rule. Total 24.
+
+The bar: z = Phi^-1(1 - 0.05/(2 x 24)), which gives bar(24) = 3.078.
+
+The threshold every hypothesis must clear for statistical significance is therefore t = 3.078, fixed before any run and not adjustable after it. A hypothesis that reaches 3.078 but not 0.325R has cleared significance and failed the programme. A hypothesis that reaches 0.325R but not 3.078 has not been demonstrated and is reported as undetermined, not as a pass.
 
 ### 7.6 Dependence
 
-Every t is reported twice: the plain one-sample t and a block-bootstrap t resampling by month, with 1,000 replicates. The block bootstrap is the correction the audit names as missing. If the two disagree by more than 30 percent, the block-bootstrap figure governs.
+Block construction. Trades are grouped by the calendar month of their entry. A block is one calendar month and contains every trade that entered in it, in their original order. Months with no trades are kept as empty blocks so that the calendar structure is preserved.
+
+Resampling. One replicate draws blocks with replacement until the number of trades drawn is at least the original n, then truncates the last drawn block to reach exactly n. The procedure is repeated 1,000 times with seed 20261215.
+
+Statistics reported. The observed mean R; the bootstrap standard error, defined as the standard deviation of the 1,000 replicate means; the bootstrap t, defined as the observed mean R divided by that bootstrap standard error; and the 2.5 and 97.5 percentiles of the replicate means as a percentile interval.
+
+Which statistic governs. The block-bootstrap t is the reported statistic in every case, because it is the estimator whose variance is correct under dependence between trades. The plain one-sample t is reported beside it as the uncorrected figure. No rule switches between them. Where the two differ materially, the difference is itself reported as a measure of how much of the apparent significance comes from dependence.
+
+The earlier draft of this section contained a rule that the block bootstrap governed only when it differed from the plain t by more than 30 percent. That rule is withdrawn. It could not be justified from first principles: no theory makes the correct standard error change identity at a 30 percent gap, and the rule made the choice of statistic depend on the data.
 
 ### 7.7 Reporting rules
 
@@ -602,7 +720,7 @@ Note the site's own inconsistency: three places label platform time as a flat UT
 
 These are documentation gaps, not ambiguities between two published positions. Each is a convention the simulator must declare.
 
-1. **The phase-boundary reset is supported but never stated in one sentence.** Three separate statements imply it (a new account, a target measured off the initial size, a floor measured off the starting size) and nothing contradicts it, but no page says "the drawdown resets". A run must state which reading it uses and must not present the other as impossible.
+1. **The phase-boundary reset is supported but never stated in one sentence, and is therefore labelled inferred.** Three separate statements imply it (a new account, a target measured off the initial size, a floor measured off the starting size) and nothing contradicts it, but no page says "the drawdown resets". The convention is inferred, not published. A run must therefore carry both readings rather than choosing one: reset at the phase boundary, and carried through without reset. Both pass probabilities are reported as a pair, and no single figure is quoted without its pair. Neither reading may be presented as the settled one, because the firm has not settled it.
 2. **Hedging is named but undefined.**
 3. **No OCO rule is published anywhere.** A simulation must not assume one exists.
 4. **Whether Appendix A's 1 percent is enforced in practice** is not published. The simulation treats it as binding because the contract does.
@@ -671,6 +789,8 @@ Two sizing rules, both to be reported:
 
 The clock is **60 calendar days** for the two phases together, not per phase. Attempts that have not resolved by day 60 are censored as `open_at_day_60` and reported separately: censoring is not failure, and merging the two inflates or deflates every rate.
 
+The 60 days is this programme's objective, not the firm's rule. Terms 8(c) states both targets "with no time limit" and there is no time limit on either phase. A reader must not conclude that an attempt still open at day 60 has breached anything, or that a slow pass is a failure by the firm's terms. Every run therefore reports both figures: the pass probability within 60 calendar days, which is the user's requirement, and the pass probability with no time limit, which is what the firm's own terms would produce. The second is always the higher of the two and neither is quoted alone.
+
 Trades entered on or before the cut date are included; positions still open at the cut are closed at the last available mark or, in the harsher convention the programme adopted, truncated at the boundary and counted as open. The convention must be declared.
 
 #### 4.8 Losing streaks
@@ -707,6 +827,28 @@ A single interval that combines them hides which of the two is driving the width
 Every arm runs on the same start dates and the same trade sequence as its control. The statistic is the **paired difference** between arms, attempt by attempt. Unpaired differences on 85 attempts are dominated by which starts happened to be lucky.
 
 ---
+
+#### 4.11 Executable enforcement of the aggregate 1 percent trade-idea cap
+
+The cap is enforced at order admission, not at reporting, and it is enforced on the aggregate rather than per strategy.
+
+On every proposed order the engine computes the aggregate exposure of all open positions in the same instrument and the same direction, plus any position in that instrument reopened within ten minutes of a losing close, expresses that aggregate as a percentage of the starting balance, and rejects the order if the aggregate would exceed 1 percent.
+
+The aggregation is by instrument and direction, not by strategy. Two different rules holding the same instrument in the same direction share one 1 percent budget; a second order in gold long while a gold long is already open is admitted only if the combined risk stays inside the ceiling, and is otherwise rejected.
+
+A rejected order is recorded with its rejection reason and counts as no trade: it is not a skipped trade in the streak sense, it does not consume a trading day, and it must be reported as its own count, because a rule that is silently truncated by the cap is a different rule from the one that was tested.
+
+The ten-minute re-entry window is measured from the losing close, on the same instrument, regardless of which strategy closed it.
+
+#### 4.12 Concurrent positions and missing intraday paths
+
+When several positions are open at once, the floor and the daily limit are evaluated on the aggregate mark-to-market at every bar close, and on the worst simultaneous excursion inside a bar when the bar's high and low both violate the floor in the same direction.
+
+When the engine cannot see inside a bar it assumes the adverse path. The floor is treated as breached if the bar's adverse extreme would breach it, and no credit is given for the order in which the favourable and adverse moves occurred inside that bar. This is the same conservative convention the research engine uses when a bar touches both stop and target, and it is stated here so that the two are visibly consistent.
+
+A position open across a session boundary or a weekend gap is marked at the first available price after the gap. A gap through the floor is recorded as a breach at the gap price, not at the floor, and the breach is attributed to the gap rather than to the strategy.
+
+Where data is date-only and carries no time of day, the engine cannot place a trade on one side or the other of the daily reset hour, and this is reported as a limitation of the data rather than resolved by assumption.
 
 ### 5. Outputs
 

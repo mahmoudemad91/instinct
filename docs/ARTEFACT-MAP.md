@@ -6,7 +6,7 @@ sha256 of the file in this repository, and it equals the hash of the original.
 
 | original name | repository path | bytes | sha256 |
 |---|---|---|---|
-| `PROGRAMME-COMPLETE-4de89ba0.md` | `docs/programme/PROGRAMME-COMPLETE.md` | 69475 | `9bcfb0f4a9ab2fecb0448b34b6b7a92faabcdec555ad36e07ce19c74fff94efb` |
+| `PROGRAMME-COMPLETE-CORRECTED-a0e5d1f8.md` | `docs/programme/PROGRAMME-COMPLETE.md` | 94831 | `75d3b124d61b56868578231aacc8ba95d4fa3d1fa407ed6a92871dc55dce2e58` |
 | `NEXT_STAGE_PROGRAMME-464e08d9.md` | `docs/programme/NEXT_STAGE_PROGRAMME.md` | 41457 | `5c1667a03df87dbb37286a83254368064ba1a32e344beb5fd4db2353aa4a4192` |
 | `STRATEGY_REGISTER-c68be6e7-b24d5e49.md` | `docs/register.md` | 12963 | `9b70380af4fbacbecbd0049653f3d484d6fe1e99056f4a14a1ea6a0d101a1fde` |
 | `FAMILY_TABLE_v2-3c4f0328.md` | `docs/families.md` | 2416 | `ab4ad61ffe4cd59b1fa2a000d704797f8ccb4c1cd6ef07fe2f17a815b0c9a077` |
@@ -24,6 +24,12 @@ sha256 of the file in this repository, and it equals the hash of the original.
 | `blocks3-377c54e9.py` | `code/engine/blocks3.py` | 2451 | `63c2c42d5addb1a4666f99428a791eb537616241f41a4d27396dc588e9a166b9` |
 | `ceiling-78aa1121.py` | `code/engine/ceiling.py` | 4699 | `0bb5240c442e77335ac62c65e48d688f40a20c0525a15c508373f5a38a6c549a` |
 | `rebuild-9e719afe.py` | `code/engine/rebuild.py` | 1419 | `98dbf30660b10c8341a92b0667125c4ee456af407eb5eecc47d1efa2f759f3b7` |
+
+The programme document was replaced on 15 December 2026 by the corrected revision produced by independent
+review, 919 lines, sha256 `75d3b124d61b56868578231aacc8ba95d4fa3d1fa407ed6a92871dc55dce2e58`. The earlier
+777-line revision, sha256 `9bcfb0f4a9ab2fecb0448b34b6b7a92faabcdec555ad36e07ce19c74fff94efb`, 69,475 bytes,
+is superseded and is no longer in the working tree; it remains recoverable from the git history at commits
+83e18e0 and 933fc66.
 
 ## Files written for this repository
 
