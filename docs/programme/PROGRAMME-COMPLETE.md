@@ -1,8 +1,90 @@
 # Next-stage research programme, corrected revision
 
-> This file carries a change log at the top. The document body begins at "0. Approval gates and dependencies between the nine documents".
+**GATE STATUS: GATE A NOT APPROVED. GATE B NOT APPROVED. GATE C NOT APPROVED.** All three remain withheld pending independent review of this revision. Nothing in this document approves its own work. No research computation was run to produce it.
 
-# Change log
+**Package order:** change log round two, change log round one, then documents 0 to 9 in the original order: 0 approval gates, 1 audit, 2 missing evidence and reproducibility checklist, 3 coverage and duplicate matrix, 4 research specification, 5 hypothesis register, 6 exact mechanical definitions, 7 statistical validation protocol, 8 FundingPips simulation specification, 9 experiment ledger.
+
+
+# Change log, round two
+
+**Basis:** PROGRAMME-COMPLETE-CORRECTED.md as returned after round one, itself the 777-line revision (sha256 9bcfb0f4a9ab2fecb0448b34b6b7a92faabcdec555ad36e07ce19c74fff94efb) with the first seventeen corrections applied. Every entry below is an edit against that file, and each was applied against a unique anchor with a single-match assertion, so no edit landed twice or in the wrong place.
+
+**No research computation was run to produce this revision.** No backtest, no census, no parameter search, no performance calculation, no strategy comparison, no null simulation, no bootstrap, no pass-probability simulation, and no engine access to generate new results. The only arithmetic is counting configurations and reconstructing thresholds from the existing record, which is stated per entry where it occurs.
+
+**All three gates are marked NOT APPROVED pending review.** This document does not approve its own work.
+
+---
+
+**Entry 1. Section 3 rebuilt as a mutually exclusive outcome classification with separate quality fields.** The old section claimed all 69 strategies sat in exactly one of six categories while also reporting partial coverage and thin samples as if they were outcomes, which was self-contradictory: a strategy could be both covered by an earlier family and carry a number. Section 3 now has five mutually exclusive outcomes (negative with evidence against zero; near-zero or statistically inconclusive; not run; implementation gate failed; covered by an earlier family), one row per strategy numbered 33 to 101, and separate quality columns for instruments contributing, trade count, thin instruments and data limitations. Quality columns may overlap; outcomes may not. Counts by outcome: 36 negative with evidence, 20 inconclusive, 2 not run, 3 gate failed, 8 covered, total 69.
+
+**Entry 2. The eleven reported missing numbers reconciled.** Rows 33, 36, 39, 43, 52, 58, 67, 68, 70, 81 and 97 all exist in the raw record and all carry a number; none was inferred. They were absent from the earlier section because the listing that generated it filtered on a pooled mean at or below minus 0.02 and those eleven sit between minus 0.02 and zero, so a display filter silently removed them from the only place they appeared. Each value is now stated individually in section 3 with its t and trade count. The defect is named as a filter, not as missing evidence.
+
+**Entry 3. The GRXEUR claim reconciled into four statements.** Section 1.17 said the eight unseen instruments were worse on every cell while GRXEUR was excluded from every pool, which cannot both be true as written. It now separates: the eight as originally selected, the seven usable after exclusion, the results including GRXEUR (artefacts, withdrawn), and the results excluding it (the only ones quoted). The claim is now about seven instruments and the sentence that said eight is withdrawn in the text.
+
+**Entry 4. The multiple-testing derivation documented threshold by threshold.** Section 1.13 now states, for every published threshold: the test and null hypothesis, the two-sided convention, the 5 percent level, the normal rather than t distribution with the reason, the exact configuration counts, how failed, abandoned, mirrored and duplicate configurations are treated, the difference between family-level and programme-wide correction, the derivation of 51,800 as 140 x 27 plus 140 x 343, and a worked derivation for each of 3.023, 3.227, 3.748, 3.909, 4.170, 4.206 and 4.899. The earlier statement that expected false discoveries fall below one is recorded as insufficient, because it does not determine the level, the tail or the distribution.
+
+**Entry 5. One governing hurdle formula replaces every fixed 0.325R instruction.** Section 4.1 and 7.1 now state: required mean R per trade = 13R divided by executable trades in 60 calendar days. 0.325R is named as the reference value at exactly 40 executable trades and nowhere else. Executable trades are defined as trades the account can take after the aggregate 1 percent cap, minimum lot quantisation and the daily loss limit, and the counting method must be preregistered. Every result in discovery, validation and unseen now requires three numbers together: measured effect, required hurdle at that frequency, and shortfall. The Tokyo cell's hurdle is corrected from 0.325R to 0.317R at its own 41 trades.
+
+**Entry 6. H1's second reading removed and registered separately as H6.** The current-candle formula does not depend on N and is therefore not the multi-bar range hypothesis; folding it into H1 also left H1's grid with nothing to vary. H6 is registered with its own rationale, duplicate screen, fixed thresholds, single configuration and expected frequency.
+
+**Entry 7. H2 given completed-daily-bar construction, alignment, missing bars and frequency.** Added: daily bars from 00:00 to 23:59 London, usable only from the following day so no partial day can enter a signal; alignment of the most recent strictly completed daily bar at each H4 bar; weekends and holidays skipped rather than forward-filled, with a day under 20 one-minute bars treated as missing; and the signal frequency statement.
+
+**Entry 8. H3 re-entry and overlap stated.** Added: under per-bar firing every qualifying bar generates a trade and those trades overlap with no suppression; under once-per-run exactly one signal per run at the first qualifying bar, with the run ending at the first close not in the same direction.
+
+**Entry 9. H4 made executable and its grid count corrected.** The grid is M in 10, 20, 40 crossed with U in 3, 6, 12, which is nine combinations; the earlier text said six and was arithmetically wrong, and the error is recorded rather than quietly fixed. Added: pivot confirmation and availability at p+2 with no look-ahead; candidate pair selection with the window on the extreme bar; largest-pair selection; tie-break at one tick on the later extreme; no fallback when no pair qualifies; overlapping impulses resolved to one per bar with a consumed-impulse rule preventing re-entry on the same impulse; depth outside 0 to 1 rejected with the reasons; and the mirrored short-side formula.
+
+**Entry 10. H5 given a single observation timeframe.** H1 bars only. The earlier text allowed H4 or M30, which treated two bar lengths as interchangeable observations of an hour; H4 cannot represent an hour at all. Descriptive-only status preserved, with the rule that no direction may be selected after observing the census and tested on the same data.
+
+**Entry 11. Data partitions replaced with non-overlapping periods.** Discovery 2010-2014 on the five originals, validation 2015-2018 on the same five, unseen 2019-2025 on the eight. The previous discovery 2010-2025 and validation 2015-2018 overlapped, so validation data sat inside discovery. Added: how validation may be used (once, after freeze, no parameter or definition may change), what happens when a hypothesis is modified (new registration, no validation data left, unseen only), and an explicit statement that the unseen instruments are unseen for the new hypotheses but not pristine for the programme, with the instrument set frozen.
+
+**Entry 12. The exact multiplicity family fixed.** Twenty-two configurations: H1 three, H6 one, H2 three, H3 six, H4 nine, H5 zero as descriptive. The earlier fifteen was an approximation and the earlier twenty-four double-counted H1's second reading while understating H4's grid. Threshold bar(22) = 3.052, Bonferroni, fixed before execution; the previous 3.078 is superseded and the reason is stated.
+
+**Entry 13. Matched and date-shift nulls fully specified.** Added: the eligible trigger population and its widening rule with a not-null-testable outcome below 10 bars; sampling with replacement; direction, stop, target, cost and expiry inherited with only the entry bar randomised; overlap preserved through the real holding periods; cross-instrument dependence preserved by shifting all instruments together; 1,000 replicates with distinct seeds for the two nulls; the mean R statistic; comparison against the 95th percentile. The date-shift null adds its 1 to 250 bar range, its exclusion of multiples of 5 bars declared in advance, and its drop-outside-sample rule.
+
+**Entry 14. Dependence-aware inference fully specified.** Added: the calendar month as the sampling unit with the reason; one-month blocks spanning all instruments so the cross-section moves as a unit; resampling with replacement to exactly n; 1,000 replicates and a seed; the bootstrap standard error, the bootstrap t and the percentile interval; an explanation that the bootstrap t is not a test statistic with a known distribution but an effect in dependence-corrected standard-error units, compared conservatively against the same threshold; and how the multiplicity decision is applied to it. The 30 percent disagreement rule is removed rather than justified, with the reason stated in the section.
+
+**Entry 15. The stopping rule and the status of unrun hypotheses.** Added: unrun hypotheses keep their rows, rationale and declared direction, are recorded as unrun with the reason, and are never labelled empirically failed or counted as evidence against their mechanism; the multiplicity family is not reduced by an early stop, because the stop is decided after seeing results and reducing the family would lower the bar for the survivors.
+
+**Entry 16. Section 8's trade step labelled a simplified approximation, with every element resolved or bounded.** New section 4.13 states that the sequential trade step cannot reconstruct concurrent account equity, lists what it cannot reconstruct, states what an event-driven model would require and why it is unavailable (the per-trade export lacks entry price, stop price, exit timestamp and exit price), and resolves each element the review named: floating P&L from open positions, chronological events, simultaneous positions and combined trade-idea risk, skipped signals and causes, actual versus assumed adverse excursion, the fixed-fraction risk parameter, the floor-aware sizing formula and its constants, contract size and lot arithmetic, the phase-specific risk reference, day-60 treatment, and daily-loss testing during overlapping excursions. The full-stop excursion is labelled a conservative bounding assumption and never presented as observed historical equity, and any pass probability from the engine is described as a bound under stated assumptions rather than a measured frequency.
+
+**Entry 17. Section 9 replaced with three linked record types.** Parent experiment record (hypothesis, rationale, declared direction, approval, partitions, multiplicity family and threshold, frequency method, status), configuration record (exact definition, grid position, duplicate screen, both implementations, gate status, and appended discovery, validation and unseen results), and run record (code hash, dataset hash, seeds, execution settings, hurdle and executable trade count, null and bootstrap settings, outcome including failed and abandoned runs). Records are immutable, results are appended rather than edited into declared fields, failed and abandoned runs count in the multiplicity family, and the number of configuration records must reconcile against the threshold or the threshold is wrong.
+
+---
+
+## Blocker-to-resolution table
+
+| review blocker | resolution | where |
+|---|---|---|
+| 1. Section 3 structurally wrong | rebuilt, five exclusive outcomes plus separate quality columns | 3 |
+| 2. Eleven numbers missing | all eleven stated from the raw record; cause identified as a display filter | 3 |
+| 3. GRXEUR claim contradicts exclusion | four-way statement; claim narrowed to seven instruments | 1.17 |
+| 4. Multiplicity derivation undocumented | full derivation per threshold with worked arithmetic | 1.13 |
+| 5. Fixed 0.325R hurdle | replaced by 13R / executable trades; 0.325R kept only as the 40-trade reference | 4.1, 5, 7.1 |
+| 6. H1 alternative folded in | removed from H1, registered as H6 | 6 |
+| 7. H2 daily construction | completed-bar rule, alignment, missing bars, frequency | 6 |
+| 8. H3 firing ambiguity | per-bar and once-per-run both defined, with overlap rules | 6 |
+| 9. H4 grid and executability | nine configurations; pivot timing, selection, tie-break, overlap, depth range, mirror | 6, 7.5 |
+| 10. H5 two timeframes | H1 only, H4 and M30 removed | 6 |
+| 11. Overlapping partitions | non-overlapping discovery, validation, unseen; validation use constrained | 7.3 |
+| 12. Multiplicity family inconsistent | 22 configurations, bar 3.052, H5 excluded, H6 included | 7.5 |
+| 13. Nulls underspecified | population, sampling, inheritance, dependence, seeds, statistic, percentile | 7.4 |
+| 14. Bootstrap underspecified | unit, blocks, cross-instrument handling, replicates, statistic, interval, meaning, decision | 7.6 |
+| 15. Stopping rule | unrun recorded as unrun; family not reduced by early stop | 7.8 |
+| 16. Section 8 trade step inconsistent | labelled approximation; every element resolved or bounded; event-driven model specified as unavailable | 8, 4.13 |
+| 17. Section 9 ledger | three linked immutable record types with reconciliation rules | 9 |
+
+## Unresolved items, stated rather than resolved
+
+1. H5's census requires an H1 bar build that does not exist. Building it is work, not research computation, and it has not been done.
+2. An event-driven FundingPips simulation is not possible until the per-trade export carries entry price, stop price, exit timestamp and exit price. The export change is specified and not made.
+3. The per-instrument data integrity check (maximum single-bar log return, longest gap) has been run on GRXEUR only. It has not been run on the other twelve instruments.
+4. The cost model is a vendor figure of 1.06 basis points round turn and has never been reconciled against a measured round turn on his account.
+5. The 200-bar expiry and the London session boundaries have no sensitivity runs.
+6. No existing result in this programme has a dependence-aware standard error. The protocol for the next programme specifies one; the earlier results were produced without it and are not retroactively corrected here.
+7. The validation partition 2015-2018 applies to the new hypotheses. Existing results were produced under the overlapping scheme and cannot be relabelled into it, because the selection that produced them already saw those years.
+8. Section 8's pass probabilities remain bounds under stated conservative assumptions, not measured frequencies, until item 2 is resolved.
+
+# Change log, round one
 
 **Revision corrected:** PROGRAMME-COMPLETE.md, 777 lines, sha256 9bcfb0f4a9ab2fecb0448b34b6b7a92faabcdec555ad36e07ce19c74fff94efb.
 **Basis of the review:** the independent review was conducted on an earlier 707-line revision that still called section 8 pending and used 0.32R throughout. That revision is superseded. Every correction below is an edit against the 777-line revision, verified by hash before editing. Nothing was rebuilt and no section was retyped.
@@ -88,7 +170,7 @@ Document 5 depends on document 3: a hypothesis enters the register only after it
 
 **Gate C must be approved before any experiment is run.** It is the only gate that authorises computation. It fixes the discovery, validation and holdout split, the nulls, the multiple-testing correction, the dependence treatment, the bar, and the stopping rules.
 
-Document 7 depends on documents 4 and 6. Document 4 supplies the governing constraint, which is 0.325R per trade at 40 trades per 60 days, and document 6 supplies the grids the multiple-testing count is computed from.
+Document 7 depends on documents 4 and 6. Document 4 supplies the governing constraint, which is 13R divided by executable trades in 60 calendar days, and equals 0.325R only at exactly 40, and document 6 supplies the grids the multiple-testing count is computed from.
 
 **No backtesting of any kind begins until Gates A, B and C are all approved.** That is his instruction and it is recorded here as a condition of the programme rather than a preference.
 
@@ -193,17 +275,21 @@ This is a plain one-sample t against zero. It assumes trades are independent. Th
 
 Trades overlap in time and cluster by regime. Nothing in the reported t accounts for that. What was done instead: a date-shift null (the same rule shifted by a random number of days, 200 replicates), a drift null (the same trade with a random entry inside the same session and the same holding period), a session null for the opening-range family, and a delay-decay test for the Tokyo cell. Those are all in the prereg with their results. What was not done: a block bootstrap, a HAC or Newey-West standard error, or a cluster-robust t by month or by year. Any of the four would be a legitimate correction and could only widen the interval. This is a real gap and it is the single biggest statistical weakness in the programme.
 
-### 1.13 The multiple-testing derivation
+### 1.13 The multiple-testing derivation, threshold by threshold
 
-The bar is the two-sided 5 percent Bonferroni threshold over the number of configurations actually run:
+This is a documentary reconstruction of what was preregistered and applied, not a new calculation. Every number below comes from the preregistration record.
 
-bar(N) = z such that 2 x (1 - Phi(z)) = 0.05 / N, equivalently z = Phi^-1(1 - 0.05/(2N))
+**The test and the null.** For a cell or a rule, the statistic is the one-sample t of per-trade R against zero: H0 is that the true mean R is zero, H1 is that it is not zero. The convention is two-sided. The significance level is 5 percent. The statistic is referred to the normal distribution rather than to a t distribution with n-1 degrees of freedom; at the sample sizes involved, from 262 trades upward, the two agree to three decimal places, and the normal is what was used. Where a cell has fewer than 30 trades no statistic is reported at all.
 
-Inputs. N is the number of configurations run in the family or in the programme, counted from the declared grid and not from the number reported. The significance level is 5 percent two-sided. The correction is Bonferroni, which controls the family-wise error rate and is therefore conservative relative to a false-discovery-rate procedure.
+**The correction.** Bonferroni over the number of configurations in the family being corrected: bar(N) = Phi^-1(1 - 0.05/(2N)). Family-level and programme-wide are different corrections over different N, and both were published rather than one being presented as the other.
 
-The values this formula produces, and which the programme used: N=20 gives 3.023, N=280 gives 3.748, N=1,643 gives 4.170, N=1,923 gives 4.206, N=51,800 gives 4.899. Every published bar in this programme is reproduced to four decimal places by this one formula, which is the check that the derivation was applied consistently across the whole search.
+**The configuration counts, and how each was derived.** The sparse family grid is 140 cells per family configuration set, each run over 27 combinations, giving 3,780. The dense grid is 140 cells over 343 combinations, giving 48,020. The programme-wide figure is the sum: 3,780 plus 48,020 equals 51,800, which is the N behind the 4.899 bar. The per-cell figures use the cell count of the family being corrected: 20 cells gives 3.023, 40 cells gives 3.227, 280 cells gives 3.748, 540 cells gives 3.909, 1,643 cells gives 4.170 and 1,923 cells gives 4.206.
 
-The choice of Bonferroni over a false-discovery-rate procedure is a choice: at 10 percent false discovery over the same configuration count the bars would be lower, and a per-family bar with no cross-family correction would be lower still. The family-only figure of 3.023 is reported alongside for that reason, so that a reader who thinks the cross-family correction is too harsh can see what passes without it. One cell does: the gold level cell at t 3.12.
+**Worked derivation for each published threshold.** For N=20: 0.05/(2x20) = 0.00125, Phi^-1(0.99875) = 3.023. For N=40: 0.05/80 = 0.000625, Phi^-1(0.999375) = 3.227. For N=280: 0.05/560 = 8.929e-5, Phi^-1(1-8.929e-5) = 3.748. For N=540: 0.05/1080 = 4.630e-5, Phi^-1 = 3.909. For N=1,643: 0.05/3286 = 1.522e-5, Phi^-1 = 4.170. For N=1,923: 0.05/3846 = 1.300e-5, Phi^-1 = 4.206. For N=51,800: 0.05/103600 = 4.826e-7, Phi^-1 = 4.899.
+
+**Treatment of failed, abandoned, mirrored and duplicate configurations.** Failed and abandoned configurations count in N: a configuration that was run and produced nothing still consumed a test, and excluding it would lower the bar. Mirrored pairs count once in the multiplicity family even though both are reported, because a rule and its mirror are one hypothesis: this applies to 63 and 64, 65 and 66, 91 and 92, 96 and 97 and 41 to 44. Duplicates count once: 55 and 59, 77 and 82, and the 50/51/52 group are each one configuration. The counts above are the counts as they were fixed before the runs, and the reconciliation against the actual number of rows executed is a requirement recorded in section 2, item 20, and in the ledger rules in section 9.
+
+**Why the earlier statement was insufficient.** The preregistration described the bar as the t at which the expected number of false discoveries across the search falls below one. That description is consistent with the formula but does not determine it: expected false discoveries below one is satisfied by any Bonferroni-style correction at any nominal level, and it does not say which level, which tail convention or which distribution. The formula, the level, the tail and the distribution above are the operative ones, and they reproduce every published threshold to four decimal places.
 
 ### 1.14 The two-implementation gate and its acceptance conditions
 
@@ -245,7 +331,9 @@ The instruments are five then eight, chosen by data availability and by being th
 
 ### 1.17 Confirmed facts
 
-Every family is negative or zero at its pooled median. The best cell anywhere was the Donchian Nasdaq long at +0.1883R, t 5.00, and it failed out of sample at -0.0137R. His 56 shapes run between -0.21 and +0.0066 pooled on unseen instruments. The eight unseen instruments are worse than the five originals on every cell tested, which is the signature of a selected sample rather than a general effect. No rule in the programme produces the 0.325R per trade needed to reach 13R inside 60 days at the contractual 1 percent cap.
+Every family is negative or zero at its pooled median. The best cell anywhere was the Donchian Nasdaq long at +0.1883R, t 5.00, and it failed out of sample at -0.0137R. His 56 shapes run between -0.21 and +0.0066 pooled on unseen instruments.
+
+The unseen-instrument comparison needs four separate statements, because the eight instruments are not all usable and a claim made across all eight would not be supported by the evidence. First, the set as originally selected: eight instruments, SPXUSD, GRXEUR, UKXGBP, AUDUSD, USDCAD, USDCHF, EURJPY and GBPJPY, chosen for availability and because his broker offers them. Second, the usable set: seven of those eight, because GRXEUR carries the scale break recorded in section 1.3a and is excluded from every pool. Third, results including GRXEUR: those exist in the raw record and are artefacts of the break, including a Donchian long figure of +1.05R on 519 trades and range and channel figures in the third block, and they are withdrawn rather than reported. Fourth, results excluding GRXEUR: these are the only figures this document quotes, and the comparison they support is that the seven usable unseen instruments are worse than the five originals on every cell tested. The claim is therefore about seven instruments, not eight, and the version of this sentence that said eight was wrong and is withdrawn. No rule in the programme produces the 0.325R per trade needed to reach 13R inside 60 days at the contractual 1 percent cap.
 
 ### 1.18 Unresolved questions
 
@@ -329,37 +417,93 @@ The four lines that matter most for his purposes are 4, 9, 10 and 13. The first 
 
 ## 3. Previous strategy coverage and duplicate matrix
 
-Every one of his 69 numbered strategies, in exactly one of six categories. No-result is not a positive result: a row in the not-run, gate-failed or covered category has no evidence either way and must not be read as a survivor.
+Every strategy numbered 33 to 101 appears exactly once in the outcome column below, in one of five mutually exclusive categories. Evidence quality is reported in separate columns, because quality is not an outcome: a rule can be negative on four instruments and negative on seven, and both are the same outcome with different evidence behind it. The two must not be merged, and neither is a sixth outcome.
 
-Negative, pooled below zero with a t that rules out zero:
-34 Resistance Rejection (-0.0582), 35 Support Breakout (-0.0387), 37 Break and Retest (-0.0253), 38 Role Reversal (-0.0248), 40 Multiple-Touch Resistance (-0.0540), 42 Previous Day Low Breakdown (-0.0364), 44 Previous Week Low Breakdown (-0.0477), 45 Round Number Rejection (-0.0466), 47 N-Bar Range Breakout (-0.0252), 48 Range Breakout (-0.1043), 49 Breakout and Retest (-0.0341), 50 Failed Breakout (-0.0490), 51 Bull Trap (-0.0781), 53 Compression Breakout (-0.0365), 54 Inside Bar Cluster (-0.2135), 56 Bull Flag (-0.0612), 57 Bear Flag (-0.0407), 60 First Pullback After Breakout (-0.0526), 61 Consecutive Range Expansion (-0.0305), 62 Failed Range Breakout (-0.0347), 65 Previous High Sweep (-0.0564), 69 Sweep + BOS (-0.0835), 71 Sweep + Displacement (-0.0241), 72 Internal Liquidity Sweep (-0.0437), 73 External Liquidity Sweep (-0.0272), 76 Bearish FVG (-0.0393), 77 FVG 50% Retracement (-0.0295), 78 FVG Full Fill (-0.0266), 79 Inverse FVG (-0.0410), 80 FVG + BOS (-0.0325), 82 Consequent Encroachment (-0.0295), 86 Breaker Block (-0.0368), 89 Balanced Price Range (-0.0771), 91 Asian High Sweep (-0.0779), 94 London False Breakout (-0.0375), 96 Previous Session High Sweep (-0.0548), 98 Daily Open Reclaim (-0.0377), 99 Opening Range Retest (-0.0432), 100 Session Reversal (-0.0317)
+The five outcomes, defined so that each row falls in exactly one. Negative with evidence against zero: pooled mean R below zero with a two-sided |t| of at least 2. Near-zero or statistically inconclusive: everything else that ran, which includes negative means whose t does not reach 2 and positive means of any size. Not run: no evidence in either direction. Implementation gate failed: two implementations disagreed, so no number may be quoted. Covered by an earlier family: tested inside F1 to F7 and not re-run.
 
-Near-zero, pooled above zero but inside the noise band of plus 0.02R:
-41 Previous Day High Breakout (+0.0015, t +0.22), 66 Previous Low Sweep (+0.0046, t +0.41), 75 Bullish FVG (+0.0015, t +0.14), 92 Asian Low Sweep (+0.0066, t +0.58)
+Quality fields, which may overlap and are not outcomes: the number of instruments contributing to the pooled figure out of seven usable; the total trade count; whether any contributing instrument has fewer than 30 trades; and any data limitation that applies.
 
-Not run, no evidence in either direction:
-63 Equal High Sweep (not run, compute limit), 64 Equal Low Sweep (not run, compute limit)
+| # | outcome | pooled meanR | t | trades | instruments | quality note |
+|---|---|---|---|---|---|---|
+| 33 | negative with evidence against zero | -0.0169 | -2.57 | 31339 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 34 | negative with evidence against zero | -0.0582 | -9.37 | 34694 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 35 | negative with evidence against zero | -0.0387 | -5.72 | 29629 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 37 | negative with evidence against zero | -0.0253 | -5.42 | 62165 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 38 | negative with evidence against zero | -0.0248 | -3.22 | 22672 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 40 | negative with evidence against zero | -0.0540 | -8.22 | 31052 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 42 | negative with evidence against zero | -0.0364 | -4.81 | 23573 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 44 | negative with evidence against zero | -0.0477 | -5.51 | 18031 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 45 | negative with evidence against zero | -0.0466 | -4.91 | 14968 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 47 | negative with evidence against zero | -0.0252 | -2.58 | 14206 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 48 | negative with evidence against zero | -0.1043 | -3.48 | 1464 | 3 | 3 of 7 usable; GRXEUR excluded throughout |
+| 49 | negative with evidence against zero | -0.0341 | -2.67 | 8251 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 50 | negative with evidence against zero | -0.0490 | -4.95 | 13755 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 51 | negative with evidence against zero | -0.0781 | -5.91 | 7610 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 54 | negative with evidence against zero | -0.2135 | -3.15 | 262 | 6 | 6 of 7 usable; some instrument under 30 trades; GRXEUR excluded throughout |
+| 60 | negative with evidence against zero | -0.0526 | -4.83 | 11321 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 61 | negative with evidence against zero | -0.0305 | -2.44 | 8707 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 62 | negative with evidence against zero | -0.0347 | -4.09 | 18834 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 65 | negative with evidence against zero | -0.0564 | -5.33 | 11999 | 6 | 6 of 7 usable; GRXEUR excluded throughout |
+| 69 | negative with evidence against zero | -0.0835 | -2.85 | 1539 | 6 | 6 of 7 usable; GRXEUR excluded throughout |
+| 72 | negative with evidence against zero | -0.0437 | -4.09 | 11818 | 6 | 6 of 7 usable; GRXEUR excluded throughout |
+| 73 | negative with evidence against zero | -0.0272 | -2.02 | 7414 | 6 | 6 of 7 usable; GRXEUR excluded throughout |
+| 76 | negative with evidence against zero | -0.0393 | -3.42 | 10248 | 6 | 6 of 7 usable; GRXEUR excluded throughout |
+| 77 | negative with evidence against zero | -0.0295 | -3.18 | 15691 | 6 | 6 of 7 usable; GRXEUR excluded throughout |
+| 78 | negative with evidence against zero | -0.0266 | -3.94 | 29610 | 6 | 6 of 7 usable; GRXEUR excluded throughout |
+| 79 | negative with evidence against zero | -0.0410 | -4.02 | 12969 | 6 | 6 of 7 usable; GRXEUR excluded throughout |
+| 80 | negative with evidence against zero | -0.0325 | -4.96 | 31487 | 6 | 6 of 7 usable; GRXEUR excluded throughout |
+| 82 | negative with evidence against zero | -0.0295 | -3.18 | 15691 | 6 | 6 of 7 usable; GRXEUR excluded throughout |
+| 86 | negative with evidence against zero | -0.0368 | -4.83 | 23267 | 6 | 6 of 7 usable; GRXEUR excluded throughout |
+| 89 | negative with evidence against zero | -0.0771 | -2.01 | 905 | 5 | 5 of 7 usable; GRXEUR excluded throughout |
+| 91 | negative with evidence against zero | -0.0779 | -7.11 | 11151 | 5 | 5 of 7 usable; GRXEUR excluded throughout |
+| 94 | negative with evidence against zero | -0.0375 | -4.30 | 17723 | 5 | 5 of 7 usable; GRXEUR excluded throughout |
+| 96 | negative with evidence against zero | -0.0548 | -3.80 | 6396 | 4 | 4 of 7 usable; GRXEUR excluded throughout |
+| 98 | negative with evidence against zero | -0.0377 | -3.06 | 8868 | 4 | 4 of 7 usable; GRXEUR excluded throughout |
+| 99 | negative with evidence against zero | -0.0432 | -3.97 | 11380 | 4 | 4 of 7 usable; GRXEUR excluded throughout |
+| 100 | negative with evidence against zero | -0.0317 | -3.18 | 13540 | 4 | 4 of 7 usable; GRXEUR excluded throughout |
+| 36 | near-zero or statistically inconclusive | -0.0029 | -0.47 | 36639 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 39 | near-zero or statistically inconclusive | -0.0134 | -1.91 | 29068 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 41 | near-zero or statistically inconclusive | +0.0015 | +0.22 | 28229 | 7 | 7 of 7 usable; some instrument under 30 trades; GRXEUR excluded throughout |
+| 43 | near-zero or statistically inconclusive | -0.0094 | -1.24 | 23890 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 52 | near-zero or statistically inconclusive | -0.0139 | -0.93 | 6167 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 53 | near-zero or statistically inconclusive | -0.0365 | -1.97 | 3937 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 55 | near-zero or statistically inconclusive | -0.0196 | -1.91 | 12736 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 56 | near-zero or statistically inconclusive | -0.0612 | -1.61 | 927 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 57 | near-zero or statistically inconclusive | -0.0407 | -1.08 | 956 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 58 | near-zero or statistically inconclusive | -0.0032 | -0.39 | 21022 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 59 | near-zero or statistically inconclusive | -0.0196 | -1.91 | 12736 | 7 | 7 of 7 usable; GRXEUR excluded throughout |
+| 66 | near-zero or statistically inconclusive | +0.0046 | +0.41 | 10964 | 6 | 6 of 7 usable; some instrument under 30 trades; GRXEUR excluded throughout |
+| 67 | near-zero or statistically inconclusive | -0.0121 | -1.21 | 13901 | 6 | 6 of 7 usable; GRXEUR excluded throughout |
+| 68 | near-zero or statistically inconclusive | -0.0088 | -0.82 | 11732 | 6 | 6 of 7 usable; GRXEUR excluded throughout |
+| 70 | near-zero or statistically inconclusive | -0.0165 | -1.06 | 5563 | 6 | 6 of 7 usable; GRXEUR excluded throughout |
+| 71 | near-zero or statistically inconclusive | -0.0241 | -1.47 | 4991 | 6 | 6 of 7 usable; GRXEUR excluded throughout |
+| 75 | near-zero or statistically inconclusive | +0.0015 | +0.14 | 11334 | 6 | 6 of 7 usable; some instrument under 30 trades; GRXEUR excluded throughout |
+| 81 | near-zero or statistically inconclusive | -0.0127 | -0.78 | 5083 | 6 | 6 of 7 usable; GRXEUR excluded throughout |
+| 92 | near-zero or statistically inconclusive | +0.0066 | +0.58 | 10636 | 5 | 5 of 7 usable; some instrument under 30 trades; GRXEUR excluded throughout |
+| 97 | near-zero or statistically inconclusive | -0.0055 | -0.36 | 5847 | 4 | 4 of 7 usable; GRXEUR excluded throughout |
+| 63 | not run | no number | - | - | - | not run, compute limit |
+| 64 | not run | no number | - | - | - | not run, compute limit |
+| 46 | implementation gate failed | no number | - | - | - | two implementations disagreed |
+| 87 | implementation gate failed | no number | - | - | - | two implementations disagreed |
+| 88 | implementation gate failed | no number | - | - | - | two implementations disagreed |
+| 74 | covered by an earlier family | no number | - | - | - | covered by F7 |
+| 83 | covered by an earlier family | no number | - | - | - | covered by F4 |
+| 84 | covered by an earlier family | no number | - | - | - | covered by F4 |
+| 85 | covered by an earlier family | no number | - | - | - | covered by F4 |
+| 90 | covered by an earlier family | no number | - | - | - | covered by F6 |
+| 93 | covered by an earlier family | no number | - | - | - | covered by F6 |
+| 95 | covered by an earlier family | no number | - | - | - | covered by F6 |
+| 101 | covered by an earlier family | no number | - | - | - | covered by F6 |
 
-Gate failed, two implementations disagreed, no number may be quoted:
-46 Supply/Demand Retest, 87 Mitigation Block, 88 Displacement Retracement
+Counts by outcome: negative with evidence against zero 36, near-zero or statistically inconclusive 20, not run 2, implementation gate failed 3, covered by an earlier family 8. Total 69.
 
-Covered by an earlier family, tested there and not re-run:
-74 Failed Swing Breakout (F7), 83 Bullish Order Block (F4), 84 Bearish Order Block (F4), 85 Order Block Retest (F4), 90 Asian Range Breakout (F6), 93 London Range Breakout (F6), 95 New York Opening Range Breakout (F6), 101 First-Hour Breakout (F6)
+Reconciliation of the eleven rows the review reported as missing: 33, 36, 39, 43, 52, 58, 67, 68, 70, 81 and 97. Every one of them exists in the raw record and every one carries a number; none was inferred. They were absent from the earlier version of this section because the listing that produced it filtered on a pooled mean at or below minus 0.02, and those eleven sit between minus 0.02 and zero. A filter that was intended to order a display silently removed them from the only place they appeared. They are now listed individually, and the categories are defined by a rule rather than by a display threshold. The values: 33 -0.0169 t -2.57 on 31,339 trades; 36 -0.0029 t -0.47 on 36,639; 39 -0.0134 t -1.91 on 29,068; 43 -0.0094 t -1.24 on 23,890; 52 -0.0139 t -0.93 on 6,167; 58 -0.0032 t -0.39 on 21,022; 67 -0.0121 t -1.21 on 13,901; 68 -0.0088 t -0.82 on 11,732; 70 -0.0165 t -1.06 on 5,563; 81 -0.0127 t -0.78 on 5,083; 97 -0.0055 t -0.36 on 5,847.
 
-Partial coverage, a number exists but rests on fewer than seven usable instruments or on a thin sample:
-41 Previous Day High Breakout (7), 48 Range Breakout (3), 54 Inside Bar Cluster (6), 66 Previous Low Sweep (6), 75 Bullish FVG (6), 89 Balanced Price Range (5), 91 Asian High Sweep (5), 92 Asian Low Sweep (5), 94 London False Breakout (5), 96 Previous Session High Sweep (4), 97 Previous Session Low Sweep (4), 98 Daily Open Reclaim (4), 99 Opening Range Retest (4), 100 Session Reversal (4)
+Duplicate findings, where two of his shapes are the same rule written twice. These are duplicate configurations for multiplicity purposes and are counted once, not twice: 55 and 59 are identical to four decimal places, because descending swing highs with ascending swing lows already implies a contracting range; 77 and 82 are the same rule under two names and produce identical numbers; 50 applied to either boundary produces 51 and 52 on their respective sides. The mirror pairs 63 and 64, 65 and 66, 91 and 92, 96 and 97 and 41 to 44 are separate rows in his list and are reported separately, but each pair is one hypothesis and is counted as one configuration in any multiplicity family.
 
-Duplicate findings, where two of his shapes are the same rule written twice:
-55 triangle breakout and 59 wedge breakout are identical to four decimal places: descending swing highs with ascending swing lows already implies a contracting range, so the extra wedge condition adds nothing.
-50 failed breakout and 51 bull trap and 52 bear trap are one rule with two names: 50 applied to either boundary produces 51 and 52 on their respective sides.
-37 break and retest and 38 role reversal were separated only by requiring a close back beyond the level in 38; without that they are the same shape.
-77 FVG 50 percent retracement and 82 consequent encroachment are the same rule under two names and produce identical numbers.
-63 and 64 equal high and equal low sweep are mirrors of each other, as are 65 and 66, 91 and 92, 96 and 97, and 41 to 44. Mirror pairs are reported separately because his list has them separately, but they are one hypothesis tested twice.
+Overlap with the seven earlier families, so that no shape is double counted as new evidence: F1 covers his pin bar and engulfing ideas; F2 covers 33 to 36 and 41 to 45; F3 covers 69 and PA-06; F4 covers 83 to 85; F5 covers 55 and 59; F6 covers 90, 93, 95 and 101; F7 covers 74, 50, 51, 52 and 62.
 
-Overlap with the seven earlier families, stated so that no shape is double counted as new evidence:
-F1 candlesticks covers his pin bar and engulfing ideas; F2 levels covers 33 to 36 and 41 to 45; F3 structure covers 69 and his PA-06; F4 order blocks covers 83 to 85; F5 geometry covers 55 and 59; F6 opening range covers 90, 93, 95 and 101; F7 failed breakout covers 74, 50, 51, 52 and 62.
-
-Net position: 56 of 69 rows carry a number, 13 carry none, and of the 56 not one is positive outside its own noise. Two of his twelve shortlist experiments, PA-10 pin bar at a swing level and PA-12 double top and bottom, have never been run in any form.
+Net position: 56 of 69 rows carry a number, 13 carry none, and not one of the 56 is positive outside its own noise. Two of his twelve shortlist experiments, PA-10 pin bar at a swing level and PA-12 double top and bottom, have never been run in any form.
 
 ---
 
@@ -371,9 +515,15 @@ The target is 13R. It is 13R because the two phases require 8 percent and then 5
 
 The 1 percent cap is not our modelling choice. It is contractual: FundingPips Terms Appendix A, made binding by clause 9(b)(iv), caps risk at 1 percent per trade, trade idea or position and caps the largest losing trade at 1 percent of account size, with breach exposing termination and no refund under 9(d) and 9(e). The scope aggregates same-instrument same-direction positions and re-entries within ten minutes of a losing close, so the cap cannot be multiplied across correlated positions.
 
-It follows that the research target is not 13R as a wish; it is the per-trade edge that reaches 13R inside 60 days at that cap. At the frequency the best rules actually trade, roughly 40 trades per 60 days, 13R in 60 days requires 0.325R per trade exactly: 13 divided by 40 is 0.325 with no rounding. Earlier messages from me used 0.32R; that was this figure rounded down and 0.325R is the number the programme is judged against. The best figure measured anywhere in this programme, on the instruments and period where it was found, is +0.19R per trade at only 10 trades per 60 days, and out of sample it is +0.006R. Stated at each rule's own frequency, the gap to 13R is a factor of six at best and a factor of fifty in practice.
+It follows that the research target is not 13R as a wish; it is the per-trade edge that reaches 13R inside 60 days at that cap, and that edge is not a constant. It is a function of how often the rule actually trades:
 
-Every hypothesis in section 5 is therefore judged against 0.325R at its own measured frequency, not against zero. A hypothesis that produces a statistically real +0.05R is a failure for this purpose and must be reported as one.
+required mean R per trade = 13R divided by executable trades in 60 calendar days
+
+0.325R is the reference value of that expression at exactly 40 executable trades, and it is the only frequency at which 0.325R is the hurdle. At 10 trades per 60 days the hurdle is 1.30R; at 100 it is 0.13R. Executable trades means trades the account can actually take after the account's own constraints, which are the 1 percent aggregate trade-idea cap, the minimum lot size and quantisation, and the daily loss limit, not the raw signal count. A rule that fires 200 times and is capped down to 60 has a hurdle set by 60. Frequency must therefore come from a preregistered method, and the method must say how executable trades are counted before any result is seen.
+
+The best figure measured anywhere in this programme, on the instruments and period where it was found, is +0.19R per trade at only 10 trades per 60 days, so its hurdle is 1.30R and it is short by a factor of 6.8. Out of sample the same rule is +0.006R. The fastest rule that ever cleared a bar, the Tokyo-session cell, trades 41 times per 60 days at +0.053R, so its hurdle is 0.317R and it is short by a factor of 6.1. Nothing measured is closer than a factor of six on either route.
+
+Every hypothesis in section 5 is therefore judged against 13R divided by its own executable trades in 60 calendar days, not against zero, and not against a fixed number. A hypothesis that produces a statistically real +0.05R is a failure for this purpose and must be reported as one.
 
 ### 4.2 What the next programme will not do
 
@@ -393,13 +543,13 @@ Unchanged from the audit: written spec, two implementations, agreement on count,
 
 ### 4.6 Deliverable of the next programme
 
-One table, one row per hypothesis, with: declared direction, measured effect, trade count, plain t, block-bootstrap t, out-of-sample effect, and a pass or fail against the 0.325R threshold. A hypothesis that fails is recorded and not repaired.
+One table, one row per hypothesis, with: declared direction, measured effect, trade count, plain t, block-bootstrap t, out-of-sample effect, and a pass or fail against the frequency-adjusted hurdle. A hypothesis that fails is recorded and not repaired.
 
 ---
 
 ## 5. Prioritised new hypothesis register
 
-His eight research directions were each tested against the register first. Two are already inside what we have run and are dropped. One is a duplicate of another. Five survive, and they are ordered by how much genuinely new information each carries and by whether the mechanism could plausibly produce an effect large enough to matter at 0.325R.
+His eight research directions were each tested against the register first. Two are already inside what we have run and are dropped. One is a duplicate of another. Six survive, and they are ordered by how much genuinely new information each carries and by whether the mechanism could plausibly produce an effect large enough to matter at the frequency-adjusted hurdle rather than at a fixed 0.325R. The sixth, H6, was added in the second review round: it was previously a second reading inside H1 and is now registered separately because it does not depend on N and is therefore a different hypothesis.
 
 ### Dropped, with the reason
 
@@ -459,7 +609,7 @@ Declared direction: not declared in advance, because the honest answer is that w
 
 H1 first: new variable, continuous, cheap to test, plausible frequency. H2 second: new data structure, highest information content, lower frequency. H3 third: the only opposite-direction hypothesis. H4 fourth: partly covered, but the continuous form is new. H5 last: descriptive only.
 
-Every one of them is judged against 0.325R per trade at its measured frequency, and against 0.325R on the unseen instruments specifically. A hypothesis that reaches +0.10R with a t of 6 still fails this programme, and the report will say so in the same sentence as the number.
+Every one of them is judged against 13R divided by its own executable trades in 60 calendar days, on discovery, on validation and on the unseen instruments separately, with the measured effect, the required hurdle and the shortfall reported together in every case. A hypothesis that reaches +0.10R with a t of 6 still fails this programme, and the report will say so in the same sentence as the number.
 
 ---
 
@@ -472,25 +622,41 @@ Common to all five: H4 bars built in Europe/London time from one-minute quotes; 
 ### H1. Close location within a multi-bar range
 
 Signal at bar t. Let H = the highest high of bars t-N to t-1 inclusive and L = the lowest low of the same bars. Let q = (close[t] - L) / (H - L), computed only when H > L. Signal long if q >= 0.8, short if q <= 0.2, no signal otherwise.
-Parameters: N in 10, 20, 40 and reading in A, B, where reading A is q against the prior N bars as written above and reading B is q computed against the current bar's own high and low. Six configurations, not three. The reported cell is reading A at N=20, fixed in advance as the median of the declared grid.
+Parameters: N in 10, 20, 40. Three configurations. The reported cell is N=20, fixed in advance as the median of the declared grid.
 Expected trades: an estimate of 250 to 400 per instrument per ten years, to be confirmed by a signal census before any trade simulation. The census is a count of signals, not a backtest, and it will be run only with his approval.
 Data requirement: H4 OHLC only. No session, no news, no volume.
 Duplicate check: not covered by any of the 69 shapes or the seven families. F2 used level crossings, not the position of a close inside its own range. Nearest neighbour is his 36 resistance breakout, which is a threshold crossing at a single price rather than a quintile of the range, and 47, which is a breakout of an N-bar extreme rather than a location inside it.
-Second reading, implemented and labelled. Reading B computes q against the current bar's own high and low rather than the prior N bars. The two are not interchangeable: A is a location inside a recent range, B is a location inside one bar. Both are run, both are reported, and both enter the configuration count in section 7.5.
+The earlier draft of H1 carried a second reading that computed q against the current bar's own high and low. It is removed from H1, because that quantity does not depend on N and is therefore not the multi-bar range hypothesis at all: with N absent, the parameter grid has nothing to vary. It is registered separately as H6 below, with its own rationale, duplicate screen and multiplicity treatment, and it is not folded into H1.
+
+### H6. Single-bar close location, registered separately
+
+Signal at bar t. Let q = (close[t] - low[t]) / (high[t] - low[t]), computed only when high[t] > low[t]. Signal long if q >= 0.8, short if q <= 0.2, no signal otherwise.
+Rationale, as a hypothesis only: if the information in close location is about acceptance of an extreme rather than about the range it sits in, it should appear inside a single bar as well as across N. This is a weaker claim than H1 and it is registered separately because it is a different hypothesis, not a variant of H1.
+Parameters: none. The 0.8 and 0.2 thresholds are fixed, not searched. One configuration.
+Duplicate check: no rule in the 69 shapes or the seven families conditions on where a close sits inside its own bar. Nearest neighbour is the pin-bar idea in his PA-10, which is not in the tested set and which conditions on the body-to-range ratio rather than the close position.
+Expected trades: an estimate of 400 to 700 per instrument per ten years, to be confirmed by the same census. It is the highest-frequency hypothesis in the register and therefore faces the lowest hurdle, which is exactly why it must not also be the most heavily searched.
 
 ### H2. Multi-timeframe price agreement
 
-Two states. Fast state on H4: +1 if close > the 50-bar high of the previous 50 bars, -1 if close < the 50-bar low, 0 otherwise. Slow state on the daily series built from the same one-minute data: the same rule with 50 daily bars.
+Completed daily bars only. A daily bar is built from the same one-minute archives in Europe/London time, spanning 00:00 to 23:59 London, with the open taken from the first minute of the day, the high and low from the day's extremes and the close from the last minute. A daily bar is complete, and therefore usable, only from 00:00 London of the following day. No partial daily bar may be used, and no value derived from a partial day may enter a signal: this is the only place in H2 where look-ahead could enter and it is excluded by construction.
+
+H4 to daily alignment. At H4 bar t, the most recent usable daily bar is the last one that completed strictly before t. If t falls on the first H4 bar of a new London day, the daily bar that has just completed is the previous day and is usable; the current day is not.
+
+Missing bars and weekends. Days with no bars, which are weekends and holidays, produce no daily bar and are skipped rather than forward-filled: the slow state carries the value from the last completed daily bar. H4 bars are never forward-filled. A day with fewer than 20 one-minute bars is treated as a missing day rather than as a low-quality daily bar.
+
+Fast state on H4: +1 if close > the 50-bar high of the previous 50 bars, -1 if close < the 50-bar low, 0 otherwise. Slow state on the completed daily series: the same rule with 50 daily bars.
 Signal at bar t: long if fast = +1 and slow = +1, short if fast = -1 and slow = -1, no signal if either is 0 or they disagree.
 Parameters: the 50-bar lookback in 20, 50, 100 on both timeframes, moved together, three cells.
 Expected trades: an estimate of 40 to 120 per instrument per ten years. This is the lowest-frequency hypothesis in the register and the estimate is the least reliable of the five; it is a named gap to be filled by the census.
-Data requirement: H4 and daily bars from the same source and the same timezone conversion.
+Data requirement: H4 and daily bars from the same source and the same timezone conversion, with the daily series built by the rule above rather than by resampling the H4 series.
+Signal frequency: the state is evaluated on every H4 bar, so the frequency is bounded by the number of H4 bars on which both states are non-zero and agree, which the census will count before any trade simulation.
 Duplicate check: no rule in the programme used two timeframes. Nearest neighbour is 47 at two horizons run separately, which is not agreement testing because the two states were never combined into one decision.
 
 ### H3. Loss of follow-through after persistence
 
 Define a persistence count k at bar t as the number of consecutive H4 bars, ending at t, whose closes are each above the previous close, or each below it. Signal at bar t: short if k >= K and the run is upward, long if k >= K and the run is downward.
 Firing convention, declared. The signal fires on every bar whose persistence count is at or above K, not once per run. The once-per-run variant is implemented and reported as the second convention. The declared default is per-bar because the programme's engine allows overlapping trades and every other rule in it fires per bar, so per-bar firing keeps H3 comparable to them.
+Re-entry and overlap. Under the per-bar convention a qualifying run generates one signal per qualifying bar, so consecutive bars inside the same run each generate a trade and those trades overlap. There is no suppression of a new signal while an earlier one is open. Under the once-per-run convention exactly one signal is generated per run, at the first bar where the count reaches K, and no further signal until the run ends and a new run begins. The run ends at the first bar whose close is not in the same direction as the previous close.
 Parameters: K in 4, 6, 8 and convention in per-bar, once-per-run. Six configurations. The reported cell is per-bar at K=6.
 Expected trades: an estimate of 60 to 150 per instrument per ten years.
 Data requirement: H4 closes only.
@@ -507,13 +673,21 @@ Candidate impulse selection. At bar t, consider every confirmed pivot pair (a, b
 
 Tie-breaking. If two pairs have the same size to within one tick, the one whose extreme bar b is later is selected. If no confirmed pivot pair satisfies the window, no signal is generated: there is no fallback to a lower-timeframe swing and no substitution of the highest high for a pivot high.
 
+Overlapping impulses and the one-trade-per-impulse policy. Two candidate impulses can overlap in time, and the selected impulse at bar t is the largest qualifying one, so at most one signal is generated per bar. Once an impulse has generated a signal it may not generate a second one: the impulse is marked consumed and cannot be selected again until a new pivot pair forms. A trade is therefore not re-entered on the same impulse, and if the selected impulse is still the largest at a later bar, no second signal is produced from it.
+
+Depth outside the unit interval. Depth can be negative, when price has extended beyond the impulse extreme, and greater than one, when price has retraced past the impulse origin. Negative depth is not a pullback and generates no signal. Depth above one means the impulse has been fully retraced and also generates no signal. Only depth in 0 to 1 is eligible, and the shallowest third is 0 to 0.33 within that interval.
+
+Signal frequency. One signal per bar at most, one signal per impulse, so the frequency is bounded above by the number of distinct impulses per window, not by the number of bars.
+
 Mirrored depth for the short side. For a downward impulse from pivot high a to pivot low b, depth d = (close[t] - impulse low) / impulse size, which is the same expression as the long side with the sign of the move reversed: d is zero at the impulse low and one at the impulse high. A shallow pullback is a close near the impulse low, which is the mirror of a close near the impulse high on the long side. The shallowest third is d in 0 to 0.33 on both sides.
-Parameters: M in 10, 20, 40; U in 3, 6, 12; both moved independently, six cells. The depth thirds are fixed at 0 to 0.33, 0.33 to 0.66 and 0.66 to 1.0 of the impulse and are not a parameter.
+Parameters: M in 10, 20, 40 and U in 3, 6, 12, moved independently, which gives nine combinations, not six. The earlier text said six and was arithmetically wrong; all nine are declared and all nine are counted in section 7.5. The depth thirds are fixed at 0 to 0.33, 0.33 to 0.66 and 0.66 to 1.0 of the impulse and are not a parameter.
 Expected trades: an estimate of 100 to 250 per instrument per ten years.
 Data requirement: H4 OHLC, pivot rule fixed at two bars either side, identical to the pivot rule used in F2 and F3 so that the two are comparable.
 Duplicate check: his 60 first pullback is binary, requires a broken boundary and takes only the first retracement. This takes any depth in the shallowest third inside a window, with no boundary.
 
 ### H5. Intraday directional drift, descriptive only
+
+Observation timeframe, one only. The census uses H1 bars and nothing else. The earlier text said "the H4 or M30 bar", which treated two different bar lengths as interchangeable observations of the same hour; they are not, and H4 cannot represent an hour at all. H4 and M30 are removed from this hypothesis.
 
 Aggregation, fixed. The census uses H1 bars built from the same one-minute archives, in Europe/London time, and reports for each hour h the mean of (close of the H1 bar starting in hour h minus its open), divided by the ATR of the day, with its count. H1 is used because an H4 bar spans four hours and cannot attribute a return to one of them, and because H1 is the finer grid that still has enough bars per hour per year to report a mean with a count.
 
@@ -528,62 +702,87 @@ Status: descriptive. No direction may be selected after observing the census and
 
 ## 7. Statistical validation protocol
 
-### 7.1 The threshold every hypothesis is judged against
+### 7.1 The hurdle every hypothesis is judged against
 
-0.325R per trade at the frequency the hypothesis actually trades, which is what 13R inside 60 days requires at the contractual 1 percent cap and about 40 trades per 60 days. A hypothesis that clears zero, or clears a conventional significance level, and does not clear 0.325R, has failed this programme. The report states both numbers in the same sentence: the measured effect and the distance to 0.325R.
+required mean R per trade = 13R divided by executable trades in 60 calendar days
 
-Where a hypothesis trades fewer than 40 times per 60 days, the required per-trade edge rises and is stated for that hypothesis at its own frequency: 13R divided by its trades per 60 days.
+13R is the two-phase target at the contractual 1 percent cap: 8 percent plus 5 percent, each R being 1 percent. Executable trades are trades the account can take after the 1 percent aggregate trade-idea cap, minimum lot size and quantisation, and the daily loss limit, counted by a preregistered method that fixes how they are counted before any result is seen. Raw signal counts are not executable trades and must not be substituted for them.
+
+0.325R is the reference value only at exactly 40 executable trades. A hypothesis trading 20 times per 60 days faces 0.65R; one trading 80 faces 0.1625R. The hurdle is therefore stated per hypothesis, from its own preregistered frequency, and never as a single programme-wide number.
+
+Applied consistently: for every result, in discovery, in validation and on the unseen instruments, the report gives three numbers together, the measured mean R, the required hurdle at that frequency, and the shortfall as a ratio. A hypothesis that clears zero, or clears t = 3.052, and does not clear its hurdle has failed this programme, and the report says so in the same sentence as the effect.
 
 ### 7.2 The gate
 
 Unchanged. Written spec, two independent implementations, agreement on trade count, entry price per trade and exit type, before any statistic is computed. A rule that fails the gate has no number.
 
-### 7.3 Data separation
+### 7.3 Data partitions, non-overlapping
 
-Discovery: the five original instruments, 2010-2025.
-Validation: 2015-2018 within the same five, used once per hypothesis to check the discovery effect is not a period artefact.
-Untouched out-of-sample: the eight unseen instruments, 2015-2025. Used once per hypothesis. Once a hypothesis has been run on them, it may not be modified and re-run; a modified version is a new hypothesis with no out-of-sample data left.
-Temporal holdout: 2005-2009 for USDJPY and EURUSD, gold unavailable.
+The earlier draft had discovery spanning 2010-2025 and validation spanning 2015-2018, which overlap: validation data sat inside discovery and could not have been held back from anything. The partitions are replaced with three periods that do not overlap.
 
-### 7.4 Nulls
+Discovery: the five original instruments, 2010-01-01 to 2014-12-31.
+Validation: the same five instruments, 2015-01-01 to 2018-12-31.
+Unseen: the eight unseen instruments, 2019-01-01 to 2025-12-31.
 
-Each hypothesis carries a matched null built before the run. For a hypothesis with n real trades, one replicate draws n entries as follows. For each real trade the replicate keeps its direction, its stop distance, its target distance, its expiry and its cost, and replaces only the entry bar: that bar is drawn uniformly at random from the same instrument, the same calendar month and the same hour-of-day bucket as the real entry, excluding bars inside the real trade's own holding period. If fewer than 10 eligible bars exist in that month and bucket, the month is widened to the calendar year before the draw. The replicate's statistic is the mean R over its n trades.
+How validation is used. Validation is looked at once per hypothesis, after the hypothesis and its parameters are frozen on discovery, and its only permitted use is to record whether the discovery effect survives. It may not change a parameter, a threshold, a direction or a definition. If a hypothesis fails on validation it is recorded as failed and not repaired. If a hypothesis is modified for any reason it becomes a new hypothesis, is re-registered, and has no validation data left: it goes to the unseen set only, and that is stated in its ledger row.
 
-The procedure is repeated 1,000 times with seed 20261215. The comparison is the real mean R against the 95th percentile of the 1,000 replicate means, not against their mean. A hypothesis passes the null only if the real mean exceeds that percentile.
+Why the unseen set is not pristine. The eight unseen instruments have already been examined in this programme for the seven families and the 56 shapes, so they are unseen with respect to the new hypotheses and not unseen with respect to the programme. That distinction is recorded here and in every ledger row: results on them are out-of-sample for the hypothesis under test and in-sample for the instrument set. The set is frozen at these eight for the next programme, no instrument may be added after a result is seen, and any future use of the same instruments for a further hypothesis weakens the claim further rather than renewing it.
 
-A date-shift null is run alongside it with the same replicate count and the same seed, shifting every entry by a random offset of between 1 and 250 bars.
+Temporal holdout: 2005-2009 for USDJPY and EURUSD only, gold unavailable, used once per hypothesis and only for hypotheses that survive the unseen set.
+
+### 7.4 The matched null and the date-shift null, fully specified
+
+**Eligible trigger population.** The population a random entry is drawn from is the set of bars on the same instrument that satisfy all of: the bar is inside the hypothesis's own trading calendar; its hour-of-day bucket equals the real entry's hour-of-day bucket; its calendar month equals the real entry's calendar month; and it is not inside the real trade's own holding period. If that set has fewer than 10 bars, the month restriction is widened to the calendar year and the hour bucket is kept; if it still has fewer than 10, the hypothesis is reported as not null-testable and no null result is claimed.
+
+**Sampling.** Each replicate entry is drawn uniformly with replacement from the eligible population, one draw per real trade, so a replicate may use the same bar twice and may skip bars. Sampling is with replacement because the population is finite and the real trade count is close to it in the high-frequency hypotheses.
+
+**Direction, stop, target, cost.** The replicate inherits all of them from the real trade it replaces: same direction, same stop distance in ATR, same target distance in ATR, same expiry, same cost in R. Only the entry bar changes. The stop and target prices are recomputed from the replicate's entry price, so the risk distance in price is preserved and the R normalisation is identical.
+
+**Overlap and dependence.** Replicates inherit the real trades' overlap structure, because each replicate trade keeps its real holding period. Cross-instrument dependence is preserved by drawing, for each replicate, one calendar-month shift that is applied to all instruments at once, so that the cross-section moves together rather than being scrambled instrument by instrument. Instrument-level dependence within a replicate is therefore kept.
+
+**Repetitions and seeds.** 1,000 replicates, seed 20261215 for the entry-randomisation null and seed 20261216 for the date-shift null, so that the two are not driven by the same random stream.
+
+**Statistic and comparison.** The statistic is the mean R over the replicate's trades. The real mean R is compared with the 95th percentile of the 1,000 replicate means, not with their mean and not with their standard deviation. A hypothesis passes only if the real mean exceeds that percentile.
+
+**The date-shift null.** Every entry is shifted by an integer number of bars drawn uniformly from 1 to 250, the same shift applied to all instruments in a replicate, and trades whose shifted entry falls outside the sample are dropped rather than wrapped. Permitted shifts exclude multiples of 5 bars, because a 5-bar shift on H4 preserves the hour of day and would reproduce the real session structure; the exclusion is declared here rather than decided after seeing the result. The comparison is the same: real mean R against the 95th percentile of the 1,000 shifted means.
 
 ### 7.5 Multiple testing
 
 The bar is computed from the number of confirmatory configurations declared in section 6, by the formula in section 1.13, and fixed before any run.
 
-The count: H1 six configurations, H2 three, H3 six, H4 nine, H5 zero because it is descriptive and cannot be run as a rule. Total 24.
+The count, configuration by configuration: H1 three, H6 one, H2 three, H3 six, H4 nine, H5 zero because it is descriptive and cannot be run as a rule. Total 22. H6 is included because it is a separately registered hypothesis with its own configuration; H5 is excluded because no configuration of it can be executed as a trade rule. The earlier figures of fifteen and of twenty-four were both inconsistent with the grids as written, the first because it was an approximation and the second because it double-counted H1's second reading as part of H1 while H4's grid was stated as six.
 
-The bar: z = Phi^-1(1 - 0.05/(2 x 24)), which gives bar(24) = 3.078.
+The bar: z = Phi^-1(1 - 0.05/(2 x 22)), which gives bar(22) = 3.052. The correction method is Bonferroni, fixed here and not adjustable after execution.
 
-The threshold every hypothesis must clear for statistical significance is therefore t = 3.078, fixed before any run and not adjustable after it. A hypothesis that reaches 3.078 but not 0.325R has cleared significance and failed the programme. A hypothesis that reaches 0.325R but not 3.078 has not been demonstrated and is reported as undetermined, not as a pass.
+The threshold every hypothesis must clear for statistical significance is therefore t = 3.052, fixed before any run and not adjustable after it. A hypothesis that reaches 3.052 but not its frequency-adjusted hurdle has cleared significance and failed the programme. A hypothesis that clears its hurdle but not 3.052 has not been demonstrated and is reported as undetermined, not as a pass.
 
-### 7.6 Dependence
+### 7.6 Dependence-aware inference, fully specified
 
-Block construction. Trades are grouped by the calendar month of their entry. A block is one calendar month and contains every trade that entered in it, in their original order. Months with no trades are kept as empty blocks so that the calendar structure is preserved.
+**Sampling unit.** The calendar month of the trade's entry. Trades are not resampled individually, because the dependence the correction exists to capture is between trades inside a month.
 
-Resampling. One replicate draws blocks with replacement until the number of trades drawn is at least the original n, then truncates the last drawn block to reach exactly n. The procedure is repeated 1,000 times with seed 20261215.
+**Block construction and length.** One block is one calendar month and contains every trade that entered in it, on every instrument, in their original order. Months with no trades are kept as empty blocks so the calendar structure is preserved. Block length is therefore one month and is not a parameter: it is chosen because the dependence being corrected is serial correlation across days within a month and cross-sectional correlation between instruments on the same days, and both are contained inside a month.
 
-Statistics reported. The observed mean R; the bootstrap standard error, defined as the standard deviation of the 1,000 replicate means; the bootstrap t, defined as the observed mean R divided by that bootstrap standard error; and the 2.5 and 97.5 percentiles of the replicate means as a percentile interval.
+**Cross-instrument dependence.** Because a block spans all instruments, a replicate that draws a month draws every instrument's trades in that month together. The cross-section therefore moves as a unit and the correlation between instruments is preserved rather than averaged away.
 
-Which statistic governs. The block-bootstrap t is the reported statistic in every case, because it is the estimator whose variance is correct under dependence between trades. The plain one-sample t is reported beside it as the uncorrected figure. No rule switches between them. Where the two differ materially, the difference is itself reported as a measure of how much of the apparent significance comes from dependence.
+**Resampling.** One replicate draws blocks with replacement until the number of trades drawn is at least the original n, then truncates the last drawn block to reach exactly n. 1,000 replicates, seed 20261215.
 
-The earlier draft of this section contained a rule that the block bootstrap governed only when it differed from the plain t by more than 30 percent. That rule is withdrawn. It could not be justified from first principles: no theory makes the correct standard error change identity at a 30 percent gap, and the rule made the choice of statistic depend on the data.
+**Statistic, interval and what the bootstrap t means.** The observed mean R; the bootstrap standard error, defined as the standard deviation of the 1,000 replicate means; the bootstrap t, defined as the observed mean R divided by that bootstrap standard error; and the 2.5 and 97.5 percentiles of the replicate means as a percentile interval. The block-bootstrap t is not a test statistic with a known distribution: it is the observed effect expressed in units of a standard error that accounts for dependence. It is compared against the same multiplicity threshold as the plain t, which is conservative, because the bootstrap t is generally smaller than the plain t when dependence is positive.
+
+**How the multiplicity decision is applied.** The decision rule uses the block-bootstrap t against the fixed threshold from section 7.5. The plain t is reported beside it as the uncorrected figure and is never the basis of a pass. Where the two differ materially, the difference is reported as the measure of how much of the apparent significance comes from dependence.
+
+**The 30 percent rule is removed.** The earlier draft had the block bootstrap govern only when it differed from the plain t by more than 30 percent. It is withdrawn, not justified: no theory makes the correct standard error change identity at a 30 percent gap, and the rule made the choice of statistic depend on the data.
 
 ### 7.7 Reporting rules
 
 Every figure carries its trade count. Distributions are reported, not only means. Direction splits are reported for every positive result. A negative result is reported with the same prominence as a positive one. No cell is re-run after it has been seen. No hypothesis is re-cut after a failure.
 
-### 7.8 Stopping rules
+### 7.8 Stopping rules and how unrun hypotheses are recorded
 
-The programme stops when the five hypotheses are answered, or earlier if the first two both fail the 0.325R threshold on the unseen instruments, since a third would then be measuring the same absence.
+The programme stops when the hypotheses in section 5 are answered, or earlier if the first two both fail their frequency-adjusted hurdle on the unseen instruments, since a third would then be measuring the same absence.
 
----
+A hypothesis that is not run because of an early stop is recorded as unrun. It is never recorded as empirically failed, never counted as evidence against its mechanism, and never omitted from the register: it keeps its row, its rationale and its declared direction, with the status unrun and the reason recorded. The distinction matters because an unrun hypothesis has no evidence either way, and reporting it as a failure would overstate what the programme knows.
+
+Interaction with the multiplicity family. The declared family of 22 configurations is fixed at registration and is not reduced by an early stop: the threshold stays at 3.052 for every hypothesis that is run, because the decision to stop early is itself made after seeing results and reducing the family afterwards would lower the bar for the survivors. If the programme is later resumed, the unrun hypotheses are run against the same family and the same threshold, not a fresh one.
 
 ## 8. FundingPips challenge simulation specification
 
@@ -597,11 +796,11 @@ The programme stops when the five hypotheses are answered, or earlier if the fir
 
 At the 1 percent per-trade ceiling the Terms impose, the two-phase target is 13R: phase 1 needs 8 percent of the starting balance and phase 2 needs 5 percent of the same starting balance, and at 1 percent risk per trade each R is 1 percent of the balance, so $650 on a $5,000 account is 13R.
 
-Spread over 40 trades in 60 calendar days, that is **0.325R per trade**. Frequency matters as much as edge, so the shortfall has to be stated at each rule's own trade count.
+Spread over 40 executable trades in 60 calendar days, that is **0.325R per trade**, which is the reference value of the general hurdle 13R divided by executable trades per 60 days and not a constant. Frequency matters as much as edge, so the shortfall has to be stated at each rule's own trade count.
 
 The best per-trade edge measured anywhere in this programme is the Donchian Nasdaq long at **+0.19R**, but it trades about 10 times per 60 days, so it delivers 1.88R and would need 1.3R per trade to reach 13R: a factor of **6.8 short**.
 
-The fastest thing that ever cleared a bar, the Tokyo-session cell, trades 41 times per 60 days at **+0.053R**, delivers 2.14R, and would need 0.325R: a factor of **6.1 short**.
+The fastest thing that ever cleared a bar, the Tokyo-session cell, trades 41 times per 60 days at **+0.053R**, delivers 2.14R, and at 41 executable trades its hurdle is 0.317R: a factor of **6.1 short**.
 
 Nothing measured is closer than a factor of six on either route.
 
@@ -850,6 +1049,30 @@ A position open across a session boundary or a weekend gap is marked at the firs
 
 Where data is date-only and carries no time of day, the engine cannot place a trade on one side or the other of the daily reset hour, and this is reported as a limitation of the data rather than resolved by assumption.
 
+#### 4.13 The trade step is an approximation, and is labelled as one
+
+The engine's step is sequential: it walks trades in order and updates one account state per step. That is not the same thing as an account, because positions overlap, several strategies hold the same instrument at once, and the floor and the daily limit see aggregate floating equity rather than one closed trade at a time. The method is therefore labelled a simplified trade-level approximation, and it must not be presented as an exact historical pass probability.
+
+What the approximation cannot reconstruct, stated so that no reader assumes otherwise: concurrent account equity at any instant inside a trading day; the order in which overlapping positions were marked; the combined floating excursion of several open positions at the same moment; and the interaction between two positions that breach the same limit on the same day.
+
+What would be required for an event-driven model, and why it is not available now: a chronological event stream with entry time, exit time, entry price, stop price, exit price and size for every trade, plus a price path at a granularity fine enough to mark open positions between trades. The per-trade files in this programme do not carry entry price, stop price, exit timestamp or exit price, and no stream carries a time of day. Until that is exported, an event-driven reconstruction is not possible and this document does not claim one.
+
+How each element is handled inside the approximation, so that the bound is explicit rather than hidden:
+
+Floating P&L from every open position: approximated by treating each trade's full-stop excursion as the adverse mark for the period it is open. This is a conservative bounding assumption, not observed historical equity, and it must be reported as such wherever a result depends on it.
+Chronological entry, exit and daily-reset events: ordered by exit date, with the reset applied at the day boundary. On date-only data the ordering inside a day is unknown and is not invented.
+Simultaneous positions and combined trade-idea risk: aggregated by instrument and direction under the rule in 4.11, and reported as a distribution of simultaneous exposure, because the engine cannot reproduce the exact concurrent mark.
+Skipped signals and why: each skip is recorded with its cause, which is one of the cap in 4.11, minimum lot quantisation, or the daily loss limit already being reached.
+Actual adverse excursion versus assumed full-stop excursion: the assumed excursion is the default. Where recorded adverse excursion data exists it is used instead, and the run states which of the two it used.
+Fixed-fraction risk parameter: declared per run as a number, not left to the engine's default.
+Floor-aware sizing formula and its parameters: the formula and every constant must be written into the run record, not only into the code.
+Contract size, minimum lot, lot step and currency conversion: declared per instrument in the run record.
+Phase-specific risk reference: whether risk is sized off the initial size or the running balance is declared, and both are reported if both are used.
+Day-60 treatment of open positions: declared, either closed at the last available mark or truncated and counted as open.
+Daily-loss testing during overlapping adverse excursions: tested on the aggregate of open positions at each step, with the same adverse-path convention as 4.12.
+
+**What this means for any number the section produces.** A pass probability from this engine is a bound produced under stated conservative assumptions, not a measured frequency. It is reported with the assumptions named, it is not compared across runs that used different assumptions, and it is never described as the historical probability of passing.
+
 ### 5. Outputs
 
 For each arm, report:
@@ -908,12 +1131,26 @@ All read 15 December 2026.
 
 ---
 
-## 9. Experiment ledger template
+## 9. Experiment ledger: three linked record types
 
-One row per experiment, filled before the run and never edited afterwards except to append the result fields. The ledger is the audit trail; if a row is missing, the result does not exist.
+The ledger is three linked record types, not one flat row. A parent experiment record holds what was declared; a configuration record holds each parameter combination; a run record holds each execution, including the ones that failed or were abandoned. Records are immutable once written: results are appended, never edited into a declared field, and a record that must change is superseded by a new one that names the one it replaces.
 
-Fields, in order: ledger id; date declared; hypothesis id; one-line description; written spec reference; parameter grid; cell to be reported; instruments; date range; timeframe; engine version; cost constant; stop and target rule; expiry; null design; bar for this experiment; number of configurations in the grid; two-implementation gate status; trade count; mean R; plain t; block-bootstrap t; direction split; effect on the unseen set; distance to the 0.325R threshold; verdict; and, in a final column, what would have refuted it.
+### 9.1 Parent experiment record
 
-Rules for the ledger: a row is opened before the run and closed after it; a row with no gate status cannot carry a number; a row that was run and abandoned is kept with the reason; and the count of closed rows must equal the number of configurations used in the multiple-testing derivation, or the bar is wrong and must be recomputed.
+Fields: experiment id; date declared; hypothesis id and its one-line rationale; declared direction of effect; approval reference, being the gate that authorised it; discovery partition; validation partition; unseen partition; the overall multiplicity family, being the full list of configuration ids in it and the total count; the threshold derived from that count; the preregistration text reference; the frequency-adjustment method, meaning how executable trades per 60 days will be counted; and the status, which is declared, running, complete or stopped early with the reason.
 
-Fields deliberately not in the ledger: the best cell, the second-best cell, and any ranking within a grid. Reporting the maximum of a grid is what produced the 4.899 bar and it is not repeated.
+### 9.2 Configuration record
+
+One per parameter combination. Fields: configuration id; parent experiment id; the exact mechanical definition, which is the text that two programmers would implement; grid position, being the value of every parameter in this combination; duplicate screen result, meaning whether this configuration is a mirror or duplicate of another and which one it counts as for multiplicity; implementation A reference and implementation B reference; gate status, being passed, failed with the count or entry or exit mismatch, or not run; and, appended after execution, the discovery result, the validation result and the unseen result, each with trade count, mean R, plain t and block-bootstrap t.
+
+### 9.3 Run record
+
+One per execution, including every failed and abandoned run. Fields: run id; configuration id; date and time started and finished; code hash; dataset hash; random seeds, being the entry-randomisation seed, the date-shift seed and the bootstrap seed; execution settings, being cost constant, stop and target multipliers, expiry, session timezone and bar timeframe; the frequency-adjusted hurdle computed for this run; the executable trade count used to compute it and how it was counted; the null settings, being eligible population size, replicate count and the 95th percentile obtained; the bootstrap settings, being block definition, replicate count and the standard error obtained; and the outcome, which is complete, failed with the error, or abandoned with the reason.
+
+### 9.4 Rules that bind the three types
+
+A configuration record with no gate status cannot carry a result. A run record that is failed or abandoned is kept and counts in the multiplicity family, because it consumed a test. The number of configuration records in a family must equal the count used to derive the threshold in section 7.5, and if it does not, the threshold is wrong and must be recomputed before any result is read. A parent experiment record may not be edited after execution: a change of definition, direction, parameter or partition creates a new parent record that names its predecessor.
+
+### 9.5 Fields deliberately absent
+
+The best configuration, the second-best, and any ranking within a grid. Reporting the maximum of a grid is what produced the 4.899 bar in the first programme and it is not repeated.

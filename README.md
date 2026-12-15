@@ -23,20 +23,22 @@ not work, and a reader who treats any number in these files as a signal has misr
   from the number of configurations actually run (t 3.023 at 20 cells rising to 4.899 for a
   best-in-grid figure over 51,800 configurations).
 - A cross-sectional holdout: five instruments for discovery, eight further instruments run once with
-  the rules frozen.
+  the rules frozen. One of the eight, GRXEUR, is excluded from every pooled figure for a vendor data
+  break, so seven are usable and seven is what the results below rest on.
 
 ## What was found
 
 - Every family is negative or zero at its pooled median. His 56 tested definitions run between
   -0.21R and +0.0066R per trade on unseen instruments.
 - The best result anywhere was the Donchian baseline, Nasdaq long: +0.1883R per trade, t 5.00, 974
-  trades. On the eight unseen instruments it went to -0.0137R. That is the signature of a fitted
+  trades. On the seven usable unseen instruments it went to -0.0137R. That is the signature of a fitted
   sample, not an effect.
-- The eight unseen instruments came out worse than the five originals on every cell tested.
-- The arithmetic that decides the objective: 13R in 60 days at about 40 trades requires 0.325R per
-  trade. The best measured rule delivers 0.19R at about 10 trades per 60 days, which is 1.88R in the
-  window, a factor of 6.8 short. The fastest rule that ever cleared a bar delivers 2.14R, a factor of
-  6.1 short. Nothing came closer than a factor of six.
+- The seven usable unseen instruments came out worse than the five originals on every cell tested.
+- The arithmetic that decides the objective: the hurdle is 13R divided by the trades a rule can actually
+  execute in 60 days, which is 0.325R per trade at exactly 40 trades and rises as the frequency falls.
+  The best measured rule delivers 0.19R at about 10 trades per 60 days, which is 1.88R in the window, a
+  factor of 6.8 short of its own 1.30R hurdle. The fastest rule that ever cleared a bar delivers 2.14R,
+  a factor of 6.1 short of 0.317R at its 41 trades. Nothing came closer than a factor of six.
 - The risk side closes it independently. At the contractual 1 percent risk cap the Nasdaq baseline
   passes eventually in 98.8 percent of simulated attempts but takes a median of 377 days, and 0.0
   percent of attempts finish inside 60 days. Gold passes 75.2 percent eventually at a median of 341
@@ -95,5 +97,7 @@ says which instrument-years the programme used and how to rebuild the set.
 
 ## Status
 
-Research is frozen at his instruction while the nine documents go through independent review. Nothing
-in this repository is an active strategy, and no evaluation account was purchased.
+All three approval gates are **not approved**. The current revision of the programme document marks gate A,
+gate B and gate C withheld pending independent review, and nothing in this repository approves its own
+work. Research is frozen at his instruction while the documents go through that review. Nothing here is
+an active strategy, and no evaluation account was purchased.

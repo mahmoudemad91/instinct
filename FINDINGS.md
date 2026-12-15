@@ -42,12 +42,15 @@ declared F6 rule has no positive cell at all.
 ## 3. His 69 definitions: 56 ran, none worked
 
 Each was tested on instruments it was not built on, at its median parameter setting, costs included.
+Every one of the 69 appears exactly once below, in one of five outcomes that cannot overlap.
 
-- **40 of the 56 are negative with a t that rules out zero.** The worst are inside-bar clusters at
-  -0.2135R, range breakout at -0.1043R, sweep plus BOS at -0.0835R and bull trap at -0.0781R.
-- **4 are zero within noise:** previous day high breakout +0.0015R (t +0.22), previous low sweep
-  +0.0046R (t +0.41), bullish fair value gap +0.0015R (t +0.14), Asian low sweep +0.0066R (t +0.58).
-  A thousandth of an R is zero.
+- **36 are negative with evidence against zero**, meaning a pooled mean below zero with a two-sided
+  |t| of at least 2. The worst are inside-bar clusters at -0.2135R, range breakout at -0.1043R, sweep
+  plus BOS at -0.0835R and bull trap at -0.0781R.
+- **20 are near-zero or statistically inconclusive.** That is everything else that ran: sixteen
+  negative means whose t does not reach 2, and four that sit just above zero, being previous day high
+  breakout +0.0015R (t +0.22), previous low sweep +0.0046R (t +0.41), bullish fair value gap +0.0015R
+  (t +0.14) and Asian low sweep +0.0066R (t +0.58). A thousandth of an R is zero.
 - **3 produced no number because the two implementations disagreed** (supply and demand retest,
   mitigation block, displacement retracement). A rule that fails the gate has no result, and none is
   quoted.
@@ -55,7 +58,9 @@ Each was tested on instruments it was not built on, at its median parameter sett
 - **8 are covered by an earlier family** and were not re-run, so they carry that family's result
   rather than a new one.
 
-Every row, with its number and its verdict, is in [docs/register.md](docs/register.md).
+Every row, with its number and its outcome, is in the programme document's section 3. [docs/register.md](docs/register.md)
+carries the same numbers in the earlier layout, where rows were grouped by verdict rather than by outcome;
+where the two differ in grouping, section 3 of the programme document governs.
 
 **Duplicates found along the way.** Five pairs of his definitions are one rule written twice:
 triangle breakout and wedge breakout produce identical numbers to four decimals; failed breakout,
@@ -72,14 +77,17 @@ The Donchian baseline, k=10, 1.5 ATR stop, 2.0 ATR target, published parameters,
 |---|---|
 | Nasdaq long, at home, 974 trades | **+0.1883R**, t 5.00 |
 | Gold long, at home, 959 trades | +0.1116R, t 2.95 |
-| Eight unseen instruments, 2015-2025, long | **-0.0137R**, t -0.78 |
-| Eight unseen instruments, 2015-2025, short | -0.0250R, t -1.33 |
+| Seven usable unseen instruments, 2015-2025, long | **-0.0137R**, t -0.78 |
+| Seven usable unseen instruments, 2015-2025, short | -0.0250R, t -1.33 |
+
+An eighth unseen instrument, GRXEUR, is excluded from every pooled figure for a vendor data break and is
+not part of these numbers; the out-of-sample set is seven usable instruments, not eight.
 
 This is the clearest single finding in the programme. The one rule that beat its bar went to zero and
 below on markets it had never seen. That is what a fitted sample looks like, and it is why nothing
 here is a candidate.
 
-The same conclusion appears across the board: the eight unseen instruments are worse than the five
+The same conclusion appears across the board: the seven usable unseen instruments are worse than the five
 originals on every cell tested. On the levels family, the same five instruments give +0.10R over
 2010-2025 and +0.0001R over 2015-2025.
 
@@ -113,9 +121,10 @@ The full risk table is in
 | Donchian Nasdaq long | +0.19R | ~10 | 1.88R | factor 6.8 |
 | Tokyo-session cell | +0.053R | 41 | 2.14R | factor 6.1 |
 
-Nothing measured is closer than a factor of six on either route. A rule needing 13R in 60 days at 40
-trades would have to earn 0.325R per trade, and the best rule measured anywhere earns 0.19R at a
-quarter of that frequency.
+Nothing measured is closer than a factor of six on either route. The hurdle is not a fixed number: it is
+13R divided by the executable trades a rule actually produces in 60 days, so it is 0.325R at 40 trades,
+1.30R at the Nasdaq baseline's 10, and 0.317R at the Tokyo cell's 41. The best rule measured anywhere
+earns 0.19R at a quarter of the frequency the reference value assumes.
 
 ## 7. Defects found in the work itself, kept rather than removed
 
@@ -166,7 +175,7 @@ quarter of that frequency.
 
 A dependency-aware standard error could leave a cell positive; it is not computed, so this is
 unknown. A measured cost model would move numbers by hundredths of an R. A different instrument set
-would give a different answer, which is exactly what the eight-instrument control demonstrated.
+would give a different answer, which is exactly what the seven-instrument control demonstrated.
 
 None of these is a route to 13R. They change the size of an interval around an edge that is already a
 factor of six short of what the objective needs.

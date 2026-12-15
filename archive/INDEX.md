@@ -13,7 +13,7 @@ Files are grouped by family, taken from each filename's leading token. No file h
 | [coverage-and-state/](coverage-and-state/) | 21 | coverage records, research state, ledgers and inventories |
 | [governance/](governance/) | 42 | governance records, clearances, adoption records and changelogs |
 | [handoffs/](handoffs/) | 10 | handoff records and dev records passed between agents |
-| [method-and-specs/](method-and-specs/) | 58 | method notes, specifications, templates, run sheets and assumptions |
+| [method-and-specs/](method-and-specs/) | 59 | method notes, specifications, templates, run sheets and assumptions |
 | [numbered-series/](numbered-series/) | 123 | the numbered document series, 00 to 26, including its lettered variants (04b, 05b, 05c and so on); the account-rules series and the simulation notes sit inside it |
 | [preregistrations/](preregistrations/) | 40 | preregistrations, slot registrations and pre-specifications, one per experiment round |
 | [registers/](registers/) | 55 | the strategy register waves and their hash registers |
@@ -199,6 +199,7 @@ Files are grouped by family, taken from each filename's leading token. No file h
 - `SPEC_yen_leg-d62a357a.md` — The yen leg of the cable + 0.5 x yen book: specification for an MT5 EA
 - `SUMMARY_what_would_have_to_be_true-8b8c36ec.md` — What would have to be true
 - `WALL_README-5f398e69.md` — wall.py: the minimum viable holding period, as a function
+- `PROGRAMME-COMPLETE-CORRECTED-a0e5d1f8.md` — Next-stage research programme, corrected revision, round one, 919 lines. **Superseded** by the round-two revision at [docs/programme/PROGRAMME-COMPLETE.md](../../docs/programme/PROGRAMME-COMPLETE.md); kept here because this archive holds superseded documents.
 - `PROGRAMME-COMPLETE.md` — Next-stage research programme, 777 lines. **Superseded** by the corrected revision at [docs/programme/PROGRAMME-COMPLETE.md](../../docs/programme/PROGRAMME-COMPLETE.md); kept here because this archive holds superseded documents.
 - `programme_state_12dec-0f5171f3.md` — PROGRAMME STATE, 12 December 2026
 - `programme_state_12dec-e004bbfb.md` — PROGRAMME STATE, 12 December 2026

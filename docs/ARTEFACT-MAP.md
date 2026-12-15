@@ -6,7 +6,7 @@ sha256 of the file in this repository, and it equals the hash of the original.
 
 | original name | repository path | bytes | sha256 |
 |---|---|---|---|
-| `PROGRAMME-COMPLETE-CORRECTED-a0e5d1f8.md` | `docs/programme/PROGRAMME-COMPLETE.md` | 94831 | `75d3b124d61b56868578231aacc8ba95d4fa3d1fa407ed6a92871dc55dce2e58` |
+| `PROGRAMME-COMPLETE-CORRECTED-fe746a5a.md` | `docs/programme/PROGRAMME-COMPLETE.md` | 138289 | `dc782b1646807349996c220b6277f74920ab7306bbbf46ad6d8afe6b1d0d0748` |
 | `NEXT_STAGE_PROGRAMME-464e08d9.md` | `docs/programme/NEXT_STAGE_PROGRAMME.md` | 41457 | `5c1667a03df87dbb37286a83254368064ba1a32e344beb5fd4db2353aa4a4192` |
 | `STRATEGY_REGISTER-c68be6e7-b24d5e49.md` | `docs/register.md` | 12963 | `9b70380af4fbacbecbd0049653f3d484d6fe1e99056f4a14a1ea6a0d101a1fde` |
 | `FAMILY_TABLE_v2-3c4f0328.md` | `docs/families.md` | 2416 | `ab4ad61ffe4cd59b1fa2a000d704797f8ccb4c1cd6ef07fe2f17a815b0c9a077` |
@@ -25,11 +25,15 @@ sha256 of the file in this repository, and it equals the hash of the original.
 | `ceiling-78aa1121.py` | `code/engine/ceiling.py` | 4699 | `0bb5240c442e77335ac62c65e48d688f40a20c0525a15c508373f5a38a6c549a` |
 | `rebuild-9e719afe.py` | `code/engine/rebuild.py` | 1419 | `98dbf30660b10c8341a92b0667125c4ee456af407eb5eecc47d1efa2f759f3b7` |
 
-The programme document was replaced on 15 December 2026 by the corrected revision produced by independent
-review, 919 lines, sha256 `75d3b124d61b56868578231aacc8ba95d4fa3d1fa407ed6a92871dc55dce2e58`. The earlier
-777-line revision, sha256 `9bcfb0f4a9ab2fecb0448b34b6b7a92faabcdec555ad36e07ce19c74fff94efb`, 69,475 bytes,
-is superseded and is kept in the archive at `archive/method-and-specs/PROGRAMME-COMPLETE.md`, and it remains
-recoverable from the git history at commits 83e18e0 and 933fc66.
+The programme document has been revised twice on 15 December 2026, each time by independent review, and
+all three revisions are in the repository. The current one is the round-two corrected revision, 1,156 lines,
+sha256 `dc782b1646807349996c220b6277f74920ab7306bbbf46ad6d8afe6b1d0d0748`, at
+docs/programme/PROGRAMME-COMPLETE.md. The round-one corrected revision, 919 lines, sha256
+`75d3b124d61b56868578231aacc8ba95d4fa3d1fa407ed6a92871dc55dce2e58`, is kept at
+archive/method-and-specs/PROGRAMME-COMPLETE-CORRECTED-a0e5d1f8.md. The original 777-line revision, sha256
+`9bcfb0f4a9ab2fecb0448b34b6b7a92faabcdec555ad36e07ce19c74fff94efb`, is kept at
+archive/method-and-specs/PROGRAMME-COMPLETE.md. Both archived copies are marked superseded in archive/INDEX.md,
+and all three remain recoverable from the git history.
 
 ## Files written for this repository
 
