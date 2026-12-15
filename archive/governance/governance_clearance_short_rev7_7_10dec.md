@@ -1,0 +1,463 @@
+# Governance clearance: the nineteen blockers, short form, Revision 7.7
+
+10 December 2026. Documentary audit only. Authorises nothing.
+
+Revision 7.7 makes one correction to Revision 7.6, carried through every passage that describes a released slot: it separates three states that the earlier text ran together. Uncharged means the slot holds no outstanding allocation charge. Available means it is eligible to receive another allocation under the governing rule. Exhausted means it has had its maximum two uses and can never receive another, even if its second charge is released later. A slot released after its first use is uncharged and available. A slot released after its second use is uncharged and exhausted and is not in the allocatable pool. No formula, worked figure, blocker, count, window, setting or verdict changes, and whether a second release is authorised stays unresolved.
+
+**Verdict, unchanged: clearance is blocked by both missing evidence and unresolved mathematical validity.**
+
+---
+
+# PART 1. The ruling on R* reuse
+
+## 1.1 The question
+
+Revision 7 said three things that could not all be true. Section 2.9.1 said allocation events are unbounded under R*. Section 2.9.5 said a released slot may be charged again to at most one later hypothesis. Part 4 item 9 said R* sets no limit on releases per slot.
+
+## 1.2 What the sources say
+
+Four statements in the held specification, and one in the independent audit, bear on it. Each is quoted verbatim.
+
+**Rule text, `11` section 7.5 rule R\* item 4:** "The slot s returns to the free pool. It may be charged again, to at most one later hypothesis, and the ledger records both uses against the slot."
+
+**Rule commentary, `11` section 7.5, closing paragraph:** "Release lets a slot be charged twice over the life of the programme, so the total alpha allocated over all time can approach α even when some allocations were released."
+
+**Worked example, `11` section 10.6:** "What this shows is the limit stated in §7.5: release lets a slot be charged twice over the programme's life, which is inside the guarantee and is a real increase in the number of hypotheses that can be tested at full budget."
+
+**Cases covered, `11` section 4.4 item 6:** "A released slot re-charged twice. Covered by the release rule in §7.5, whose invariant is that each slot is charged to at most one live hypothesis at a time."
+
+**Independent audit, `12` R5:** "A released slot may be charged to one later hypothesis, and the ledger records both uses."
+
+## 1.3 The ruling
+
+**Interpretation A. A slot has two uses in total: its initial allocation and at most one reuse after a permitted release.**
+
+The operative language is item 4, and "the ledger records both uses against the slot" fixes the count at two. Three further statements in the same document say "charged twice" rather than "charged again and again", and the independent audit's R5 says "one later hypothesis". There is no sentence anywhere in the held record that permits a third use.
+
+Interpretation B, repeated reuse, has no textual support. The invariant proof in section 7.5 is indifferent to the number of uses, which is a different thing from permitting more than two, and that is the distinction I collapsed in `adoption_record_and_cap_10dec_rev3` Part 3 when I wrote that "mathematically there is no limit" and recommended a limit of two releases per slot. The "no limit" claim is wrong as a statement about the rule, because item 4 caps a slot at two charges. The recommendation of two releases is a separate question and does not by itself carry a third use: a release is not an allocation and creates no charge. Revision 7.5 read the recommendation as necessarily meaning three uses. That was wrong and it is corrected here. Two releases are consistent with two charges, one per charge, and the slot is then uncharged and exhausted. The recommendation would exceed the rule only if each release were followed by a new charge, which is one of the two readings its own words leave open, and Part 4 records which is meant as unresolved. The "no limit" claim remains wrong and is mine, the record is in a document already delivered, and the rule governs.
+
+**Item 4's phrase "returns to the free pool" describes one release, not both.** It sits in the sentence that permits the second charge, so it describes a release that leaves the slot available for that charge. Applied to a release of the second charge it would be wrong, because the slot would then be uncharged and exhausted and no third charge is permitted. The text does not distinguish the two cases, which is part of why the second-release question stays open.
+
+**What is still not airtight.** No sentence says "a slot may be reused at most once" in those words. The count of two is established by "both uses" and "charged twice", which are descriptions of the permitted case rather than an explicit prohibition on a third. A third use would contradict both phrases, so the operative reading is a cap of two, and a clarifying sentence in the specification would remove the residual doubt. That residual is recorded in Part 4.
+
+## 1.4 Consequences of each interpretation
+
+Symbolic in M and alpha, with gamma = 1/M. The three columns are the two readings and the unresolved reading Revision 7 adopted.
+
+| Consequence | A: two uses per slot (the ruling) | B: repeated reuse | C: unresolved |
+|---|---|---|---|
+| Uses per slot index | at most 2 | unbounded | unbounded |
+| Release events per slot index | at most 2, one per charge, the second leaving the slot exhausted | unbounded | unbounded |
+| State of a slot after a release | uncharged; available after the first, exhausted after the second | uncharged, still available | uncharged, still available |
+| Maximum allocation events, all time | 2M | unbounded | unbounded |
+| Maximum distinct hypotheses ever allocated | 2M | unbounded | unbounded |
+| Maximum hypotheses reaching first data access | M | M | M |
+| Maximum hypotheses actually tested | M | M | M |
+| Can gross allocation exceed alpha | Yes, up to 2 alpha | Yes, without bound | Yes, without bound |
+| Partition identity G = C + Rel = O + S + Lapsed + Rel | holds | holds | holds |
+| Union-bound inequality, P(∪E_i) ≤ Σ P(E_i) | holds, unconditionally | holds | holds |
+| FWER control by the union bound over tested hypotheses | valid given valid p-values at the allocated levels and at most M tested; Theorem 1's stated guarantee is sufficient under C1 and C2 | same | same |
+
+**A release is not a use.** It reverses the charge of an allocation already made. What it leaves behind depends on which charge it ended: after the first, the slot is uncharged and available for its permitted second use; after the second, it is uncharged and exhausted and does not re-enter the allocatable pool. Nothing in the table above moves because a slot is released twice rather than once, except the release count: the allocation events stay at two for that slot and no third charge follows.
+
+**Three separate claims, kept apart.** The inequality P(∪E_i) ≤ Σ P(E_i) holds for any countable family of events. It needs no condition belonging to this programme. FWER control at level alpha follows from it when at most M hypotheses are tested and each tested true null's p-value is super-uniform at the level it was allocated, which under a constant sequence is alpha/M for every one of them. That argument needs the bound on the number tested and the validity of the individual p-values at their allocated levels. It does not independently need predictable weights, because the allocated levels are fixed before any test. Theorem 1 is a separate statement, and it is stated here as it stands: its sufficient conditions are C1, predictable allocation weights, and C2, conditional validity of the inner test at the realised level. C1 does work the fixed-level argument does not need, and it is what an adaptive sequence depends on when the level for a later hypothesis is a function of earlier outcomes; for the constant sequence it is satisfied automatically, which is the subject of 2.8. C2, conditional validity, implies the unconditional validity at the allocated level that the fixed-level argument needs, and is stronger than it.
+
+Neither route is available to this programme today. M is undeclared, so the bound on the number tested is absent, and no p-value's validity at its allocated level has been established, which is C2's content.
+
+**The finding that matters.** The guarantee is unaffected by the choice. The bounds that the union bound uses are the two that do not move: at most M hypotheses reach data access, because a row that has accessed data can never release and so holds its slot permanently, and at most M are tested. The number of allocation events is bookkeeping about gross allocation, not a condition of the theorem. That is why the ambiguity could sit in the record without touching the verdict, and it is why resolving it changes no blocker, no count and no window.
+
+---
+
+# PART 2. The corrected short form
+
+## 2.1 The nineteen
+
+Eleven open, eight partially evidenced, none documentarily resolved. Partially evidenced means part of the record exists but the specific item that would clear it does not. Dependencies overlap: a blocker can need an owner decision and an implementation at once, so the counts classify blockers, they do not partition them, and the lists of who clears what do not sum to nineteen.
+
+| # | Blocker, short label | Status | Who or what clears it |
+|---|---|---|---|
+| 1 | What RESERVED means | Open | Owner: one sentence, closed or a counted re-read |
+| 2 | The 4,540 block and its relation to 3,881 | Partly evidenced | The four running totals re-read against their rows, or the block restated as unquantified |
+| 3 | Whether the historical block may be an exception | Open | Owner: accept the exception or order reconstruction |
+| 4 | T409's V1 number has no specification | Partly evidenced | T409's run file and inputs, or withdrawal |
+| 5 | DEM in the session-block pair set | Open | Owner: substitute, drop the leg, or drop the family |
+| 6 | Carry is off mission | Open | Owner: close by record, or lift the instruction |
+| 7 | Turtle registered 8 instruments, ran 5 | Open | Owner: close on the five |
+| 8 | N102's restatement and the ASX 200 option | Open | Owner: ratify, or authorise the data dependency |
+| 9 | N501's mechanism, and whether it enters the maximum | Open | Owner: confirm M5, include or exclude N501 |
+| 10 | N601 has no event calendar | Open | Data: a dated calendar with consensus and actual |
+| 11 | The bar to declare for the next cycle | Open | Owner: a recorded choice with its basis |
+| 12 | N104's WTI panel starts 2012 | Partly evidenced | A longer history, or acceptance |
+| 13 | N101's four surviving limits | Partly evidenced | A euro-area total-return index on a synchronised close |
+| 14 | Whether R901 to R903 are authorised as corrections | Open | Owner: authorise, labelled corrections |
+| 15 | No defensible count of the 2016-2025 testing family | Partly evidenced | The row-to-cell mapping, or acceptance that the bar is a convention |
+| 16 | Alpha-Spending with a declared gamma sequence as the register's procedure | Open | Owner: approval of section 4 as the register's procedure with the wealth ledger and the per-cell fields, naming the field set. Then a declared maximum, then an implementation |
+| 17 | No unread window exists on disk | Partly evidenced | New data: a new instrument, a longer history, or an unread window |
+| 18 | The Design A bar is understated | Partly evidenced | A decision on which prior-look count is authoritative |
+| 19 | The promotion gate is defined on the window itself | Partly evidenced | A gate defined on data not yet read |
+
+Eleven are owner decisions: 1, 3, 5, 6, 7, 8, 9, 11, 14, 16 and 19. Three need a document that exists somewhere and has not been produced: 2, 4 and 18. Four need data: 10 and 17, with 12 and 13 closing on acceptance. Two need a count or an implementation: 15 and 16. Blocker 16 appears in two groups because it needs an owner approval, a declared maximum and an implementation, and the groups are not exclusive.
+
+### Note on blocker 2
+
+4,540 is the recorded increment between two running totals, 5,771 less 1,231, taken on 8 and 7 December. 3,881 is a class of the documented total: the cells with neither a file nor a stated count, being 6,654 less the 2,773 recoverable union. One is an increment and the other is a stock.
+
+The claim that the block was the largest component of both distances has been withdrawn, because a set of 4,540 cannot be a subset of a set of 3,881. That withdrawal stands.
+
+The deductions are conditional. If the counts are exact and share a basis, then the 4,540 cells lie inside the 6,654, at least 659 of them carry a file or a stated count, and at least 13 carry a file, since only 4,527 of the 6,654 have no file. That is arithmetic on recorded numbers, not cell-level evidence.
+
+Two things keep it open. The four totals have not been reconciled against the rows that produced them, and the block is approximate in some sources and exact in another, so the conditional arithmetic inherits the precision of the counts it rests on.
+
+### Note on blocker 16
+
+The blocker is an approval of the register's procedure, not a question about the mathematics of allocation. The mathematics is settled: uniform fixed-M allocation is the constant finite-prefix member of the gamma-allocation family, 2.8 gives the argument, and that member is the setting he chose.
+
+Three items clear it, in this order, and the row needs all three. First, his approval of section 4 of `09` as the register's procedure, with the wealth ledger and the per-cell fields, naming which field set he is approving, because three lists exist: `09` section 4.9, `04_register_design` section 4 and `11` section 9.1. Second, a declared maximum, which is blocker 11's subject. Third, an implementation. The approval on record at Telegram 12:36 is three statistical settings and covers none of the three.
+
+Adopting the procedure clears this blocker and nothing else. `11` section 13 item 7: "seventeen of them would survive adoption of the procedure unchanged."
+
+## 2.2 Does any window qualify
+
+No. Two gates, neither substituting for the other.
+
+**Gate A, provenance.** Not satisfied. No dated record fixes either window before its data were examined. The reads are documented: T483 onward, the T528 screen, the T537 pre-screen, T557, T646, T722, T733, T746, T749, T754 to T759. The promotion gate itself is defined on 2016-2025. There is no access log and the file inventory is not reconciled.
+
+**Gate B, statistical validity.** Not satisfied for any hypothesis on any element. No null law, no enumerated filtration, no derived or bounded null distribution, no treatment of dependence or non-stationarity, no verifier sign-off. This is the condition the theorem needs as C2. It is absent, and the absence of a validity argument is what the gate tests; the gate is not satisfied, which is not a demonstration that the tests are invalid.
+
+2013-2015 is a third spent window, not a fallback, and its bar is unsettled at 3.176, 3.2639 or 3.5411 depending on the enumeration.
+
+The count behind the 2016-2025 family is not established: 84, 101, 116 and 299 are each defensible readings sharing only 85 rows, and 451 rows state no window at all.
+
+## 2.3 Slot-level validity and the release safeguard
+
+**S1', proposed, not in force.** No release or replacement decision may be informed by data from the incoming hypothesis's evaluation window. The approved rule already requires release before data access with a documented reason, decision and authoriser; S1' adds that the decision itself must not rest on data inside the window the incoming hypothesis will be tested on. It is a proposal until it is written into the release procedure.
+
+**It is procedural and it is not proof of statistical validity.** It does not establish either route's condition and does not close Gate B. A control that keeps a decision away from data does not make the data independent of the decision.
+
+**Two routes to FWER control, and they are not the same condition.** Neither is established for this programme. Nothing here chooses between them.
+
+**Route A, Theorem 1's conditional route.** For every slot and for every hypothesis that could occupy it, including a replacement taking a released slot, the inner-test p-value must be super-uniform conditional on the complete information available before that test. That is the conditional-validity condition C2, which Theorem 1 uses as a sufficient condition together with C1.
+
+**Route B, the fixed-level union-bound route.** For the hypotheses actually tested, at most M of them, each tested true null's p-value must be valid at the threshold it was allocated, which under the constant sequence is alpha/M for every one of them. Where candidate generation, selection or slot assignment is data-dependent, that validity must survive those processes. A p-value that is valid for a hypothesis considered in isolation does not automatically remain valid for a hypothesis that was selected because its data looked favourable. Selection-aware validity must be established, not assumed. This route does not independently require predictable weights C1, and it does not require the full conditional condition C2.
+
+**What "complete" has to mean.** For route A the requirement is assessed against everything known when the p-value is produced, not against a convenient subset. The same information governs route B's selection question, because generation, selection and assignment are the steps that can break a validity argument. The following list is illustrative of that information set and is not a substitute for identifying the actual filtration for each hypothesis:
+
+- prior data and prior test outcomes on any window that has been read;
+- how the candidate was generated and how it was selected from the set considered;
+- the hypothesis specification, and every change made to a specification;
+- prior research decisions that influenced the selection, including decisions about what not to test;
+- the allocation history, including which slot was taken and by which rule;
+- release decisions, their reasons and their authorisers;
+- reassignment history, where a slot was charged to a predecessor that never accessed data.
+
+The mechanism is specified as uniform allocation over a declared maximum, but the maximum is pending, S1' is not in force, no allocation has occurred, and no such conditional-null assumption is justified for any hypothesis.
+
+**Three things this does not say.** It does not say that independence is necessary: conditioning on the full history is route A's requirement, and a construction that satisfies it need not be independent. It does not say that conditional validity has been established for anything here; it has not. And it does not say that any inner test is invalid: C2 is absent from the record, and an argument not made is not an argument refuted.
+
+## 2.4 The six hypotheses
+
+| Hypothesis | Specification status | Registration in principle | Testing |
+|---|---|---|---|
+| N101 | Not frozen | No | No |
+| N102 | Restatement awaiting owner approval | No | No |
+| N103 | Final | Yes | No |
+| N104 | Final, WTI limitation to be recorded on the row | Yes | No |
+| N105 | Final, reading-order condition to be recorded | Yes | No |
+| N501 | Contested: exit-timestamp defect unfixed | No | No |
+
+Eligible for registration in principle: three. Registered, allocated, preregistered and testable: zero.
+
+Registration requires no declared slot and no declared maximum. Allocation does require a declared maximum, and it remains undeclared. A register implementation is missing, so eligibility has not turned into a record entry.
+
+The seven abandoned candidates, N201, N202, N203, N301, N302, N401 and N402, remain abandoned and unrun on the documents' own statements. No run log or register confirms that evidentially, because neither exists.
+
+## 2.5 Order of dependency
+
+Governance clearance needs all nineteen, plus the access log, the register implementation, the N101 freeze and the N102 approval.
+
+Registration needs the freezes and a register to write into. Not the maximum, and not the window. Allocation needs the declared maximum and the procedure; without a maximum there is no per-slot level, so allocation is undefined rather than merely unpermitted. Preregistration needs the per-cell fields and the level. First data access needs a qualifying window and a validity argument, both, neither substituting for the other. Testing needs an inner design and an inner-test validity argument, and neither exists for any cell.
+
+## 2.6 What is actually missing
+
+**Documents that exist somewhere but are not produced:** the four running totals re-read against their rows, T409's run file, and the prior-look count for Design A.
+
+**Records that do not exist and must be created:** an append-only access log; a register implementation with the ledger and per-cell fields; a dated provenance record fixing any future window before use; an independent sign-off per hypothesis.
+
+**Mathematical arguments that do not exist:** a null law per hypothesis; an enumerated pre-test filtration; a derived or bounded null distribution; a stated treatment of dependence and non-stationarity; a selection-aware construction for each selection layer; and the inner-test conditional validity C2 requires.
+
+**Owner decisions:** the eleven above, plus the declared maximum, plus the N501 exit fix.
+
+## 2.7 The one-line position
+
+The programme has a coherent governance specification and no evidence that satisfies it. The window is the binding constraint: no documentary work produces one that qualifies, because Gate A needs a dated record that does not exist and Gate B needs a derivation that does not exist. The same missing derivation is the theorem's second condition, so the allocation procedure cannot be claimed to deliver a guarantee even if fully implemented. Nothing here makes the programme testable, and nothing here closes a blocker or declares a maximum.
+
+## 2.8 The equivalence and its condition
+
+Take a declared maximum M and set gamma_s = 1/M for each slot index s = 1 to M, and gamma_s = 0 for s > M. Each weight is nonnegative; the weights sum to one; the level for every allocated hypothesis is alpha/M; the weights are constants, hence measurable with respect to any information set, so predictability holds trivially; at most M hypotheses can hold a charge at one time; and at most M can ever reach data access. The last two are the only bounds the theorem uses. The number of allocation events is not one of them.
+
+**Uniform fixed-M allocation is therefore the constant finite-prefix member of the gamma-allocation family.** It is a special case, not a different procedure. The sequence is defined over slot indices, not over allocation events and not over hypotheses.
+
+**The guarantee follows when both conditions hold.** Theorem 1 needs two: predictable weights, which the constant sequence supplies, and conditional validity of the inner test at the realised level, which the constant sequence neither supplies nor is asked to supply.
+
+**C1, precisely.** The proposed uniform fixed-M construction satisfies C1 for any declared finite maximum M, because its weights are constant and therefore predictable. That is a mathematical property of the construction. M remains undeclared, no allocation system is implemented or exercised, and no allocation has ever been made, so C1 is not an exercised property of an operating register. The distinction governs what may be claimed: the construction cannot fail C1 by being predictable, and nothing here shows it operating.
+
+C2 has not been established for any hypothesis, and nothing here establishes it. The conclusion is that the programme cannot currently claim the theorem's familywise guarantee.
+
+Read that for exactly what it is. It is a failure to establish the guarantee, not a proof that any inner test is invalid. An argument not made is not an argument refuted, and a test whose validity is unknown may be valid or may not. The theorem is a sufficient-condition result and establishes no necessity, so nothing follows from its inapplicability about what the error rate of any test here actually is. What follows is that nobody has shown it is controlled.
+
+What the equivalence does not carry, beyond C2:
+
+- **It does not exercise the adaptive mechanism.** A constant sequence cannot move budget from a rejected hypothesis to a later one. That is a power difference and a consequence of his choice, not a defect.
+- **The finite prefix is admissible only because the family is finite.** Declaring a maximum is exactly a statement that testing is not indefinite, so extending beyond M requires a new declared maximum and a separately justified allocation.
+
+## 2.9 The ledger, stated exactly, under both release configurations
+
+### 2.9.1 The units, and the bound in each
+
+Seven things can be counted and they are not interchangeable. Confusing them is what produced the contradiction in Revision 6 and the wrong bound in Revision 7.
+
+| Unit | Bound | Why |
+|---|---|---|
+| Slot indices | exactly M, fixed, never renumbered | The sequence has M terms. A slot keeps its index through every release and in the exhausted state, and is never retired |
+| Uses per slot index | at most 2 | R* item 4: "the ledger records both uses against the slot"; section 7.5 and section 10.6 both say "charged twice". See Part 1 |
+| Release events per slot index | at most 2 under R*; none under "none" | A release requires a live charge to return, and a slot has at most two charges. The second release leaves the slot uncharged and exhausted |
+| Allocation events over all time | at most 2M under R*; at most M under "none" | Two uses per slot, M slots |
+| Distinct hypotheses ever allocated | at most 2M under R*; at most M under "none" | A replacement is a new hypothesis with a new index, `11` section 7.6 item 1, and each allocation is one event |
+| Hypotheses that reach first data access | at most M under both | A row that has accessed data can never release, so it keeps its slot for the life of the programme, and slots are distinct by invariant I1. At most M distinct slots means at most M such rows |
+| Hypotheses actually tested | at most M under both | Testing follows first data access |
+
+**Three states of a slot, and they are not the same.** Uncharged means the slot holds no outstanding allocation charge. Available means it may receive another allocation under the governing rule. Exhausted means it has received its maximum two allocation uses and may never receive another, even if its second charge is released later. A slot released after its first allocation is uncharged and available and may take its second use. A slot released after its second allocation is uncharged and exhausted: it is not in the allocatable pool, and B_t can be positive with no slot to spend it on. Under `release_rule = "none"` no release exists, so a slot's maximum is one allocation, it is exhausted on allocation, and it is never available again.
+
+The guarantee needs the last two bounds only. A hypothesis released before data access produced no p-value and is not counted in the theorem's accounting at all. That is why reuse is safe: the sum the union bound takes runs over tested hypotheses, each at level alpha/M, and there are at most M of them. The bound on allocation events is bookkeeping and nothing else.
+
+### 2.9.2 The quantities
+
+Notation. alpha is the target level. M is the declared maximum, undeclared in fact and symbolic here. gamma = 1/M. A row is charged at allocation and its charge is a = alpha/M. H_t is the set of rows allocated and not released at t, which includes rows that have closed: `11` section 9.1 defines Q3 over live rows "including withdrawn, failed and void rows". A row is open if it has not reached a terminal state and has not been released.
+
+| Quantity | Symbol | Definition | Unit | Changes when |
+|---|---|---|---|---|
+| Allocation events | N_t | count of allocations made up to t | count | +1 at each allocation, never falls. Bounded by 2M under R* |
+| Gross allocation | G_t | N_t alpha/M | alpha | +alpha/M at each allocation, never falls. Bounded by 2 alpha under R* and by alpha under "none". **Not a field in the specification** |
+| Alpha returned | Rel_t | the sum of alpha/M over rows released by t | alpha | +alpha/M at each permitted release, never falls. No aggregate field; derivable from `gamma_released` and `budget_release` |
+| Charges outstanding | k(t) | the number of rows in H_t | count | +1 at allocation, −1 at release, unchanged at a terminal outcome |
+| Current charges, Q3 | C_t | k(t) alpha/M | alpha | +alpha/M at allocation, −alpha/M at release. **Net, not gross** |
+| Open charges | O_t | the sum of alpha/M over rows open at t | alpha | +alpha/M at allocation, −alpha/M at release, −alpha/M at a terminal outcome. Not a field; equals Lambda_t minus Lapsed_t |
+| Consumed at boundaries, Q4 | S_t | the sum over rejected rows in H_t of (alpha/M) f_i at the crossing look | alpha | rises only at a rejection, never falls |
+| Lapsed | Lapsed_t | the sum over terminal unreleased rows of the charge less what was consumed | alpha | rises only when a row goes terminal without consuming its whole charge, never falls. This is the field `alpha_lapsed` |
+| Unconsumed | Lambda_t | C_t − S_t = O_t + Lapsed_t | alpha | moves with C_t and S_t |
+| Remaining alpha budget, Q2 | B_t | alpha − C_t | alpha | −alpha/M at allocation, +alpha/M at release. The amount available for a future hypothesis, which also needs an available slot |
+| Remaining allocation weight, Q1 | R^w_t | 1 − k(t)/M | pure number | −1/M at allocation, +1/M at release |
+| A row's own remaining level | for row i | (alpha/M)(1 − f_i(t)) | alpha | falls as that row's looks are taken. Not a cross-hypothesis quantity and not a budget |
+
+**The identity that ties them.** Every charge ever made is, at time t, in exactly one of four states: held and open, returned, consumed at a boundary, or lapsed. So
+
+> G_t = C_t + Rel_t = O_t + S_t + Lapsed_t + Rel_t.
+
+That is a partition of gross allocation and it holds at every t under both configurations. It is not affected by how many uses a slot has, because each use contributes one term and each term is in exactly one state. The specification's own identities are the special cases: C_t + B_t = alpha exactly, and 0 <= S_t <= C_t.
+
+**Note that gross allocation can exceed alpha.** Under R* with every slot used twice, G_t reaches 2 alpha while C_t never exceeds alpha. That is consistent and it is the point of the split: the guarantee bounds charges held, not charges made over history.
+
+### 2.9.3 Three quantities called consumption, and the reserved charge
+
+Four things are easily confused here, and the specification's own field name invites the confusion. Each is separate and each moves for its own reason.
+
+| Quantity | What it measures | When it changes | Does it reduce the charge held |
+|---|---|---|---|
+| The reserved charge, alpha/M | The budget reserved for that row against the familywise total | Set once at allocation; reversed only by a permitted release | It is the charge. Nothing else touches it until release or terminal status |
+| Cumulative spending reached at a look, within the row | (alpha/M) f_i(t_j), the nominal level the row's spending function has accumulated by look j | Rises at each look taken, whether or not it crosses | No |
+| Consumed at boundaries, cross-hypothesis, S_t | The sum over rejected rows of (alpha/M) f_i at the crossing look | Rises only when a row crosses | No. The row keeps its whole charge |
+| Lapsed | The charge less what was consumed, terminal rows only | Written when a row reaches a terminal state | No. The charge is already held |
+
+**Why an active multi-look row keeps its full charge.** The charge is a reservation against the familywise budget and nothing returns it except a permitted release. A row that has taken any look cannot be released at all: release is confined to stages 2, 3 and 4 with `first_data_access_at` null and no `looks_taken` row, and a row that has looked is at stage 6, which is W3, which never releases. The first look is the point at which the charge becomes permanent, and every later look changes nothing about how much is held.
+
+**Why its own remaining spending level can fall while the charge does not.** The spending function converts the charge into a boundary at each look. After look j the row's own remaining level is (alpha/M)(1 - f_i(t_j)), which falls as j rises. That level is a nominal boundary for that row's later looks. It is not a budget that can be moved to another hypothesis, and it is not what the cross-hypothesis ledger records.
+
+**Why an interim look neither releases the charge nor lapses it.** S_t counts crossings. `11` section 9.1 defines `cumulative_alpha_consumed_at_boundaries` as the sum over rejected rows of alpha_i f_i at the crossing look, so a look that does not cross contributes nothing to it. Lapse is written only at terminal status, and an interim look does not produce one. The row stays in H_t, open, with its charge in O_t.
+
+**The field name is ambiguous, and that is recorded rather than resolved.** "Consumed at boundaries" reads as though every boundary look consumes something, which is the within-row quantity, while the definition counts only crossings. The definition governs here. Part 4 records the ambiguity.
+
+**The identity still holds.** An interim look moves nothing between O_t, S_t and Lapsed_t: the row's charge stays in O_t. So G_t = C_t + Rel_t = O_t + S_t + Lapsed_t + Rel_t is unchanged, whether the row has taken one look or ten, and under both release configurations, because an active row is never released.
+
+`11` section 3.2 clause (vii) says "the difference Lambda_t has lapsed, it has not been saved". For an open row the second half is true and the first is premature, because Lambda_t contains O_t as well as Lapsed_t. The field definition is the precise statement and the prose is loose; Part 4 records that too.
+
+### 2.9.4 The six cases, under the single-look default
+
+With one declared look, f_i = 1 at that look, so a crossing consumes the whole charge.
+
+| Case | Charge | Consumed at boundary | Lapsed | Charge reversed | Effect on k |
+|---|---|---|---|---|---|
+| Allocated, not yet at first look | alpha/M | 0 | 0 | no | in H_t, open |
+| Open with a future declared look | alpha/M | 0 under single look | 0 | no | in H_t, open |
+| Closes without rejection | alpha/M | 0 | alpha/M | no | stays in H_t, terminal |
+| Rejects at the declared boundary | alpha/M | alpha/M | 0 | no | stays in H_t, terminal |
+| Withdrawn before data access, released under R* | alpha/M | 0 | 0 | alpha/M | leaves H_t |
+| Withdrawn before data access, no release, or release_rule "none" | alpha/M | 0 | alpha/M | no | stays in H_t, terminal |
+
+Under a multi-look design the rejected row's consumed amount is (alpha/M) f_i at the crossing look and its lapsed amount is the remainder. f_i is cumulative spending, so the crossing-look value is that row's whole consumption and no look is counted twice. An interim look on a multi-look row raises that row's cumulative spending and lowers its own remaining level, and it changes neither the consumption recorded in the ledger, nor the lapse, nor the charge held, for the reasons in 2.9.3.
+
+### 2.9.5 Under release_rule = "R*"
+
+At allocation: k rises by one, C_t rises by alpha/M, B_t falls by alpha/M, G_t rises by alpha/M.
+
+At a permitted release: the row must be W1 or W2, that is at stage 2, 3 or 4 with `first_data_access_at` null, the reason must be in the closed list Lambda, and `release_rule` must be "R*". Then gamma_i becomes 0 with `gamma_released` true, k falls by one, C_t falls by alpha/M, B_t rises by alpha/M, Rel_t rises by alpha/M, and G_t is unchanged.
+
+**The reuse limit.** A release that ends a slot's first charge leaves the slot uncharged and available: it may be charged once more, to one later hypothesis. A release that ends its second charge leaves it uncharged and exhausted: no third charge follows and it is not in the allocatable pool. Either way the slot has two uses in total, and the ledger records both against it. A second charge is not available under R*. A second release is a different event: it requires a live charge to return, so it can only arise on a slot whose second charge exists, and it produces the exhausted state. Whether the rule authorises it is not settled by its text, because the conditions in item 1 are stated per row and no clause counts releases per slot, while item 4 speaks of one reuse and does not mention a second release. The mathematical possibility and the documentary authorisation are separate questions, and Part 4 records the second as unresolved. On either reading the allocation bound is two. Invariants I1, no slot twice in H_t, and I2, the weights in H_t sum to at most one, hold under any number of uses and are not what imposes the limit; the rule text does. That is Theorem 2 of `11` section 7.5.
+
+At a terminal outcome: k is unchanged, C_t is unchanged, and the charge moves from O_t to S_t or to Lapsed_t or partly both.
+
+Release cannot recover budget from a row whose data have been accessed. Theorem 2(iv) bounds B_t at alpha minus the total charged to accessed rows, and that set only grows.
+
+**Full capacity.** While k(t) = M, B_t = 0 and no allocation is possible. Under R* that state can end only if the released slot is still available: a release of a first charge returns an available slot, k falls to M − 1, and B_t becomes alpha/M. A release of a second charge also lowers k and raises B_t, but it returns no available slot, so the pool stays empty while B_t is positive. Capacity is restored only by a release satisfying every condition above, and never by a terminal outcome. What bounds allocation is the number of available slots, which never exceeds M; B_t is a bound on spending, not a promise of somewhere to spend it.
+
+### 2.9.6 Under release_rule = "none"
+
+At allocation: as above. At a withdrawal: no release is possible at any stage, so a W1 or W2 withdrawal lapses its charge exactly as a W3 withdrawal does, k does not fall, and the slot is never recharged and never becomes available again: its single allocation exhausts it. N_t, k and C_t are then the same count of rows, Rel_t is identically zero, G_t = C_t, and B_t is non-increasing forever. While k = M, no allocation is possible and that state is permanent.
+
+The specification works unchanged under this setting. `11` section 13 item 5: R* is "proved safe, not proved wise", and "none" remains available and stricter. Which value is in force is not recorded, because `release_rule` must be set before the first registration and no register exists.
+
+### 2.9.7 Two examples, symbolic
+
+Both use a declared maximum M and a level alpha, with gamma = 1/M. Charges are written in units of alpha/M. Both allocate to two distinct slot indices, a and b, so both assume M ≥ 2; at M = 1 neither example is available.
+
+**R\*.** Allocate H1 to slot a and H2 to slot b, with a and b distinct. H1 is withdrawn at stage 3 with a reason in Lambda, `first_data_access_at` null, and released. Slot a is then uncharged and available, and H3 is allocated to it: that is the slot's second and final use. Test H2 at its single declared look, no crossing. Test H3 at its single declared look, crossing.
+
+| Step | N_t | Rel_t | k | C_t | B_t | S_t | Lapsed_t | O_t |
+|---|---|---|---|---|---|---|---|---|
+| H1 allocated | 1 | 0 | 1 | 1 | M−1 | 0 | 0 | 1 |
+| H2 allocated | 2 | 0 | 2 | 2 | M−2 | 0 | 0 | 2 |
+| H1 released | 2 | 1 | 1 | 1 | M−1 | 0 | 0 | 1 |
+| H3 allocated to slot a, second use | 3 | 1 | 2 | 2 | M−2 | 0 | 0 | 2 |
+| H2 closes, no crossing | 3 | 1 | 2 | 2 | M−2 | 0 | 1 | 1 |
+| H3 closes, crossing | 3 | 1 | 2 | 2 | M−2 | 1 | 1 | 0 |
+
+Final check: G = C + Rel = 2 + 1 = 3 = N, and G = O + S + Lapsed + Rel = 0 + 1 + 1 + 1 = 3. Three allocation events against a bound of 2M, two hypotheses tested against a bound of M, and two rows reached data access against a bound of M.
+
+**The boundary case, where the slot is released twice.** Take the same sequence and withdraw H3 at stage 3 before any data access, with a reason in Lambda, so that it is released instead of tested. Slot a then carries two charges and two releases, and it is uncharged and exhausted: no third allocation is possible and it is not in the allocatable pool. N_t stays at 3, Rel_t rises to 2, k falls to 1, C_t falls to 1, B_t returns to M − 1, S_t stays 0, Lapsed_t is 1 for H2, and O_t is 0.
+
+| Step | N_t | Rel_t | k | C_t | B_t | S_t | Lapsed_t | O_t |
+|---|---|---|---|---|---|---|---|---|
+| as above, to H3 allocated | 3 | 1 | 2 | 2 | M−2 | 0 | 0 | 2 |
+| H2 closes, no crossing | 3 | 1 | 2 | 2 | M−2 | 0 | 1 | 1 |
+| H3 withdrawn pre-access, released | 3 | 2 | 1 | 1 | M−1 | 0 | 1 | 0 |
+
+Final check: G = C + Rel = 1 + 2 = 3 = N, and G = O + S + Lapsed + Rel = 0 + 0 + 1 + 2 = 3. Two releases, three allocation events, two uses of slot a, and no third allocation. The second release created no use, and the charge it returned was the second charge. That is the arithmetic the two-use reading requires, in the case Revision 7.5 described as impossible.
+
+**"none".** Allocate H1 to slot a and H2 to slot b. H1 is withdrawn at stage 3 with a reason in Lambda. No release is possible. Test H2 at its single look, no crossing.
+
+| Step | N_t | Rel_t | k | C_t | B_t | S_t | Lapsed_t | O_t |
+|---|---|---|---|---|---|---|---|---|
+| H1 allocated | 1 | 0 | 1 | 1 | M−1 | 0 | 0 | 1 |
+| H2 allocated | 2 | 0 | 2 | 2 | M−2 | 0 | 0 | 2 |
+| H1 withdrawn, lapses | 2 | 0 | 2 | 2 | M−2 | 0 | 1 | 1 |
+| H2 closes, no crossing | 2 | 0 | 2 | 2 | M−2 | 0 | 2 | 0 |
+
+Final check: G = C = 2 = N, and G = O + S + Lapsed + Rel = 0 + 0 + 2 + 0 = 2. The withdrawn row keeps its slot, so at M = 2 no third hypothesis could ever be allocated: k reached M and B is zero permanently. That is the difference the setting makes, shown without choosing it.
+
+### 2.9.8 What the formulas assume, and what they do not establish
+
+They assume that gamma = 1/M for each of the M slots, which needs M declared; that f_i and the information-fraction definition are declared on the row before the first look, which the schema requires; and that any release satisfies every condition of R*. They establish nothing about C2. S_t is bookkeeping about what inner tests consumed, not evidence that any was valid, and a large S_t is not a guarantee.
+
+None of this is implemented. There is no register, no ledger, and no charge has ever been made.
+
+---
+
+## 2.10 Consistency recheck
+
+Each row was checked against the definitions in 2.9.1 and 2.9.2, not against the prose that summarises them. No defect was found in the accounting. One row was defective in another way and is corrected here: it stated a condition of Theorem 1 as a condition of the union bound. Revision 7.6 corrects a second defect of the same kind, in 2.9.5 and 1.3, where a release was read as an allocation use.
+
+| Claim or formula | Where stated | Result |
+|---|---|---|
+| A slot has at most two uses | 2.9.1, 2.9.5 | Verified. R* item 4 and three other statements in `11`; no source permits a third use |
+| A release is not an allocation use | 2.9.1, 2.9.5, 2.9.7 | Verified. A release returns a charge already made and creates none. Two releases across a slot's two charges leave two allocation events for that slot, and no third allocation follows |
+| Release events per slot index at most 2 under R* | 2.9.1, 2.9.5 | Verified arithmetically. One release per charge, and a charge is released at most once. Whether the rule authorises the second is unresolved in Part 4, and the bound does not depend on the answer |
+| Uncharged, available and exhausted are distinct slot states | 2.9.1, 2.9.5, 2.9.7 | Verified. Uncharged is about charge, available about eligibility under the rule, exhausted about uses already made. A slot released after its second use is uncharged and exhausted, and B_t can be positive with no available slot |
+| Allocation events at most 2M | 2.9.1 | Verified. Two uses per slot across M slots |
+| Distinct hypotheses allocated at most 2M | 2.9.1 | Verified. One allocation event per hypothesis |
+| Hypotheses reaching first data access at most M | 2.9.1 | Verified. A row that has accessed data can never release, so it holds its slot permanently, and no two rows hold the same slot at once by I1 |
+| Tested hypotheses at most M | 2.9.1 | Verified. Testing follows first data access |
+| Pre-access released rows are not in the tested count | 2.9.1, 2.9.5 | Verified. They produced no p-value and hold no charge at the time of any test |
+| G_t = C_t + Rel_t | 2.9.2 | Verified. Every allocation event is either held or released, so N_t = k(t) plus the number of releases |
+| G_t = O_t + S_t + Lapsed_t + Rel_t | 2.9.2 | Verified. Held charges partition into open, consumed at a boundary and lapsed, with each terminal unreleased row's charge split between the last two |
+| An interim look changes no ledger quantity except that row's own remaining level | 2.9.3, 2.9.4 | Verified. S_t counts crossings only, lapse is written at terminal status only, and the charge stays in O_t |
+| C1 and C2 are separate conditions | 2.8, 2.3 | Verified. C1 is a property of the proposed construction; C2 is an assumption about the world that no held document establishes |
+| The union-bound inequality needs no condition of this programme's | 1.4 | Verified. P(∪E_i) ≤ Σ P(E_i) holds for any countable family of events |
+| FWER control by the union bound needs valid p-values at the allocated levels and at most M tested | 1.4, 2.9.1 | Verified. Neither condition moves with the interpretation of R* |
+| Theorem 1's guarantee is stated under C1 and C2 | 1.4, 2.8 | Verified. C1 is satisfied mathematically by the proposed fixed-M construction for any declared finite M; C2 is not established, and no necessity is claimed for either |
+
+**Consistency statement on the allocation-use and release-event bounds.** The claims agree. Allocation uses per slot are at most two, fixed by item 4's "both uses" and not by the number of releases. Release events per slot are at most two, one per charge, and a release returns an existing charge without adding an allocation event, so a slot's release count can equal its allocation count and can never exceed it. Both identities hold in the released-twice case as well as the released-once case: G_t counts charges, Rel_t counts returns, and every charge is held, returned, consumed or lapsed at every t, which is why a second release moves alpha from C_t to Rel_t and leaves G_t unchanged. The tested-hypothesis bound is untouched, because a row released before data access produces no p-value and never enters the tested set, so at most M rows are tested whether a slot is released once, twice or not at all. No bound in 1.4, 2.9.1 or 2.9.2 changed; one row was added to the first two, and one sentence in 2.9.5 was wrong and is corrected.
+
+**Consistency check on the three slot states.** The states are coherent and each is used for one thing only. Uncharged is a statement about charge, available about eligibility under the rule, and exhausted about uses already made, so a slot can be uncharged and exhausted at the same time, which is the state Revision 7.6 described as free and unusable. The free pool named in item 4 is the set of available slots, and a slot released after its second use is not in it. The identities are unaffected: a release moves alpha from C_t to Rel_t whether or not the slot it leaves behind is available, because the identity counts charges and returns and not eligibility. Every passage that said a released slot returns to the free pool now says which release and which state. No bound in 1.4, 2.9.1 or 2.9.2 changed.
+
+---
+
+# PART 3. Change log
+
+Changes from Revision 7.6 to Revision 7.7 are listed first.
+
+**7.7.1** 1.3: a paragraph records that item 4's "returns to the free pool" describes the release that precedes a reuse and does not say what a second release leaves behind. Why: the phrase is quoted in Part 1 and was being applied to both releases.
+
+**7.7.2** 1.4: a "State of a slot after a release" row is added to the consequences table, and the "release is not a use" paragraph now names the two resulting states instead of calling the slot free and unusable. Why: the table described the release count and the charge but not what the slot becomes.
+
+**7.7.3** 2.9.1: three slot states are defined, uncharged, available and exhausted, with the behaviour of each release and of `release_rule = "none"` stated; the slot-index row now says a slot keeps its index through every release and in the exhausted state. Why: the document used one word, free, for two different conditions.
+
+**7.7.4** 2.9.5: the reuse-limit paragraph separates the release that ends a first charge, which leaves the slot available, from the one that ends a second, which leaves it exhausted. The full-capacity paragraph now says capacity returns only if the released slot is available, and that B_t can be positive with no available slot. Why: the old text had a released slot returning to the free pool and being unusable at the same time.
+
+**7.7.5** 2.9.2 and 2.9.6: B_t is described as the amount available for a future hypothesis that also needs an available slot; under "none" a slot is exhausted on its single allocation and never available again. Why: B_t alone does not imply an allocatable slot.
+
+**7.7.6** 2.9.7: the R* example records that slot a is uncharged and available when H3 takes it, and the boundary case records that the twice-released slot is uncharged and exhausted. The arithmetic and both identities are unchanged. Why: the worked cases are where the states are easiest to see.
+
+**7.7.7** 2.10: one row added, and a consistency check on the three states added after the existing statement. Why: the brief asks for confirmation that the distinction is coherent throughout.
+
+**7.7.8** Part 4 item 4: records that item 4's free-pool phrase describes the release that precedes a reuse, and that the exhausted state of a twice-released slot is a reading of the rule and not an authorisation. Why: the second-release question has to stay unresolved without being made incoherent.
+
+**7.7.9** Wording: "spent", used in 1.3, 1.4 and 2.9.1 for a twice-released slot, is replaced by "exhausted", so one term covers the state throughout. "Spent" remains only in the unrelated sense of a spent evaluation window. Why: two words for one state is how the states got run together in the first place.
+
+**Earlier changes.** Revision 7.6's correction from Revision 7.5, Revision 7.5's amendment from Revision 7.4, and earlier revisions' from their predecessors are not repeated here. They are recorded in the earlier files and remain in force.
+
+---
+
+# PART 4. Remaining ambiguities
+
+Marked unresolved. None is resolved here, and none is resolved by assumption.
+
+1. **UNRESOLVED. The label on Q3.** `11` sections 3.1 and 9.1 call C_t "cumulative alpha allocated" while defining it over a set that shrinks at a release, and section 3.2 clause (v) has B_t rising at a release, so C_t falls. The quantity is net current charge. Whether to rename the field or add a gross field beside it is a specification decision. This document uses C_t as net and defines gross separately.
+
+2. **UNRESOLVED. Lambda_t against `alpha_lapsed`.** Section 3.2 clause (vii) calls C_t − S_t lapsed at every t; section 9.1 defines the field as Q3 minus Q4 restricted to closed rows. Both cannot be the definition. This document follows the field and treats the clause as loose prose, which is an interpretation.
+
+3. **UNRESOLVED. The scope of the section 7.5 sentence on the total.** The sentence "the total alpha allocated over all time can approach alpha" is not false. Alpha is an attainable value: the independent audit's example 5 reaches exactly 1.0 in weight terms with one slot used twice, and a programme that reused no slot would also reach 1.0. What is wrong with the sentence is that it states a possible value where a reader will take an upper bound, and under the two-use rule the gross total can reach 2 alpha when every slot is used twice. A possible value and a bound are different claims and the sentence does not distinguish them. The correction is to state both: the total can reach alpha, and its upper bound under the two-use rule is 2 alpha. This document uses the 2 alpha bound and reads the sentence as a possibility, not a limit.
+
+4. **UNRESOLVED. The adoption record's release limit.** `adoption_record_and_cap_10dec_rev3` Part 3 asks how many times a slot may be released and reused, says that mathematically there is no limit, and recommends a hard limit of two releases per slot index, treating a third as evidence that the specification process is broken. Two readings are open. Read as two release events across a slot's two charges, one per charge, the recommendation coincides with the ceiling the rule allows and exceeds nothing. Read as two releases each followed by a new charge, it requires three charges and exceeds item 4. The record's words do not settle which it means, and resolving it here would invent permission. Its "no limit" claim is about its own invariant, which counts neither charges nor releases, and is wrong as a statement about the rule. Revision 7.5 read the recommendation as necessarily meaning three uses; that was wrong, because a release is not a use. Item 4's phrase "returns to the free pool" sits in the sentence that permits the second charge, so it describes a release that leaves the slot available; it does not say what a second release leaves behind. Revision 7.7 records that state as uncharged and exhausted, which is a reading of the rule and not an authorisation. Unresolved, and the rule governs.
+
+5. **RESIDUAL, drafting only. The two-use cap is inferred, not stated.** No sentence says "a slot may be reused at most once". The cap rests on "the ledger records both uses", "charged twice" in two places, and "one later hypothesis" in the independent audit. A third use would contradict all four. A clarifying sentence would remove the residual doubt.
+
+6. **UNRESOLVED. Whether "section 4" in blocker 16 means section 4 of `09`.** The row names no document. I take it to be `09` section 4 from three internal references: the opening summary says the procedure is "specified in full in section 4", section 8 says Alpha-Spending "as specified in section 4" is valid for future hypotheses, and 6.2 contrasts it with "the procedure in section 4 of this document". That is an inference from cross-reference.
+
+7. **UNRESOLVED. Which field set an approval of "the per-cell fields" would cover.** Three lists exist: `09` section 4.9 with five fields including `wealth_ledger`; `11` section 9.1 with a twelve-field budget block; and `04_register_design` section 4 with a third set.
+
+8. **UNRESOLVED. Whether any approval exists outside the held record.** Nothing in the transcript approves section 4, the wealth ledger or the per-cell fields; the only approval today is the three settings at 12:36. I do not treat silence as absence of an approval, only as absence of evidence for one.
+
+9. **UNRESOLVED. Which release configuration is in force.** `release_rule` must be recorded before the first registration and no register exists. This document does not choose between R* and "none".
+
+10. **UNRESOLVED. Whether an access log exists.** The adoption record states there is none and nothing held contradicts it. Without one, release cannot be audited, and the safe configuration is no release, which is a recommendation and not a finding.
+
+11. **UNRESOLVED. The maximum.** Undeclared, and it is blocker 11's subject. Every formula here is symbolic in M for that reason.
+
+12. **UNRESOLVED. `cumulative_alpha_consumed_at_boundaries` against the within-row spending.** The field name reads as though every boundary look consumes something, while its definition sums only over rejected rows at the crossing look. The two are different quantities: one is the nominal level accumulated inside a row, the other is what the cross-hypothesis ledger records. The definition governs in this document. Whether the field should be renamed, or the within-row quantity given its own field, is a specification decision.
+
+---
+
+# PART 5. Final status
+
+**Blockers.** Eleven open, eight partially evidenced, none documentarily resolved, none closed. Blocker 16 is open, type his decision, cleared by an owner approval of section 4 with the wealth ledger and the per-cell fields, a declared maximum and an implementation.
+
+**Windows.** None qualifies. 2016-2025 remains RESERVED. 2013-2015 is a third spent window, not a fallback.
+
+**Hypotheses eligible for registration in principle:** three, N103, N104 and N105. Registered, allocated, preregistered and testable: zero.
+
+**Governing settings.** Adopted, prospective from 10 December 2026: alpha 0.05, uniform allocation over a declared maximum, release before data access only, single look by default, group-sequential only with an established joint null law, anytime-valid only with a valid method. The maximum is undeclared. `release_rule` is unset.
+
+**Implementation.** No register, no ledger, no access log. S1' is proposed and not in force. This document is a specification and an audit of it, not a system.
+
+**Execution.** None authorised and none performed. No backtest, no new cell, no parameter optimisation, no price-data calculation, no reserved-window inspection, no allocation, no registration, no preregistration, no test, no trade, no blocker closure and no historical verdict change.
+
+**Verdict, unchanged and not upgraded.** GOVERNANCE CLEARANCE BLOCKED BY BOTH. The reuse limit was a bookkeeping question. Correcting it changes no blocker, no count and no window. The theorem's guarantee is stated under C1, which the proposed construction satisfies as a mathematical property, and C2, which is not established for any hypothesis. The fixed-level union-bound route needs valid p-values at the allocated levels and a declared bound on the number tested; neither is in place, so that route is not available either.

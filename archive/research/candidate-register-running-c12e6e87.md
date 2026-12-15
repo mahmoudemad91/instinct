@@ -1,0 +1,48 @@
+# Running candidate register
+
+A candidate is a rule extracted precisely enough to code: instrument, timeframe, session, entry, exit, stop, and the tie-break. Videos and threads that yield no codeable rule are counted as coverage, not as candidates.
+
+Bar rises with the count: a survivor at position N must clear a threshold that accounts for N-1 prior candidates.
+
+| # | Date | Candidate | Source | Language | Screen | Reason |
+|---|---|---|---|---|---|---|
+| C1 | 12 Dec | RSI(14) crossing 50 on EURUSD M5, 30 pip stop, 60 pip target, no session filter | YouTube 2g6wobirTx0 | English | OUT | No economic mechanism; passes cost at 0.043R and passes count, dies on the first screen |
+| C2 | 12 Dec | TJR 2026 seven-step liquidity model, NQ, NY session | YouTube om9_ic3-kio / 8PYgFVB0GHE | English | OUT | Negative replication: 5,640 trades over 16 years at -0.16R, lost to synthetic noise 0-10 |
+| C3 | 12 Dec | fxalexg Set and Forget, FX, multi-timeframe | YouTube nFIJ0z8_01w | English | OUT | Negative replication: 16 pairs, 10 years, -4% per configuration, 21% win rate against a 42% break-even |
+| C4 | 12 Dec | Gatev-Goetzmann-Rouwenhorst distance pairs, US equities | YouTube 4DIVCEopKaU plus three published re-tests | English | OUT | Modern gross 12.0 bp per trade against 15.7 bp costs; sealed out-of-sample net Sharpe -0.28 |
+| C5 | 12 Dec | 20-hour Z-score mean reversion, 11 crypto pairs | YouTube krsmxXeSY8k | English | OUT | Premise inverted by its own tester; no stop; universe not ours |
+
+Coverage to date: 38 videos, 14 text sources, about 1,150 comments, 4 published rule sheets in the long-form pass. Candidates 5, survivors 0. Ratio 5:0.
+
+## Slice 1: Arabic-language content (first pass)
+
+Search terms (8, Arabic): استراتيجية تداول فوركس كاملة شروط الدخول والخروج ووقف الخسارة; استراتيجية مربحة فوركس شرح كامل الستوب والهدف; طريقة تداول الذهب استراتيجية كاملة شرح; استراتيجية السكالبينج فريم 5 دقائق شرح كامل; قواعد التداول الخاصة بي استراتيجية كاملة; استراتيجية العرض والطلب شرح كامل فوركس; استراتيجية اختراق جلسة لندن فوركس (returned nothing); استراتيجية تداول مؤشرات نتائج باك تست.
+
+Titles reviewed 60, descriptions and transcripts read 10, codeable rules extracted 1.
+
+| # | Date | Candidate | Source | Language | Screen | Reason |
+|---|---|---|---|---|---|---|
+| C6 | 12 Dec | Gold US-open mechanical rule: XAUUSD M15, 9:30 New York candle; if the body closes at the candle high, bullish bias from the next candle to 16:00 New York with the stop at the candle low; body close at the low gives the mirror. Claimed 71.35% that the opposite extreme is not visited before 16:00, from the author's own five years of data | YouTube fyNvnnz8iCw (Zein Zaki Trading, published 14 Oct 2026) | Arabic | OUT | US session opening-range family, which is closed; 60 bets per 60 days on one instrument, below 80; the 71.35% is the author's own statistic with no independent replication |
+
+Not candidates, logged as video: 330-test 5-minute scalping (ZYxROeeifpY, 86% claimed, direction read from Asia and London, no stated entry), 91% gold S&D plus Larry Williams (81T1SiTAr5U, sales-driven, discretionary levels), CRT backtest replay (tjV9iqUsBcE, confirmation step discretionary).
+
+Running count after slice 1: candidates 6, survivors 0. Ratio 6:0.
+
+## Slice 2: families the sweep had not named (VWAP, volume profile, order flow, auction, options flow)
+
+Search terms (6): VWAP mean reversion strategy rules backtest results; volume profile trading strategy rules backtest; order flow footprint trading strategy rules backtest; anchored VWAP strategy rules backtest; options flow predict stock returns research paper (returned no relevant long-form content); closing auction imbalance strategy backtest.
+
+Titles reviewed 25, descriptions and transcripts read 7, codeable rules extracted 1.
+
+| # | Date | Candidate | Source | Language | Screen | Reason |
+|---|---|---|---|---|---|---|
+| C7 | 12 Dec | Four-candle mean reversion: GBPUSD daily, buy at the close after four consecutive red daily candles, sell after four green; five exits tested (stop-and-reverse with a 500-pip fail-safe, close beyond a 20-period MA, first profitable close, time exit of 5 or 10 days, RSI overbought/oversold); sample January 2008 to July 2023 | YouTube qpkCxEUdoMo (The Transparent Trader) | English | OUT | Three to four signals a year on one pair, about 73 per 60 days across all 22 pairs before the correlation haircut, below the 80 minimum; no independent replication; and the author reports that all five exits work, which is what an entry capturing general drift looks like rather than a specific edge |
+
+Family evidence gathered, not candidates because the published tests were negative:
+
+- Swing anchored VWAP (Zeiierman indicator, TradingView Editors' Pick, 16,000 boosts), independently tested on eight markets, 16 runs, 4,385 trades checked against the code: $80,000 became $81,790 over about four years while holding the same markets made $110,705. A 2,000-run coin-flip control showed gold beating 95% of flips, while GBPUSD and the S&P 500 did worse than 95% of flips. The author's own retest variant made it worse ($70,164). Long-only reached $92,142 but most of that was the markets rising. Out-of-sample 2025-2026 long-only +6.9% against 2.0% for both ways, with the three forex pairs still losing. Verdict: not a signal; it works only where trends last for weeks.
+- Volume profile, two frameworks boiled into algorithms and tested across Bitcoin, ES and Nasdaq: profit factor 1.24 on the best of them, below the 1.3 to 1.8 range the tester treats as an edge, with the tester's own conclusion that they struggled to find an edge.
+
+Order flow and footprint content returned no codeable rule: it is discretionary reading of a paid platform's data, and the MOC/closing-auction content requires order-imbalance data we do not have.
+
+Running count after slice 2: candidates 7, survivors 0. Ratio 7:0.

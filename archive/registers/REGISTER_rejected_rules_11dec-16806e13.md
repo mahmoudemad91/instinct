@@ -1,0 +1,425 @@
+# Rejected-rules register
+
+Built 2026-12-11 for the trading research programme. One row per rule that has been tested and
+rejected, with the rule, the panel, the number, the reason, and the document it came from. The
+purpose is to stop the same ground being covered twice.
+
+Rule level, not cell level. A rule appears once with its decision cell; the 6,670 individual cells
+live in the trial ledger. Where a rule has no document it is marked **transcript only**.
+
+Sources: the write-ups in `/downloads` from 9-11 December, the programme's trial ledger
+(`trial_ledger-3111c0ea.csv`, 763 rows, T001-T763, last written 9 Dec 23:39, predates 10-11 Dec),
+and the programme's own reports in the conversation record. Nothing in this register was re-derived
+except where it says so. The numbers are the ones the documents report.
+
+---
+
+## 0. The NDX holdout has been read 43 times
+
+Wave one read it once. The F2 cluster test read it eighteen times. Wave two read it twenty-four times.
+Forty-three reads of one holdout on one tape.
+
+The consequence, written here because it changes how every number from that tape should be read: **a
+pass from the NDX holdout from this point on is worth materially less than one would have been before
+those reads.** A holdout is evidence because it was unread. Forty-three looks at the same 1,804 sessions
+is a multiple-comparisons problem that no per-cell bar repairs, because the selection is across looks and
+not only across cells.
+
+**The repair is a fresh tape, not a different split.** Re-splitting the same sessions, or moving the
+boundary, does not restore the property that has been spent. Rows R03 to R13, R23 and R-F2c come from
+this tape and carry that discount; any future row from it states the count in its window cell.
+
+---
+
+## 1. The register
+
+Gross and net are in R per trade unless the row says otherwise. "Fails" means it fails the
+programme's own pre-stated bar, not that it is worthless.
+
+### Nasdaq / NDX100 books, 9-11 December
+
+| ID | Rule as specified | Instrument and panel | Window | n | Gross | Net | t | Why it failed | Source |
+|---|---|---|---|---|---|---|---|---|---|
+| R01 | ORB, 90-minute range, stop at opposite extreme, exit at the bell | USDJPY, three tapes: HistData M1; MT5 FundingPips build 6380 on generated ticks; an independent rebuild from raw data | 2005-2025 (HistData), 2016-2025 (MT5) | 3,974 / 2,560 / 9 cells | +0.1131R HistData, +0.0844R MT5 before commission | +0.0783R HistData, +0.0523R MT5 at the spread its history charged | 3.87 HistData best cell, 1.84 MT5 | **Rejected on selection, cost and tail. The verdict does not move and the third tape makes it stronger.** The MT5 cell is faithful to the rule (mean risk 27.04 pips against 26.5, 56 of 2,560 fills off the level by a mean of 0.010 pips, 1,495 of 1,497 clock exits at 16:00 London) and it does not corroborate the edge: +0.0523R at the spread its bar history charged, +0.0213R floored at 1.0 pip, +0.0052R at 1.3, -0.0109R at 1.6, break-even at 1.40 pips round trip. Selection: 3.87 and 1.84 against the 4.5 family-wide bar for 7,311 trials, or 4.3 for the 126-cell grid it came from. Tail: the top 1% carries 62.8% of total R on HistData, and on the MT5 tape the best 26 trades sum +194.21R against a total of +134.01R, so the other 2,534 average -0.0238R at t -1.02, and one trade on 2024-07-11 carries 15% of the total. Tail-dependent on every tape. The rebuild landed within 0.03R of its own placebo and is carried as a defect candidate, not a result (2.1); its conclusion stands even though its number does not | `results_rsi2_ndx_and_orb_10dec.md`, `orb_rsi2_audit_9dec.md`, MT5 report and `ORB_USDJPY_90_16.csv` 11 Dec, ledger T525/T534/T640-T642 |
+| R02 | ORB grid, 14 instruments x 3 widths x 3 exits | 14 instruments, M1 | 2005-2025 | 126 cells | - | - | 3.87 best | No cell clears the pre-stated bar. Five cells cleared 3.3 and all five are USDJPY; the yen leg was already in the ledger at T525 an hour before the grid ran, so the grid re-derived a known result rather than confirming it | ledger T543/T544 |
+| R03 | ORB 90/16, transposed: 09:30-11:00 ET range, first break, stop at opposite extreme, exit 16:00 ET | NDX100 CFD M1 (his broker) | 2019-2025, 1,804 sessions | 1,589 | +0.0422R | +0.0214R | 1.13 | Fails 3 of 5 bar items. The best 1% of trades (16) sum to +54.2R against a total of +34.0R; remove them and the mean is -0.0128R. Zero-crossing at 1.03 index points of slippage per fill, against a spread of 1.0 point | `NDX100_registered_books_11dec.md` |
+| R04 | ORB 90/16 on the second feed | QQQ M1 RTH | 2014-2024, 2,523 sessions | 2,312 | -0.0169R | -0.0592R | -4.08 | Negative before cost. 2014-2017, which the CFD panel never saw, are -0.06 to -0.11R gross every year. Clears 1 of 6 bar items | `QQQ_second_feed_11dec.md` |
+| R05 | Reclaim k=10bp: prior cash-session range, first sweep, close back inside, stop at the extreme, 1R target, else the bell | NDX100 CFD M1 | 2019-2025, 1,804 sessions | 455 | +0.0715R | **+0.0349R** | **0.86** | **Rejected on size, significance and slippage, not as a loss.** It sits 3 of 6 on the bar: it passes median (+0.0558R), best-1%-removed (+0.0242R) and frequency, and fails size (+0.0349R against a +0.0678R bar), a shuffle test at p 0.07, and twice the spread, where it is -0.0017R. Break-even comes at 1.95 index points a fill in total, which is 0.95 points of slippage **on top of** the 1-point spread it already pays: the entire edge is about two spreads wide, so it needs fills at the touch and never through it. Win rate 0.516, positive in six of seven years, drawdown 14.6R on the closed-trade curve and 15.3R on the floating path (the producer reports 16.2R; a path-convention difference of about 1R, named and not chased). Context cells, reissued on the corrected sign: k=5 630 trades +0.0058R at t 0.16, k=20 319 trades -0.0007R at t -0.01, so the k choice was never the issue. Every figure published for this book before 06:00 on 11 Dec was computed on an inverted R and is superseded | `NDX100_registered_books_11dec.md`, trade list `reclaim_k10_ndx_trades_audited.csv` |
+| R06 | Reclaim k=10bp on the second feed | QQQ M1 RTH | 2014-2024, 2,523 sessions | 666 | **+0.0412R** | **-0.0371R** | **-1.07** | **A cost statement, not an edge statement.** The gross edge is real and larger than the index book's; the ETF's spread eats it whole, 0.0783R a round trip being 7.8% of 1R. Break-even needs fills at 0.53 of the spread actually charged, which the ETF cannot give. Median -0.0084R, positive in five of eleven years, drawdown 30.7R on the closed-trade curve and 31.3R floating (the producer reports 32.3R). Context cells: k=5 979 trades -0.0975R, k=20 439 trades -0.0361R. Superseded: the -0.1196R at t -3.41 published before 06:00 on 11 Dec was the same inversion, not a result | `QQQ_second_feed_11dec.md`, trade list `reclaim_k10_qqq_trades_audited.csv` |
+| R07 | Close book v1.0 transposed: short 14:00-16:00 ET, stop 1x ATR20, flat at the cash close | NDX100 CFD M1 | 2019-2025 | 1,723 | -0.0029R | -0.0120R | -1.75 | Gross is a coin flip and the spread is 307% of it. One positive year in seven. The registered 15:00-17:00 block does not exist in this feed, so this is a weakened version of the rule and is labelled as such | `NDX100_registered_books_11dec.md` |
+| R08 | Close book on the second feed | QQQ M1 RTH | 2014-2024 | 2,492 | -0.0106R | -0.0335R | -5.39 | Negative before cost, and cost makes it worse. Clears 1 of 6 | `QQQ_second_feed_11dec.md` |
+| R09 | Overnight drift: long cash close to next cash open, every night, no filter | NDX100 CFD M1 | 2019-2025, 1,625 nights | 1,625 | +5.457bp | +1.143bp | 0.48 | Gross is real and replicates; his carry eats 79% of it. 1.526bp spread + 2.788bp swap against 5.457bp gross. At 2x spread it is -0.38bp before swap. Break-even swap 10.34% against his 7.33%. 2 of 5 bar items | `overnight_drift_11dec.md`, `REGISTER_overnight_11dec.md` |
+| R10 | Overnight drift on the second feed | QQQ M1 RTH | 2014-2024, 2,522 nights | 2,522 | +3.783bp | +0.741bp | 0.45 | Net of spread only, no swap. Break-even swap on the ETF is 1.86%, so the ETF is a worse home for this trade, not a better one. 1 of 5 bar items | `overnight_drift_11dec.md` |
+| R11 | Overnight drift restricted to two weekdays | NDX100, three documents, three different picks | 2018-2026 | 2,305 / 2,199 | +12.84bp traded vs +1.76bp others | - | 2.72 | Three documents picked three different pairs of nights from overlapping data. See section 2.3. No weekday filter is a candidate | `nas100_overnight_strategy.md`, Round 13 report, `overnight_drift_11dec.md` |
+| R12 | RSI(2) < 10 at the cash close, exit first close above the 5-day MA or 10 days | NDX100 daily cash closes | holdout 1985-2005, 5,111 days | 546 | +23.1bp per trade | -0.351bp/day vs benchmark | -0.27 | Failed its own pre-registered holdout against a bar of 4.3, under three standard errors (plain, Newey-West 5, month-block bootstrap). Pre-registration hash 890fc325...ca55a | `prereg_rsi2_ndx_10dec.md`, `results_rsi2_ndx_and_orb_10dec.md` |
+| R13 | RSI(2) as first reported (the "t 8.31" lead) | NDX100 / SPX500 daily | 2017-2026 | 547 | +79.9bp | +87.0bp as stored | 9.35 reproduced | Superseded by R12. Overlapping 2.99-day holds mean the t divides by sqrt(2.99); non-overlapping it is +46.9bp at t 3.85, and about half the mean is unconditional index drift (+23.0bp over 3 days) | `orb_rsi2_audit_9dec.md` |
+| R14 | OpenStrats USDJPY Trend4: 48-bar z, \|z\|>=1.5, 3-hour hold, 12:00-19:00 UTC | USDJPY H1, HistData M1 | 2008-2024, 2025-26 untouched | 5,375 (publisher) | +3.0% full history | - | 2.15 (2014-24 daily mean) | Rejected for portfolio fit. Full history +3.0% with a -61.7% drawdown and Sharpe 0.07; the edge exists only in the window the publisher selected. 2008-2013 is -54% | `results_rsi2_ndx_and_orb_10dec.md`, replication report 8 Dec |
+| R15 | Frozen Strategy A: prior_R > 0.9074 | GBPUSD / GBPJPY | 2005-2014 fit | - | - | - | - | Not tested on the index and should not be. The threshold is the 60th percentile of a 2005-2014 FX distribution, and the rule as held states no intraday entry, so reproducing it means inventing the entry. It stays frozen as the live book | `NDX100_registered_books_11dec.md` |
+| R16 | 15-minute ORB, 09:30-09:45 box, 1:2 target, one trade a day | NAS100, Dukascopy 15m | 2015-2026, 3,550 sessions | 2,938 | +0.216R | -0.021R at 2.6bp; -0.325R at 6bp | 8.02 gross | Real gross edge, entirely inside the cost band. Break-even 4.9bp round trip. A random-box null puts the actual t at the 53rd percentile, so the 09:30 box carries no information: it is generic range-breakout continuation | Round report 6 Dec |
+| R17 | Mirror fade 90/16: sweep the range extreme, trade the opposite way, stop 1R | USDCAD, AUDNZD, CHFJPY, EURCHF M1 | pre-registered 4x9 | 36 cells | all negative | USDCAD 90/16 -0.0099R | -0.32 | Every cell negative train and held out, at the flat and the corrected cost. The first version of this leg was defective (stop placed on the profit side) and everything from that batch was withdrawn | ledger T640-T642 |
+| R18 | Pre-FOMC announcement drift: long for the 48h into the 14:00 NY announcement, no filter, no stop. Original run on a seven-instrument basket; re-run on the NAS100 leg alone on his own feed | US500, US30, NAS100, DAX, gold, silver, WTI (original); NAS100 only (11 Dec tape) | 85 events (original), 55 scheduled announcements 2019-2025 (NAS100) | 85 / 55 | +63.98bp NAS100 gross | +39.8bp original after cost, **+58.42bp** NAS100 after cost | 3.48 original, **2.51** NAS100 | **Not dead as an effect, not a candidate, and on his own tape it now fails the evidence bar too.** The original run is the only cost-net positive result in the programme: +41.6bp discovery (t 2.85), +37.1bp holdout (t 1.99), seven of seven instruments positive, null p<0.003 on the pre-specified test. The NAS100 re-run on his feed at his cost reproduces the sign and a larger number, and still misses: +58.42bp at t 2.51 against a 3.3 bar, where this dispersion would need +76.8bp. The difference from the original is window and instrument count, not contradiction: 85 events across seven instruments against 55 on one. About a quarter of the gross is ordinary index drift (control +15.47bp at t 1.83 over 515 non-overlapping 48-hour pairs), leaving an event excess of +42.95bp at Welch 1.74. Cost is 8.7% of gross, 5.57bp of which 1.55 is spread and 4.02 is two nights of long swap, so the effect does survive cost comfortably. It fails the 45-day objective regardless: 8 events a year cannot reach +8% inside 60 days. **This is the same instrument on a different feed, not an independent draw** (2.5). The QQQ leg is R23, and it came back a draw rather than a confirmation. **It would not clear 4.5 either**: the 3.3 it passed was the single-cell bar in force when it was registered, and under the family-wide bar now derived from 7,311 trials its 3.48 falls short, so read this row as a fail against the current bar that was a pass against the bar it was run under | Round report 6 Dec; `REGISTER_prefomc_11dec.md`, `prefomc_drift_11dec.md`, `prefomc_events.csv` |
+| R19 | G10 carry, rank on 3-month rates, long top 1-3 / short bottom 1-3, monthly | 8 currencies, FRED | 2015-2026, 144 months | 144 | -2.7 to -5.9bp/month | -2.8 to -6.0bp/month | Sharpe -0.07 to -0.15 | No G10 carry premium in spot on this sample. Gross is already negative, so this is not a cost problem | Round 12b report |
+| R20 | Sweep and reclaim of a prior-session extreme, FX | GBPUSD, GBPJPY, EURUSD, USDJPY + 4 | 2005-2025 | 18-72 cells | -0.065 to -0.36R | - | -3.61 pooled | Dead at the first gate, then dead again on the corrected clock, then dead on frequency (29 trades a year against a 15-per-60-days gate). One cell (EURUSD k10 1R) survives at +0.1071R held out and cannot reach +8% in 60 days | ledger T420, T499, T515, T612, T613 |
+| R21 | IBS mean reversion: buy Monday/Tuesday when IBS <= 0.10, exit first close above the prior high | Nasdaq daily | not run | - | - | - | - | Declined before running. About seven trades a year, under a hundred on either panel; no plausible bar can be cleared at that count. Recorded so it is not run later as a discovery | `REGISTER_overnight_11dec.md` section 7 |
+| R22 | Breadth / regime trend: hold the index when breadth, MA trend or vol regime is positive | Nasdaq | not run | - | - | - | - | Declined. Needs constituent-level breadth the programme does not have; the moving-average-only form switches once or twice a year, the same sample problem | `REGISTER_overnight_11dec.md` section 7 |
+| R23 | Pre-FOMC announcement drift, the same rule as R18, run on the QQQ tape against a pre-registration frozen before the first number: long 48h into the 14:00 ET announcement, no filter, no stop | QQQ M1 RTH | 2014-2024, 79 events, of which 2014-2018 (40) were unspent | 79 / 40 | +58.66bp whole, +33.37bp unspent | +55.70bp whole, **+29.28bp unspent** | 3.42 plain whole, 1.82 plain unspent, **0.92 excess (Welch)** | **A draw, not a win, and the plain t of 3.42 is not a pass.** The bar is on the net excess over ordinary drift, and on the excess the whole window is 2.43. The five genuinely new years give +29.28bp net at t 1.82 against an unconditional 48-hour drift of +13.33bp, so the excess is +15.95bp at 0.92 on 40 events: nothing. Removing the already-spent years removes most of the effect, which is the opposite of what an extension should do: 2019-2023 alone is +82.80bp at t 2.94, 2014-2018 is +29.28bp at 1.82. Positive on 25 of 40, median +39.10bp; 51 of 79 and median +63.50bp over the whole window. Cost 4.09bp in 2014-2018 at 1.48bp a fill, no swap. Two per-year negatives, 2016 -18.9bp and 2021 -31.3bp, against 2018 +90.1, 2020 +212.2 and 2022 +170.7. It neither overturns R18 nor confirms it: 40 events cannot resolve a 30bp effect against 160bp of dispersion, and if the effect were robust five independent years should not shrink to t 0.92. One note recorded and not a cell: the window ends at 13:59 and still carries +33bp gross in the unspent years, so the mass is not obviously concentrated on the announcement day | `REGISTER_prefomc_qqq.md`, `prefomc_qqq_drift_11dec.md`, `prefomc_qqq_events.csv` |
+| R24 | Turn of the month: long from the last session of a month to the third session of the next | NDX daily 1994-2025 | 1994-2025 | 383 trades | +41.92bp | +21.31bp | 1.31 | Rejected. The excess over a random three-session hold is +21.77bp at Welch 1.27 against a 4.5 bar, about a quarter of what the bar needs, and cost is 20.62bp, half the gross. The entry mix is 43% Friday against 20% in the control, so it is partly a weekday bet, and the weekday bet was ruled out of scope. The interval on the excess runs from -12 to +55bp: uninformative, not negative | `screen_r24_result_11dec.md`, `screen_r24_summary.csv` |
+| R25 | The session before a market closure, 287 closures in the tape including 9/11 and Hurricane Sandy | NDX daily 1994-2025 | 1994-2025 | 287 trades | +12.60bp | -0.38bp | -0.04 | Rejected on cost before any control is applied: 12.99bp of cost against 12.60bp of gross, so the net is zero before the control exists. Excess +7.05bp at Welch 0.78. Entry mix 54% Friday against 20% in the control, the same weekday bet as R24 | `screen_r24_result_11dec.md`, `screen_r24_summary.csv` |
+| R26 | Twelve-month time-series momentum: long the index in the month after a positive twelve-month return | NDX daily, monthly holds 1994-2025 | 1994-2025 | 304 long months of 383 | +164.95bp | +94.46bp | 2.74 | Rejected. The control, a random month over the same window, is +131.24bp gross and +58.98bp net, so four fifths of the gross is unconditional beta and the timing contributes +35.48bp at Welch 0.72. Cost is 70.49bp, 43% of the gross. The plain t of 2.74 is against zero and is not the test | `screen_r24_result_11dec.md`, `screen_r24_summary.csv` |
+| R27 | New 52-week high at a month end, hold the next month | NDX daily 1994-2025 | 1994-2025 | 34 trades | +99.19bp | +27.44bp | 0.34 | Rejected on sign and on sample. The excess is -31.54bp at Welch -0.36, so the candidate is worse than a random month. 34 trades in 32 years proves nothing either way and the row is recorded as uninformative, not as a negative | `screen_r24_result_11dec.md`, `screen_r24_summary.csv` |
+| R-F2c | The F2 cluster test: eighteen cells across the F2 feature set, each with its own in-sample and holdout split | NDX100 CFD M1, the holdout tape that has been read 43 times | 2019-2025, holdout per cell | 18 cells | median holdout excess 64% of the in-sample size | 16 of 18 positive out of sample | median holdout Welch 1.18 | **Real but unresolvable.** The sign and the size survive: 16 of 18 cells keep their sign out of sample and the median holdout excess is 64% of the in-sample size, which is the shrinkage a real effect gives rather than the collapse a fitted one gives. What the holdout cannot do is resolve it, at a median Welch of 1.18 against a 4.5 bar. **Not a rejection as absent**, and not a candidate either, since no single cell clears. Any pass from this tape is now worth materially less than it would have been before the 43 reads (section 0), and the repair for that is a fresh tape rather than a different split | F2 cluster report, 11 Dec; wave two report, 11 Dec |
+
+### The earlier December rounds (3-8 December)
+
+Compact, because these are family-level searches whose cell-level record is the ledger. Counts are
+variants, all counted against the trial budget.
+
+| Round | Families tested | Variants | Best result | Verdict | Source |
+|---|---|---|---|---|---|
+| 1 | MA cross, Donchian, TSMOM, RSI MR, Bollinger MR, vol-regime trend, day-of-week, short-term momentum, inside-day | 54 | MA30/120 in-sample Sharpe 0.51; holdout 0.16 (t 0.35) | Inside the best-of-54 luck distribution (null 0.45). Walk-forward -0.14 | Round 1 report |
+| 2 | Gold trend, intraday session ideas | 16 | Gold MA50/200 holdout Sharpe 0.83 vs buy-and-hold 0.85 | Earns less than holding gold. Every 4-market intraday portfolio negative in-sample | Round 2 report |
+| 3 | COT positioning, calendar rules | 19 | COT z104 momentum, in-sample 0.25, holdout -0.26 | 0 of 19 passed the screen; best is below the luck median (p 0.84) | Round 3 report |
+| 4 | Babypips/DailyFX/Investopedia taught rules | 27 | Parabolic SAR in-sample 1.53, holdout 2.53 | Fails validation: the edge lives in same-bar flip execution, and Yahoo FX data is corrupted pre-2019 (lag-1 autocorrelation -0.18 vs -0.01 on ECB). Best clean candidate, golden cross, p 0.16 | Round 4 report |
+| 5 | Arabic blog (bermaa.com), 20 daily + 12 intraday | 32 | - | Nothing survives. The blog's own "markets are random" lesson is what the tests reproduce | Round 5 report |
+| 7 | 12 pre-specified configs incl. EMA pullback H4, Donchian, RSI(2) H1, NR6 | 12 | EMA pullback H4: 17.6% pass both phases, net Sharpe -0.23 | All 12 net Sharpes negative. A 70% pass rate needs about +0.77 net Sharpe; a coin flip already passes 39% | Round 7 report |
+| 8 | FX carry, XS momentum, value, trend; futures trend; diversified | 8 | Diversified: discovery 0.53, holdout 0.43, p 0.045 | Only significant row, and Sharpe 0.5 against a 0.77 bar. Pass rates 31-44% against a 14% coin flip | Round 8 report |
+| 9 | Reddit / Forex Factory posted rules | 6 | 2MA + RSI(2) daily: Sharpe 0.25, PF 1.11 | None clears. Three lose significantly after cost | Round 9 report |
+| 10-11 | YouTube/Reddit/FF/X/TradingView and free intraday data | 8 + 8 | - | Nothing holds up | Round 10-11 reports |
+| 12 / 12b | Academic anomalies, 107 fixed specs, carry | 11 + 107 | Long-everything-on-Monday Sharpe 0.62 (43.5th pct of null) | 3 of 107 positive net; best sits below the luck median | Round 12 reports |
+| 13 | 4 published anomalies on his own NAS100 CFD | 4 | Overnight weekday concentration (see R11) | One survivor, and it is a weekday selection. See section 2.3 | Round 13 report |
+
+---
+
+## 2. Contradictions, supersessions, and one reconciliation
+
+Where two documents disagree, both numbers are recorded here. Picking one silently is how a register
+becomes a story.
+
+### 2.1 USDJPY ORB: three tapes, and none of them positive once cost is honest
+
+**Tape 1, the ledger.** +0.0783R a trade net on 3,974 held-out trades (T642), HistData M1 2005-2025.
+Gross +0.1131R, t 3.87 at the best of 126 grid cells.
+
+**Tape 2, his broker's tester, with the per-trade file read.** MT5 FundingPips build 6380, M1,
+generated ticks, history quality 98%, 2016-2025, $10,000. 2,560 trades, 255 to 259 a year. 1,063
+stops and 1,497 clock exits, and 1,495 of those 1,497 exit at 16:00 London, so the clock is the rule's
+clock. Mean risk 27.04 pips against the Python cell's 26.5. The bracket fills on the level: 56 of
+2,560 entries sit off it at all, by a mean of 0.010 pips, median 0.000, worst 5.6.
+
+As charged, net of his $0.50 commission: mean **+0.0523R**, sd 1.436, **t 1.84**. Before commission
++0.0844R at t 2.97. Win rate 0.430, stop exits mean -1.037R, clock exits +0.826R. The money figures
+from the earlier read, $0.7525 a trade at t 1.47, are the same result on a worse basis: dollars mix
+wide and narrow range days, R does not. The deals table nets $1,923.94 and the trades sum to $1,926.28;
+$2.34 on 2,560 trades is rounding or a swap line counted once, and the row quotes the trade sum.
+
+**The spread is what kills it, and the tester undercharged it.** The spreads the run actually paid:
+mean 0.44 pips, median 0.30, tenth percentile 0.10, ninetieth 0.90. By year the mean runs 0.94 in
+2016, 0.68, 0.46, 0.58, 0.30, **0.12 in 2021**, 0.37, 0.35, 0.33, 0.26. No retail USDJPY account
+quotes a 0.12 pip spread, and his broker's is a constant today, not in 2016. The bar history is
+thinner than the live market by a factor of two to four, so the run is flattered even though it was
+not free.
+
+Cost curve on the per-trade R series, his commission kept throughout, flooring the round-trip spread:
+
+| Round-trip spread | Mean net R | t |
+|---|---|---|
+| as charged (0.88) | +0.0523 | 1.84 |
+| floored at 1.0 | +0.0213 | 0.75 |
+| floored at 1.3 | +0.0052 | 0.18 |
+| floored at 1.6 | -0.0109 | -0.39 |
+| floored at 2.0 | -0.0325 | -1.14 |
+| flat 1.0 | +0.0217 | 0.76 |
+| flat 1.3 | +0.0055 | 0.19 |
+
+Break-even is **1.40 pips round trip**. Per year at a 1.3 floor: 2016 +0.028, 2017 -0.020, 2018
+-0.037, 2019 -0.142, 2020 +0.098, 2021 -0.005, 2022 +0.090, 2023 -0.113, 2024 +0.061, 2025 +0.087.
+Five up, five down. The cell is not a positive that survives cost; it is a coin flip whose sign is
+decided by the spread assumption.
+
+One mechanics note, because it changes the arithmetic and it applies to every MT5 export from him.
+In this file `gross_R_fills` equals the raw fill-to-fill price move to 5e-5, and `net_R_money` is
+gross minus the commission and nothing else: the implied commission is 0.616 pips, which at $0.81 a
+pip is his $0.50. So the spread is not itemised in the accounting at all; it is already inside the
+fill prices, and a round trip through a bid-ask pays **one** spread, not two. A floor adjustment must
+therefore add the difference once per round trip. Charging it per side, which is the easy mistake,
+doubles the cost of every sensitivity row above and turns a break-even at 1.40 into a break-even at
+2.8.
+
+**The tail.** The best 26 trades of 2,560 sum **+194.21R** against a total of **+134.01R**, so the
+other 2,534 average -0.0238R at t -1.02. The top 1% is 145% of the total. One trade, 2024-07-11, a
+clock exit, is +19.58R on its own, 15% of everything the cell ever made. Remove it and the book is
+gone. This is the same shape as the NDX100 ORB row, on a different instrument and a different feed.
+
+**Tape 3, the rebuild.** -0.51 to -0.57R across all nine cells, t -10 to -33, with a random-direction
+placebo at -0.492R against the rule's -0.523R.
+
+**What the three together say.** Tapes 1 and 2 corroborate the construction: same clock, same bracket,
+same order of magnitude on commission. Neither corroborates the edge. Tape 1 is 3.87 on selection and
+tail-dependent; tape 2 is 1.84 as charged, zero at any realistic spread, and 145% tail. Tape 3 agrees
+with neither and lands within 0.03R of its own placebo, which is what a broken implementation looks
+like rather than a null, so it is carried as a **defect candidate** and no longer balances the positive
+tapes as an equal. What would settle it is one hand-traced trade from the rebuild against the same
+trade on tape 2. Its conclusion stands even though its number does not: the rule has no edge on three
+tapes, and the two positive ones disagree about magnitude, not about verdict.
+
+### 2.2 The QQQ cross-check that passed
+
+On the 1,263-session overlap the two feeds agree on all three books on trade count, win rate and
+mean R inside tolerances fixed before the run (10% count, 5pp win rate, 0.05R mean). This is a
+positive result, recorded because it licenses using either panel, not because it promotes a rule.
+
+### 2.3 The overnight weekday row, reconciled by recomputation
+
+Three documents disagree about which nights the drift sits on:
+
+- Round 13 (6 Dec), his NAS100 CFD 2018-2026: "the night that ends Wednesday" is the strongest cell,
+  Tue 12.7bp / Wed 12.0bp discovery, 9.0 / 15.6 holdout. Net Sharpe 1.06 at 2bp financing.
+- `nas100_overnight_strategy` (before tonight), 8-year file, 2,305 nights: Monday and Tuesday nights
+  (labelled by entry day) at 12.84bp against 1.76bp for the other three, t 2.72, net Sharpe 1.13.
+- Tonight's run, 1,625 nights: Monday -9.88bp against Tuesday +10.63bp, reported as a forbidden
+  variant because a weekday filter is fitted after the fact.
+
+**Recomputed from the parquet tonight, by this register, not taken from any document:**
+
+| Weekday table on the 2019-2025 CFD file | Mon | Tue | Wed | Thu | Fri |
+|---|---|---|---|---|---|
+| gross bp, nights labelled by **entry** day | +14.52 | +8.27 | +4.12 | +0.86 | -1.04 |
+| gross bp, nights labelled by **exit** day | -2.44 | +14.30 | +7.91 | +4.51 | +2.38 |
+| tonight's document, net bp | -9.88 | +10.63 | +4.47 | +0.80 | -0.98 |
+
+Tonight's table is **exit-day labelled**: its "Monday" is Friday's close to Monday's open. Read that
+way, all three documents agree that the drift is concentrated in the nights that end on Tuesday and
+Wednesday, and Round 13's "night ending Wednesday" and the 8-year note's "Monday and Tuesday nights"
+are the same two nights under different labels. On entry-day labels the two feeds give:
+
+- CFD 2019-2025: Mon +14.52, Tue +8.27, Wed +4.12, Thu +0.86, Fri -1.04 bp.
+- QQQ 2014-2024: Mon +11.89, Tue +8.11, Wed -0.73, Thu +1.86, Fri -1.63 bp.
+
+So the effect the earlier documents describe is present on both feeds and is not an artefact of one
+file. What does not survive is the claim that it is a discovery: it is a weekday filter, each
+document picked a different pair of nights, and on tonight's file the Monday+Tuesday book nets
++7.70bp a night at t 2.28 over 665 nights, below the single-cell 3.3 bar that applied when it was
+recorded and far below the 4.5 bar in use now. **Recorded as forbidden,
+not as a candidate.** If it is ever to be tested it must be registered as its own rule on data not
+yet seen.
+
+### 2.3b The reclaim sign inversion
+
+The reclaim trade lists recorded `gross_R` as the exact negation of the R implied by their own entry,
+stop and exit: every stop +1.000R, every target -1.000R. 454 of 455 rows on the index and 666 of 666
+on the ETF. The audit found it by recomputing R from the price columns; the producer then found the
+line, `gross = (entry - exit_p) / risk * side` where it should be `side * (exit_p - entry) / risk`,
+and it had come in with the recovered code rather than being introduced tonight. So the original
+-0.1081R was wrong at source.
+
+Corrected: NDX100 +0.0349R net at t 0.86, QQQ -0.0371R at t -1.07, against the published -0.1081R
+and -0.1196R. The producer re-ran the stop-sign test over all twenty of its trade lists: the ORB and
+the close book came back bit-identical, and the reclaim was the only family affected, at every k and
+on both feeds. The construction itself was never in doubt once the four branches were written down;
+an independent implementation reproduced the funnel counts and all 455 and 666 trade dates exactly.
+
+### 2.3c The defect log: three defects, and the test for each
+
+**These are defects in instruments and accounting, not verdicts on rules.** A row in this section says
+a number was computed wrongly; it does not say a strategy failed. The register keeps the two apart on
+purpose, because one needs fixing before any further number from that source is worth reading, and the
+other needs no further work at all. Two of the three are arithmetic that turns prices into R. The third
+is a cost line that reads as real but is a fraction of the live market.
+
+| Class | Instance | How it showed | The test |
+|---|---|---|---|
+| Swapped target and stop | T611, 9 Dec: a short's target sits below, and the test used the long's condition, so the target registered as touched on the first bar after entry. 100% win rates on shorts | A win rate near 1.0 with no losing trade in a panel that should lose sometimes | Print the win rate beside the target and stop hit rates. If wins exceed the bars where the target was reachable, the conditions are swapped |
+| Inverted R accounting | Reclaim, 11 Dec: `(entry - exit)` where `(exit - entry)`. Every stop booked +1.000R, every target -1.000R | Aggregate means of the right size and the wrong sign, with a clean cost line | `python3 audit/trade_list_sign.py <trade list>`: recomputes R from the row's own prices and compares signs. Gross R positive on stops and negative on targets is an inversion, in one second, over any list |
+| A segment flag that wrote the wrong table | Wave three, 11 Dec: the run was invoked with the wrong segment flag, so the file labelled in-sample computed the holdout segment, and the holdout table existed before the in-sample table had closed | A holdout that was read before its in-sample table existed. The numbers were deterministic and unchanged when recomputed byte for byte, which proves the run was not steered and does not give the read its authority back | Assert the segment flag against the output filename before any write. The wave's holdout is **descriptive only and carries no out-of-sample weight**, and the in-sample table was recomputed and hashed after the fix |
+| A state variable that cannot discriminate | Wave two V4, 11 Dec: the variance risk premium was defined as VIX minus realised volatility, tested with positive against negative. VIX sits above realised almost always, so the state was true on 8,031 of 8,051 sessions and the off side produced four trades | A test that reads as a null on the premium, when the sample could not have shown anything either way | Print the state's true rate and the count on each side before testing. A condition true on 99.8% of days is not a filter, and the repair is ranking the premium against its own history, which is a different definition and therefore forbidden after the fact |
+| Spread undercharged by the tester | R01 tape 2, 11 Dec: MT5 generated ticks charge the spread held in the symbol's bar history, which ran 0.94 pips in 2016 down to 0.12 in 2021 against a live market two to four times wider | A cost line that looks real, 0.44 pips on average, rather than free, which is why it survived several readings | Print the spread charged, by year, beside the live spread. A generated-tick run's net is an upper bound until the symbol's spread is set to a realistic constant (method 6.2b) |
+
+The general rule these three give: a book's headline is not evidence that the book's arithmetic is
+right. Recompute the smallest unit, one trade, from prices the author did not supply, and check what
+the cost line actually charged before believing any net figure from a tester.
+
+### 2.4 Superseded numbers
+
+- The ORB's "+0.0214R" is a zero-slippage reference. At one index point per fill it is +0.0007R.
+  Any document quoting +0.0214R without the slippage line is quoting the wrong number.
+- RSI(2) t 8.31 → 3.85 non-overlapping → failed holdout. The first number is the one that travels;
+  it is wrong.
+- The 30/16 ORB cell (+0.0638R, t 2.17) is context, never a decision. Adopting it after seeing the
+  grid is the exact selection step that killed the USDJPY ORB.
+- The close book's FX version is untouched by the index rejection. Different instrument, different
+  block, different result.
+
+---
+
+### 2.5 R18 on his tape: same sign, weaker number, and not an independent draw
+
+The NAS100 leg alone, 2019-2025, 55 scheduled announcements, pre-registered and hashed at 06:28 before
+any return was computed. Gross **+63.98bp** an event at t 2.75, cost 5.57bp (1.55 of spread at two
+fills of 1.00 index point, 4.02 of long swap on two nights at 7.33%), net **+58.42bp at t 2.51**.
+Positive on 33 of 55, median +30.16bp, five of seven years positive, worst -252bp and best +733bp.
+
+It fails the bar, and that is new. R18 previously failed the 45-day objective rather than the
+evidence: +39.8bp at t 3.48 on 85 events across seven instruments. On his window and his feed the same
+rule gives a larger mean and a smaller t, because 55 events on one instrument carry a wider standard
+error. Both statements belong in the row: not dead as an effect, and not clearing the bar on this
+tape either. The gap from 3.48 to 2.51 is the window and the instrument count, not a contradiction
+between two runs of the same thing.
+
+**The beta share is measured now, not assumed.** A long-only 48-hour hold in an index that rose over
+the sample picks up drift. The registered control, an unconditional 48-hour hold on non-overlapping
+pairs over the same window, pays +15.47bp at t 1.83 over 515 pairs, so about a quarter of the gross is
+ordinary drift and the event excess is +42.95bp at Welch t 1.74. My own recomputation of that control
+on the same feed gives +17.84bp at t 2.74 over 870 pairs: the mean agrees to 2.4bp, the pair count does
+not, and the beta share is 25 to 28% either way with the excess short of the bar under both. The row
+quotes the registered control; this note records the difference rather than smoothing it.
+
+**It is not an independent draw, and the row must not read as one.** NAS100 was one of the seven
+instruments in the original basket, so this is the same instrument on a different feed. It is a feed
+check and a cost check. The programme does not now have a corroborated result.
+
+**Two checks I ran on the inputs.** The event list is right: re-fetched the Fed's own calendar pages
+on 11 Dec and all 55 dates are the second day of a scheduled two-day meeting, with the unscheduled
+actions (October 2019, 2 and 15 March 2020) and the notation votes correctly excluded, and 2020
+correctly carrying seven rather than eight. The cost line is right: the feed's own spread column,
+where it is live from 2023-07-17, has a median of 1.00 index point and a mean of 1.03, so the
+constant 1.00 per fill is measured rather than assumed.
+
+**Descriptive, not registered.** Dropping the single largest event (2020-11-05, +733bp) leaves
++45.93bp at t 2.30; dropping the three largest leaves +29.69bp at t 1.74; a 10% trimmed mean is
++44.06bp. None of these was registered as a variant and none can rescue the bar.
+
+## 3. Forbidden variants, written down so they are not rediscovered
+
+Each of these was found by looking at a table after the fact. Each would look like a discovery. None
+is a candidate.
+
+1. ORB 30-minute range instead of 90 (NDX100 +0.0638R, t 2.17; falls to +0.0114R with 1% trimmed).
+2. Overnight drift on Tuesday nights only (+10.63bp vs Monday -9.88bp, difference t 2.53).
+3. Overnight drift on Monday+Tuesday entry nights (+7.70bp net, t 2.28).
+4. Any gap-size, regime or "only after a down day" filter on the overnight leg.
+5. Reclaim at k=5 or k=20 (both already computed; neither is better than the decision cell and
+   choosing between them after the fact is the same error).
+6. Any re-run of RSI(2) on 2019-2025. It is a closed direction and that window is the regime where
+   it was already known to look best.
+
+---
+
+## 4. Trial accounting
+
+- Trial ledger: 763 rows, T001-T763, 295 families, last written 9 Dec 23:39. It predates everything
+  from 10-11 December, so R03-R11 above are **not** in it.
+- Programme total before tonight, as recorded in the QQQ register: about 6,654 cells, plus 126 for
+  the ORB grid, plus 1 for the RSI(2) holdout, plus 3 for tonight's NDX100 books.
+- Tonight added: 3 on QQQ full file, 3 on the NDX100 overlap window, 2 on the overnight family
+  (one per feed), plus the weekday table which is descriptive and cannot pass anything.
+- The NAS100 pre-FOMC re-run on his feed adds **1** (registered and hashed before the run, one cell, no
+  variants: the per-year and drop-the-largest tables are descriptive and cannot pass anything).
+- The QQQ pre-FOMC cell (R23) adds **1** more, frozen and hashed before the run.
+- The screen run at 06:38 added **4** (R24-R27, frozen and hashed before the run, nothing varied).
+- The count, written out so it can be checked: **6,678** to the end of the R24-R27 screen, **plus 609**
+  for wave one, **plus 24** for wave two, **plus 630** for wave three.
+- **Total now: 7,941 cells.** The 18 F2 cells are a subset of the 609 rather than new cells; what F2 adds
+  separately is holdout reads, which section 0 counts.
+- **The bar, derived from the count.** At 7,941 trials the family-wise bar is a per-trial two-sided p of
+  0.05 / 7,941 = 6.30e-6, which is **|t| 4.52**. The bar in use is 4.5, which is now marginally *lenient*
+  rather than marginally conservative, and that direction is recorded rather than rounded away. The cheaper
+  route, sqrt(2 ln N) = 4.24, is 0.28 too lenient and is not used. At 7,311 the same arithmetic gave 4.50
+  and at 6,678 it gave 4.48, so the bar has crept up with the count exactly as it should.
+- Wave three alone is 630 cells: 0.05 / 630 = 7.94e-5, which is |t| 3.95. **The 4.0 registered for that wave
+  was therefore right and marginally conservative**, which is the one place in this register where a bar was
+  set by hand and landed on the correct side.
+- **The 3.3 quoted against the earlier rows was a single-cell bar and is superseded for any new
+  search.** The 4.3 for the 126-cell ORB grid was a family bar for that grid alone. Every rejection in
+  this register is still a rejection under 4.5, so no verdict changes; what changes is that the margins
+  are wider than they looked when they were written. R18 at 3.48 on its original basket passed the 3.3
+  single-cell bar it was registered under and would not pass 4.5, which is why its row says what it says
+  and why R23 was run.
+
+---
+
+## 4b. What three waves and 7,941 trials actually say
+
+> Across three waves and 7,941 trials, effects repeatedly keep their sign out of sample and repeatedly
+> fail to keep enough size to pay the spread.
+
+That is the finding of the programme so far, and it is a statement about where his costs sit relative to
+the effects available on these tapes, not about any one rule. The two things that recur are a sign that
+survives a holdout and a size that does not, and the two are not in tension: an effect can be real and
+still smaller than the cost of harvesting it.
+
+| ID | Rule as specified | Instrument and panel | Window | n | Gross | Net | t | Why it failed | Source |
+|---|---|---|---|---|---|---|---|---|---|
+| R-F1_50 | Wave three cluster F1_50, both h5: the one cluster whose excess held its sign across venues | Ten non-equity venues on fresh FRED tapes, each with its own wall, split and holdout | wave three, in sample and out of sample per venue | 10 venues | positive excess on 8 of 10 venues in sample | **net negative on 6 of 10 venues** | every \|t\| under 0.9 | **The sign survives and the size does not.** Positive excess in sample on eight of ten venues and out of sample on seven of ten, which is what a real effect looks like, and every t under 0.9 with the net negative on six of ten, which is what an effect smaller than the spread looks like. Not a rejection as absent, and not a candidate: it is the clearest instance of the sentence above. Wave three's holdout is descriptive only (defect five), so its out-of-sample column carries no weight yet | wave three report, 11 Dec |
+
+## 5. The cost wall, measured
+
+Random holds on the NASDAQ-100 over 1994-2025, on the same tape as R24-R27, at his spread and his swap:
+
+| Random hold | n | gross | cost | net | t |
+|---|---|---|---|---|---|
+| one session | 8,055 | +6.65bp | 14.08bp | -7.43bp | -3.85 |
+| three sessions | 2,685 | +19.45bp | 19.91bp | -0.46bp | -0.09 |
+| one month | 383 | +131.24bp | 72.26bp | +58.98bp | 1.70 |
+
+This is the most useful table in the register, because it converts every rejection here into one
+measured sentence, and because it is now the first question asked of any new candidate: **which side of
+this wall does its holding period sit on?** That is stated before the cell is run, not after. **At this broker's spread and swap, a single session in the index is a certain loss
+of about 7.4bp** (t -3.85, the only number in the table far from zero, and it is negative). **Three
+sessions are exactly consumed by cost**, +19.45bp of drift against 19.91bp of charge. **Only holds of a
+month or more clear it**, and they clear it because the index rose about 25-fold over the sample, not
+because the hold has an edge.
+
+The wall is a property of this venue and this instrument, not of trading. A tape with a much lower cost
+per unit of notional, which is what an FX feed from the same broker would be, moves it far to the left,
+and nothing in this section may be carried across to it by analogy. Re-measure it there.
+
+### 5.1 The wall by venue, wave three
+
+Wave three measured the wall on ten non-equity venues, each on its own fresh FRED tape, each with its own
+cost model, split and holdout, and nothing pooled. Two results carry, both reported by the producer and not
+independently recomputed here:
+
+- **Walls were measured at the middle of the three spreads tested, per venue**, rather than assumed from the
+  index tape. That is the right way round: the wall is a property of the venue's cost model and its drift.
+- **One session sits below the wall on all ten venues at all three spreads.** A single-session hold is
+  uneconomic everywhere the programme has looked, on any tape, at any of the spreads tested. That is the one
+  statement in this register that is true across every venue and every instrument examined.
+
+The per-venue numbers are in the wave-three report and belong here as a table when the producer's file
+lands; until then this subsection records only what was reported.
+
+Wave three moves off equities onto fresh FRED tapes, and each venue gets its own wall, its own split and
+its own holdout. Nothing is pooled across venues: a wall measured on one cost model and one drift says
+nothing about another, which is the mistake this section exists to prevent.
+
+So the minimum viable holding period on a long NASDAQ-100 position at this venue is measured in weeks,
+and the drift available at that horizon is beta. Everything tonight that traded often died against the
+same wall, and everything that held longer died against the control, which is the same statement from
+the other side.
+
+## 6. What this register cannot tell you
+
+- **Fills.** Not one row here rests on his broker's live fills. The closest is R01's tape 2, a
+  generated-tick tester run on a 2016-2025 window, and its spread came from bar history that is two to
+  four times thinner than his live market. Every other row is bar data replayed in Python with a cost
+  line attached. A book that fails on cost here could pass on real fills, and a book that passes here
+  has still never been filled.
+
+- **The daily tape's own defects.** The 1994-2025 index series is a price index, so the long side
+  understates total return by the dividend yield, about 1.8% a year, and every net level in R24-R27 is
+  conservative for a long position. It carries 292 weekday non-sessions, which include 9/11 and
+  Hurricane Sandy. It is daily closes only, so every fill is a bell print and no intraday execution is
+  represented. The 1994-1999 portion was not independently reconciled; the only feed check is the
+  2019-2025 overlap against his own tape, which agrees at 0.9911 on daily returns.
+- It cannot tell you a rule works. Every row here is a rejection or a non-result, and the two rows
+  that are not (R18 pre-FOMC, R11's underlying drift) are recorded with the reason they are not
+  candidates.
+- It cannot tell you the 6,670 cells are independent. They are not: the same panels were reused, and
+  the true number of independent bets is far smaller than the count.
+- It cannot substitute for the ledger. If a rule is not in this register and not in the ledger, it
+  was not tested.
+- Rows marked transcript only have no write-up behind them. They are the weakest rows in the file.
+
+---
+
+Written 2026-12-11. Nothing here is deployed, no orders, no money.

@@ -1,0 +1,657 @@
+# Archive index
+
+This is the raw written record of the research programme, from 8 December 2026 to 15 December 2026: the working registers, the audit findings, the execution-realism work, the FundingPips account mechanics and simulator notes, the risk engine rebuild, the published-systems programme, the register waves, and the intermediate documents that were superseded within hours of being written.
+
+It is deliberately unedited. It contains superseded, contradicted and abandoned documents, and some of them disagree with each other. **Where anything here disagrees with the curated record in [docs/](../docs/), the docs version governs**: docs/ holds the current nine-document programme, and this archive is the trail that led to it, including the wrong turns.
+
+Files are grouped by family, taken from each filename's leading token. No file has been renamed: the eight-character suffix is part of the file's identity and matches the hash register. Nine documents that are already carried in docs/ were skipped rather than duplicated here, and a small number of files were held back for a privacy review before publication.
+
+| folder | files | what it holds |
+|---|---|---|
+| [account-rules-and-simulation/](account-rules-and-simulation/) | 8 | the FundingPips terms work and the account-rule forensics |
+| [audits-and-findings/](audits-and-findings/) | 26 | audits, verifications, reconciliations and findings |
+| [coverage-and-state/](coverage-and-state/) | 21 | coverage records, research state, ledgers and inventories |
+| [governance/](governance/) | 42 | governance records, clearances, adoption records and changelogs |
+| [handoffs/](handoffs/) | 10 | handoff records and dev records passed between agents |
+| [method-and-specs/](method-and-specs/) | 58 | method notes, specifications, templates, run sheets and assumptions |
+| [numbered-series/](numbered-series/) | 123 | the numbered document series, 00 to 26, including its lettered variants (04b, 05b, 05c and so on); the account-rules series and the simulation notes sit inside it |
+| [preregistrations/](preregistrations/) | 40 | preregistrations, slot registrations and pre-specifications, one per experiment round |
+| [registers/](registers/) | 55 | the strategy register waves and their hash registers |
+| [reports-and-results/](reports-and-results/) | 37 | reports, results and final configurations |
+| [research/](research/) | 182 | topic notes: individual strategy families, instruments and mechanisms, named by the first token of the filename |
+
+## account-rules-and-simulation/
+
+- `FUNDINGPIPS-FINAL-v2.md` — FundingPips — the answer, measured against your actual requirement
+- `FUNDINGPIPS_COMPLIANCE-c34a608f.md` — FundingPips: phase structure, EA compliance, and Master Account restrictions
+- `fundingpips-cost-model-8ae9af88.md` — FundingPips 2-Step Standard: measured cost model (8 Dec 2026)
+- `fundingpips-state-of-play-a366b6ff.md` — FundingPips challenge: where this stands
+- `fundingpips-state-of-play-aed430bc.md` — FundingPips challenge: where this stands
+- `fundingpips-verified-terms-and-ev-skeleton-339e1e02.md` — FundingPips 2-Step Standard: verified terms and EV skeleton
+- `fundingpips_record_changelog_2026-12-07-f540ef1c.md` — Changelog: corrected research record
+- `fundingpips_research_record_corrected_2026-12-07-2df6484a.md` — Funding a FundingPips 2-Step Standard account
+
+## audits-and-findings/
+
+- `AUDIT-portfolio-tail-regime-14dec2026-5628781a.md` — Portfolio composition, tail dependence and the gold stop-width regime
+- `AUDIT-portfolio-tail-regime-14dec2026-86a5563c.md` — Portfolio composition, tail dependence and the gold stop-width regime
+- `AUDIT_11dec_six_books-dcae3538.md` — Independent audit of tonight's six books
+- `AUDIT_11dec_six_books-f42a0337.md` — Independent audit of tonight's six books
+- `FINDING-usdjpy-venue-14dec2026-7130f2d7.md` — USDJPY venue check: his broker ticks against the vendor archive
+- `FINDINGS-SINCE-0254.md` — Findings since the audit brief at 02:54
+- `RECONCILIATION-14dec2026-79f47dae.md` — Reconciliation of the night's simulator numbers
+- `VERIFICATION-REPORT-a0482495.md` — Cross-engine verification of the four cells
+- `VERIFICATION-REPORT-a32e8e9c.md` — Cross-engine verification of the four cells
+- `anomaly_round_report-e0896506.md` — Documented anomaly round: what survives, what fails, what we cannot test
+- `anomaly_round_report-f9cbf99e.md` — Documented anomaly round: what survives, what fails, what we cannot test
+- `audit-10ddad2f.md` — Forced minimum-lot audit
+- `audit_9dec_full-6ee913b0.md` — EURUSD book and setup search, audit file
+- `audit_control_side_matching-208446ae.md` — Audit: was every control matched on side, and what does that do to the verdicts
+- `audit_control_side_matching-47411fa5.md` — Audit: was every control matched on side, and what does that do to the verdicts
+- `beta2_audit_9dec-f67560ed.md` — The beta_2 audit: is the loading measurable, and is the calibration still doing work?
+- `confound_audit_9dec-1cc17794.md` — Narrow audit: is `beta * rho` the mechanical part of the controlled coefficient?
+- `execution-variance-constraint-a045db6d.md` — Constraint for the record: execution variance versus edge
+- `gates-second-pass-empty-overlap-891f21bf.md` — Second pass under the corrected gates: the overlap is empty
+- `oos_audit_11dec_report.md` — OOS and integrity audit, 11 December 2026
+- `provenance_three_params_9dec-aae3a097.md` — Provenance of the 4.3 bar, the Friday treatment and phi = 0.10
+- `reclaim_alone_results_12dec-bde96bf2.md` — The reclaim leg alone, as a single-position strategy
+- `reconciliation_audit-1648f473.md` — Reconciliation audit: London opening-range breakout, four instruments
+- `retest_record-844cdeaa.md` — Session-timed retests on the corrected clock
+- `tail_audit-4909a5ef.md` — Worst-trade tail audit, gold session book (XAUUSD M15, 2020-2025)
+- `transport_audit_9dec-31c5660f.md` — The transport audit: can a training-window calibration identify a holdout coefficient?
+
+## coverage-and-state/
+
+- `cell_inventory_10dec-34d89b7a.md` — Cell-count inventory: what the files can and cannot support
+- `combine_inventory_12dec-ce9a6ab6.md` — Objects available to combine, the declared combination list, and a replication defect in one of them
+- `combine_results_12dec-e795f521.md` — The ten declared combinations: no hits, and the count is ten
+- `coverage-record-strategy-sweep-ba8d40f9.md` — Strategy sweep, coverage record
+- `frozen_book_trades_README-004b2370.md` — The frozen book's trade list
+- `frozen_design_9dec-05c09410.md` — Frozen design: cross-market transmission, basket level
+- `frozen_design_rev2_9dec-0eecd3eb.md` — Frozen design: cross-market transmission, basket level
+- `frozen_design_rev3_9dec-c9ab9542.md` — Frozen design: cross-market transmission, basket level
+- `frozen_universe_count_12dec-0404f753.md` — The frozen rule across the universe: the count, with the cost gate
+- `frozen_universe_count_12dec-7fa4fce3.md` — The frozen rule across the universe: the count
+- `frozen_usdjpy_orb_90_16_12dec-c6032f74.md` — FROZEN SPECIFICATION: USDJPY opening-range cell, 90-minute range, 16:00 London exit
+- `holdout_provenance_and_housekeeping_10dec-bb85d251.md` — Holdout provenance and the historical housekeeping plan
+- `holdout_sweep_raw_10dec-1f999d1a.md` — 2016-2025 sweep: raw output, reproduced
+- `index_close_book_report-69d668b3.md` — Close book applied to US30, USTECH and WTI
+- `index_close_book_report-edf21777.md` — Close book applied to US30, USTECH and WTI
+- `ledger_find-34bec865.md` — ledger_find.csv: how to find the row that settles a question
+- `ledger_find-5f22d029.md` — ledger_find.csv: how to find the row that settles a question
+- `leg_provenance_note-4c34b00f.md` — Two-leg EURUSD book: where the 802 legs come from
+- `paper_record_header_12dec-b2bfb620.md` — FORWARD RECORD HEADER: USDJPY opening-range cell, the volatility-scaled-stop arm, and the EURUSD reclaim arm
+- `span_intersect_10dec-443f5e49.md` — Span parsing: rows whose stated date range overlaps 2016-2025
+- `strategy_inventory-166a3068.md` — Strategy inventory, rounds 1-21 (as of 2026-12-06)
+
+## governance/
+
+- `CHANGELOG-CORRECTIONS-aee4cf32.md` — Change log
+- `CHANGELOG-CORRECTIONS-f7e35855.md` — Change log: corrections to the programme document
+- `adoption_record_10dec.md` — Adoption record: statistical governance settings
+- `adoption_record_and_cap_10dec.md` — Adoption record and allocation-cap analysis
+- `adoption_record_and_cap_10dec_rev2.md` — Adoption record and allocation-cap analysis
+- `adoption_record_and_cap_10dec_rev3.md` — Adoption record and allocation-cap analysis
+- `closed_families-875eef2a.md` — Every family closed in this programme, classified by why it died
+- `governance_19_blocker_reconciliation_10dec-9c2ab86c.md` — Consolidated documentary reconciliation: nineteen governance blockers
+- `governance_19_blocker_reconciliation_10dec_rev2.md` — Consolidated documentary reconciliation: nineteen governance blockers
+- `governance_clearance_short_10dec.md` — Governance clearance: the nineteen blockers, short form
+- `governance_clearance_short_10dec_rev3.md` — Governance clearance: the nineteen blockers, short form
+- `governance_clearance_short_audit_combined_10dec.md` — Governance clearance: short form, Revision 3, with its consistency audit
+- `governance_clearance_short_rev4_10dec.md` — Governance clearance: the nineteen blockers, short form, Revision 4
+- `governance_clearance_short_rev5_10dec.md` — Governance clearance: the nineteen blockers, short form, Revision 5
+- `governance_clearance_short_rev6_10dec.md` — Governance clearance: the nineteen blockers, short form, Revision 6
+- `governance_clearance_short_rev7_10_10dec.md` — Governance clearance: the nineteen blockers, short form, Revision 7.10
+- `governance_clearance_short_rev7_10dec.md` — Governance clearance: the nineteen blockers, short form, Revision 7
+- `governance_clearance_short_rev7_11_10dec.md` — Governance clearance: the nineteen blockers, short form, Revision 7.11
+- `governance_clearance_short_rev7_12_10dec-e7f73297.md` — Governance clearance: the nineteen blockers, short form, Revision 7.12
+- `governance_clearance_short_rev7_1_10dec.md` — Governance clearance: the nineteen blockers, short form, Revision 7.1
+- `governance_clearance_short_rev7_2_10dec.md` — Governance clearance: the nineteen blockers, short form, Revision 7.2
+- `governance_clearance_short_rev7_3_10dec.md` — Governance clearance: the nineteen blockers, short form, Revision 7.3
+- `governance_clearance_short_rev7_4_10dec.md` — Governance clearance: the nineteen blockers, short form, Revision 7.4
+- `governance_clearance_short_rev7_5_10dec.md` — Governance clearance: the nineteen blockers, short form, Revision 7.5
+- `governance_clearance_short_rev7_6_10dec.md` — Governance clearance: the nineteen blockers, short form, Revision 7.6
+- `governance_clearance_short_rev7_7_10dec.md` — Governance clearance: the nineteen blockers, short form, Revision 7.7
+- `governance_clearance_short_rev7_8_10dec.md` — Governance clearance: the nineteen blockers, short form, Revision 7.8
+- `governance_clearance_short_rev7_9_10dec.md` — Governance clearance: the nineteen blockers, short form, Revision 7.9
+- `governance_condensed_10dec.md` — Statistical governance: condensed record
+- `governance_reconciliation_changelog_10dec.md` — Change log: reconciliation report revision 2
+- `governance_rev3_1_validity_amendment_10dec.md` — Amendment to Governance Revision 3
+- `governance_rev3_2_selection_note_10dec.md` — Revision 3.2. Selection validity and the union bound
+- `governance_rev3_3_slot_reuse_and_selection_10dec.md` — Revision 3.3. Slot-level FWER under reuse, and the scope of selection-aware inference
+- `governance_rev3_4_s2_and_b6_10dec.md` — Revision 3.4. The slot-level proof and B6, corrected
+- `governance_rev3_5_a3_justification_10dec.md` — Revision 3.5. The justification of A3
+- `governance_rev3_6_rung3_erratum_10dec.md` — Revision 3.6. Erratum: rung 3 required a slot it does not need
+- `governance_short_form_audit_10dec.md` — Consistency audit of the short form, and change log
+- `pass_basis-d27fd8f6.md` — The pass-trigger experiment
+- `pass_basis-d35d3f29.md` — The pass-trigger experiment
+- `statistical_governance_record_10dec.md` — Statistical governance: the audit record
+- `three_choices_10dec.md` — The three open choices
+- `three_regressor_audit_9dec-d35eb98f.md` — Three-regressor audit: does the alpha/psi mapping survive the volatility control?
+
+## handoffs/
+
+- `HANDOFF-15ff23f2.md` — Harness handoff (rebuilt 2026-12-07)
+- `HANDOFF-272cf280.md` — HANDOFF - research harness state
+- `HANDOFF-43fd00d4.md` — Harness handoff (rebuilt 2026-12-07)
+- `HANDOFF-7a794399.md` — Harness handoff (rebuilt 2026-12-07)
+- `HANDOFF-9442df13.md` — Harness handoff (rebuilt 2026-12-07)
+- `HANDOFF-b0d91bcc.md` — Harness handoff (rebuilt 2026-12-07)
+- `HANDOFF-f95bd7e9.md` — Harness handoff (rebuilt 2026-12-07)
+- `next_direction_9dec-c6c8415e.md` — The next research direction
+- `task1_report-d7d591e5.md` — TASK ONE. Return per unit of gross notional, 2018-2026. Returns are after spread and
+- `workorder_11dec_report.md` — Four-part work order, 11 December 2026
+
+## method-and-specs/
+
+- `AMENDMENT_1-aa6daf70.md` — Amendment 1, 12 Dec 2026, before any run
+- `ASSUMPTIONS_point_values-59b4e34f.md` — Stated assumptions: spread point values
+- `BENCHMARK_SPEC_rulefree-2680b074.md` — Rule-free benchmark: method specification
+- `CHECK_SHEET_TWOLEG-62da72ca.md` — Five dates to hand-check
+- `DEV-RECORD-v1.0-5834f70b.md` — Volatility-scaled sizing: development record and rejection
+- `FORCED-LOT-AUDIT.md` — Forced minimum-lot audit
+- `METHOD_NOTES-14db5ef3.md` — Method notes: the setup sweep
+- `METHOD_NOTES-1bcadf2c.md` — Standing checks. Run these before any number leaves the harness.
+- `METHOD_NOTES-20e4ad38.md` — Method notes: the setup sweep
+- `METHOD_NOTES-3f558b58.md` — Method notes: the setup sweep
+- `METHOD_NOTES-42ab2eff.md` — Method notes: the setup sweep
+- `METHOD_NOTES-46379c78.md` — Method notes: the setup sweep
+- `METHOD_NOTES-592e9a15.md` — Method notes: the setup sweep
+- `METHOD_NOTES-6fee11a9.md` — Method notes: the setup sweep
+- `METHOD_NOTES-72d8858d.md` — Standing checks. Run these before any number leaves the harness.
+- `METHOD_NOTES-855111b5.md` — Method notes
+- `METHOD_NOTES-90a4680f.md` — Standing checks. Run these before any number leaves the harness.
+- `METHOD_NOTES-b6501622.md` — Standing checks. Run these before any number leaves the harness.
+- `METHOD_NOTES-e4060a82.md` — Method notes: the setup sweep
+- `METHOD_NOTES-f81f8aa1.md` — Standing checks. Run these before any number leaves the harness.
+- `METHOD_trading_research_11dec-08fe8ddb.md` — Method: how a rule gets tested here
+- `METHOD_trading_research_11dec-0cf487ae.md` — Method: how a rule gets tested here
+- `METHOD_trading_research_11dec-1eb6a6c3.md` — Method: how a rule gets tested here
+- `METHOD_trading_research_11dec-2746b588.md` — Method: how a rule gets tested here
+- `METHOD_trading_research_11dec-30c4a161.md` — Method: how a rule gets tested here
+- `METHOD_trading_research_11dec-34c39e6c.md` — Method: how a rule gets tested here
+- `METHOD_trading_research_11dec-57ecfdc6.md` — Method: how a rule gets tested here
+- `METHOD_trading_research_11dec-584e48dd.md` — Method: how a rule gets tested here
+- `METHOD_trading_research_11dec-63552222.md` — Method: how a rule gets tested here
+- `METHOD_trading_research_11dec-73cfa546.md` — Method: how a rule gets tested here
+- `METHOD_trading_research_11dec-821cfbc3.md` — Method: how a rule gets tested here
+- `METHOD_trading_research_11dec-a2466635.md` — Method: how a rule gets tested here
+- `METHOD_trading_research_11dec-be799dd4.md` — Method: how a rule gets tested here
+- `METHOD_trading_research_11dec-be8d212a.md` — Method: how a rule gets tested here
+- `METHOD_trading_research_11dec-c208a1a4.md` — Method: how a rule gets tested here
+- `METHOD_trading_research_11dec-da07163e.md` — Method: how a rule gets tested here
+- `METHOD_trading_research_11dec-f646e4b0.md` — Method: how a rule gets tested here
+- `METHOD_trading_research_11dec-fcfaf066.md` — Method: how a rule gets tested here
+- `METHOD_trading_research_11dec-fda1fc95.md` — Method: how a rule gets tested here
+- `METHOD_trading_research_11dec-ffd9538f.md` — Method: how a rule gets tested here
+- `NOTE-FILL-CONVENTION-091a341c.md` — Note for the audit agent: the stop-fill convention and which published numbers it voids
+- `NOTE-SIMULATOR-RECONCILIATION-6a51ea8e.md` — Note: the two account simulators, reconciled on the same trade file
+- `PIPELINE_README-36fdad86.md` — Post-entry study: pipeline, provenance, how to re-run
+- `PROGRAMME-COMPLETE-CORRECTED-a0e5d1f8.md` — Next-stage research programme, corrected revision
+- `RUNPLAN_v1a_multiindex-36afe08a.md` — Run plan: grid idx_daily_v1a on new index panels
+- `RUNSHEET-0882f9fd.md` — USDJPY London ORB 90m / 16h — MT5 run sheet
+- `RUNSHEET-5c3e9ba1.md` — USDJPY London ORB 90m / 16h — MT5 run sheet
+- `SIMULATOR_SPEC-8d9bba35.md` — Challenge simulator: specification
+- `SPEC-BLIND.md` — Specification: the four cells, A2, A3, B1 and the Nasdaq A3, with the trailed exit
+- `SPEC-CELLS-3adde055.md` — Specification: the four cells, A2, A3, B1 and the Nasdaq A3, with the trailed exit
+- `SPEC_eurusd_arm-16407dfc.md` — The EURUSD arm of the three-arm book: specification for an MT5 EA
+- `SPEC_eurusd_arm_EA-4b3c1a15.md` — The EURUSD arm of the three-arm book: frozen specification for an MT5 EA
+- `SPEC_eurusd_arm_EA-e87ff886.md` — The EURUSD arm of the three-arm book: frozen specification for an MT5 EA
+- `SPEC_yen_leg-d62a357a.md` — The yen leg of the cable + 0.5 x yen book: specification for an MT5 EA
+- `SUMMARY_what_would_have_to_be_true-8b8c36ec.md` — What would have to be true
+- `WALL_README-5f398e69.md` — wall.py: the minimum viable holding period, as a function
+- `programme_state_12dec-0f5171f3.md` — PROGRAMME STATE, 12 December 2026
+- `programme_state_12dec-e004bbfb.md` — PROGRAMME STATE, 12 December 2026
+
+## numbered-series/
+
+- `00-README-22911a8e.md` — Trading programme: the record
+- `00_source_list-86814d3c.md` — Published-systems program: source list
+- `01-OBJECTIVES-4000c65c.md` — The objective, and the arithmetic that follows from it
+- `01_preregistration-368242e4.md` — Published-systems program: tranche 1 preregistration
+- `01_reconciliation-6dfaaca9.md` — Reconciliation: his Phase 1 list against the 764-row ledger
+- `02-COSTS-6e2404ab.md` — Costs: every figure used, where it came from, and which are still assumptions
+- `02_new_universe-c4c552ad.md` — The new universe: 13 hypotheses, and why not 150
+- `02_tranche1_results-51e18992.md` — Tranche 1 results, 8 Dec 2026
+- `03-TESTED-006d863c.md` — The record of what has been tested
+- `03-TESTED-0382b052.md` — The record of what has been tested
+- `03-TESTED-42339c28.md` — Everything tested, grouped by why it died
+- `03-TESTED-537525bf.md` — Everything tested, grouped by why it died
+- `03-TESTED-8cf1966a.md` — The record of what has been tested
+- `03-TESTED-ceca158f.md` — The record of what has been tested
+- `03-TESTED-merged-3649572b.md` — The record of what has been tested
+- `03-TESTED-merged-936523a3.md` — The record of what has been tested
+- `03_literature-f97bdff2.md` — Literature: the four families that matter, and the replication status of each
+- `03_tranche3_carry-203dcc51.md` — Tranche 3: carry on the eight-currency cross-section
+- `04-AUDIT-FINDINGS-40c37b4c.md` — Audit findings: the trading research programme
+- `04-AUDIT-FINDINGS-v1.1-25dbc0b7.md` — Audit findings: the trading research programme
+- `04-AUDIT-FINDINGS-v1.1-6a05cb2b.md` — Audit findings: the trading research programme
+- `04-AUDIT-FINDINGS-v1.2-8b75f17c.md` — Audit findings: the trading research programme
+- `04-AUDIT-FINDINGS-v1.3-ecdf4f9c.md` — Audit findings: the trading research programme
+- `04-EXECUTION-REALISM-14dec2026-32952446.md` — Execution realism audit and slippage sensitivity
+- `04-EXECUTION-REALISM-14dec2026-d344ef5a.md` — Execution realism audit and slippage sensitivity
+- `04-NULL-LIST-4f068909.md` — 04 - The null list
+- `04_register_design-7a3f5fa2.md` — The master register, which is also the cell register the bar needs
+- `04_register_design-c50428da.md` — The master register, which is also the cell register the bar needs
+- `04_tranche4_xsmom-90d60710.md` — Tranche 4: cross-sectional momentum on the 35-market panel
+- `04b-CONCENTRATION-COUNT-14dec2026-e0c33b30.md` — Concentration count: A3 + NDX, development and validation
+- `04c-RISK-SWEEP-14dec2026-027617ae.md` — Risk-per-trade sweep, validation window: descriptive only
+- `04c-RISK-SWEEP-14dec2026-22c2c80f.md` — > **SUPERSEDED 14 December 2026.** This table counts the 60 days from the first trade's entry.
+- `04d-CLOCK-RECONCILIATION-14dec2026-06633625.md` — Reconciliation: 35/85 against 37/85, and the median 51
+- `04e-RISK-SWEEP-ACCTCLOCK-14dec2026-7e930512.md` — Risk-per-trade sweep on the canonical clock: replacement for `04c`
+- `04f-CORRECTION-RECORD-14dec2026-5e45daa6.md` — Correction record: the 60-day clock, and the minimum-trading-day rule
+- `05_adaptive_multiplicity_audit-247e96b0.md` — Adaptive testing and multiplicity: what the historical programme can and cannot claim
+- `05_clock_unrestricted-01118c6d.md` — Challenge arithmetic without a clock
+- `05b-RULE-VERIFICATION-54283a8f-e847247f.md` — 05b - The ten-item rule-verification table
+- `05b-RULE-VERIFICATION-8784df5b-fd410ec1.md` — 05b - The ten-item rule-verification table
+- `05b-RULE-VERIFICATION-dc929420-5e8f9f9d.md` — 05b - The ten-item rule-verification table
+- `05c-TRADE-IDEA-CEILING-5a0ee368-047ee9f8.md` — 05c - Is the 1 percent trade-idea ceiling binding?
+- `06-CAPPED-BOOK-784d8919.md` — Capped book: the price of the compliance fix
+- `06-CLOSURE-SLOTS-S05-S06-S08-462a6571.md` — Closure review: slots S05, S06 and S08
+- `06-CLOSURE-SLOTS-S05-S06-S08-ff6944c5.md` — Closure review: slots S05, S06 and S08
+- `06-COST-VALIDATION-84aaffe9.md` — Cost validation
+- `06-COST-VALIDATION-f14d9f6b.md` — Cost validation
+- `06-COST-VALIDATION-v1.1-84a2c29c.md` — Cost validation
+- `06-EXPERIMENT-PLAN-v1.0-5b8f8ac9.md` — 06 - Preregistered Experiment Plan and Ledger
+- `06-RISK-CEILING-bbc38a4d.md` — Capped book at the risk ceiling: 0.65, 0.80 and 1.00 percent
+- `06-S07-CLOSURE-4d0ddc55.md` — S07 closure: gold dollar-stop-risk eligibility
+- `06_cell_register_schema-4cb87c99.md` — The cell register: one immutable record per cell, and what it can and cannot recover
+- `06_cell_register_schema-a8ab8d48.md` — The cell register: one immutable record per cell, and what it can and cannot recover
+- `06_vol_ladder-b8bc316f.md` — Vol ladder: vol targeting against a constant-leverage control
+- `07-RESEARCH-ROADMAP-e452d2c8.md` — Research roadmap
+- `07_hypothesis_audit-8e9d7794.md` — Hypothesis audit: the five objections, the repairs, and what survives
+- `07_swap_drag-5349636e.md` — Financing (swap) drag on every book that holds overnight
+- `08-PORTFOLIO-RESEARCH-07f226fb.md` — 08. Portfolio research: what the surviving book is worth
+- `08-PORTFOLIO-RESEARCH-7002f144.md` — 08. Portfolio research: what the surviving book is worth
+- `08-PORTFOLIO-RESEARCH-90e45d52.md` — 08. Portfolio research: what the surviving book is worth
+- `08-PORTFOLIO-RESEARCH-f7a70baa.md` — 08. Portfolio research: what the surviving book is worth
+- `08_corrected_audit_10dec-9c372db8.md` — Corrected and completed audit
+- `08_findings-65a3327c.md` — Findings, 8 December 2026
+- `08_findings-fef22d61.md` — Findings, 8 December 2026
+- `08_note_T525_2024_2025-1fdc30f6.md` — Register note against T525: the yen ORB cell goes quiet in 2024-2025
+- `08_note_T525_2024_2025-7e7eabb2.md` — Register note against T525: the yen ORB cell goes quiet in 2024-2025
+- `08_note_T525_2024_2025-7ec0ed50.md` — Register note against T525: the yen ORB cell goes quiet in 2024-2025
+- `09-DECISION-4f11e7b5.md` — Should you pay the challenge fee
+- `09-VALIDATION-REPORT-87a5d103.md` — 09. Validation report: what survives, and what "validated" would have to mean
+- `09-VALIDATION-REPORT-v1.1-771f5665.md` — 09. Validation report: what survives, and what "validated" would have to mean
+- `09-VALIDATION-REPORT-v1.2-e4991575.md` — 09. Validation report: what survives, and what "validated" would have to mean
+- `09_amendment3_R_basis_ontester_filter-db1278c9.md` — Amendment 3: the R basis, the OnTester drawdown defect, and the spread-filter observation
+- `09_governance_audit_10dec-806435dc.md` — Governance audit: the M = 122 verdict, the 116-read reconciliation, and one exact future procedure
+- `09_new_strategy_audit-f0647d1b.md` — A second strategy for the 60-day challenge: research coverage audit, shortlist, specifications, cost, recommendation
+- `09_new_strategy_audit-fbb8bb85.md` — A second strategy for the 60-day challenge: research coverage audit, shortlist, specifications, cost, recommendation
+- `10-FINAL-RESULT-3cf39e3a.md` — 10. Final result
+- `10-FINAL-RESULT-v1.1-8ab1c623.md` — 10. Final result
+- `10-FINAL-RESULT-v1.2-0e0148f2.md` — 10. Final result
+- `10_candidate1_sweep-5f276a00.md` — Candidate 1, London-extreme sweep and reclaim: pre-registered test, result and close-out
+- `10_candidate1_sweep-8d5c1d88.md` — Candidate 1, London-extreme sweep and reclaim: pre-registered test, result and close-out
+- `10_candidate1_sweep-c441d566.md` — Candidate 1, London-extreme sweep and reclaim: pre-registered test, result and close-out
+- `10_mathematical_audit_10dec-5dcfd6dc.md` — Independent mathematical audit: online Alpha-Spending and repeated-look control
+- `11_alpha_spending_specification_10dec-12b1b9ac.md` — Alpha-Spending specification: consolidated revision
+- `11_final_record-4246967e.md` — The programme: consolidated final research record
+- `11_final_record-5bae1ccd.md` — The programme: consolidated final research record
+- `11_final_record-ab390545.md` — The programme: consolidated final research record
+- `11_final_record-c76c3b31.md` — The programme: consolidated final research record
+- `11_final_record-d887c5be.md` — The programme: consolidated final research record
+- `11_final_record-eb41a8f0.md` — The programme: consolidated final research record
+- `12_alpha_spending_independent_audit_10dec-154432d5.md` — Alpha-Spending: independent audit and consolidated specification
+- `12_within_ceiling-1cf430e8.md` — Within the 0.75% ceiling: what can and cannot be bought
+- `12_within_ceiling-5258934d.md` — Within the 0.75% ceiling: what can and cannot be bought
+- `12_within_ceiling-c33d4d1b.md` — Within the 0.75% ceiling: what can and cannot be bought
+- `13_curve_and_coverage-1a061827.md` — The time constraint, and what intraday data the replication would need
+- `13_curve_and_coverage-78002666.md` — The time constraint, and what intraday data the replication needs
+- `14_replication_preregistration-39c034ec.md` — Preregistration: does the frozen Strategy A construction transfer to three new crosses
+- `14_replication_preregistration-a79bec5c.md` — Preregistration: does the frozen Strategy A construction transfer to three new crosses
+- `15_curve_v2_and_2025_audit-0d88e32c.md` — The pass-by-day curve, re-issued with 2025 rebuilt, and what 2025 touched
+- `15_curve_v2_and_2025_audit-57a86870.md` — The pass-by-day curve, re-issued with 2025 rebuilt, and what 2025 touched
+- `15_curve_v2_and_2025_audit-9d0a4545.md` — The pass-by-day curve, re-issued with 2025 rebuilt, and what 2025 touched
+- `15_curve_v2_and_2025_audit-a7f08ce6.md` — The pass-by-day curve, re-issued with 2025 rebuilt, and what 2025 touched
+- `16_evaluation_sizing_spec-2e9f4398.md` — Evaluation-only sizing: the frozen specification
+- `17_extended_clock_and_sizing-a9be7a51.md` — The extended clock, and evaluation sizing under the ceiling
+- `17_extended_clock_and_sizing-ecfd958c.md` — The extended clock, and evaluation sizing under the ceiling
+- `18_candidate_b_spec-26e9a62e.md` — Candidate B: XAUUSD M5 FVG retracement. The frozen specification.
+- `18_candidate_b_spec-ad1a1589.md` — Candidate B: XAUUSD M5 FVG retracement. The frozen specification.
+- `18_candidate_b_spec-cd8e0e5d.md` — Candidate B: XAUUSD M5 FVG retracement. The frozen specification.
+- `18_candidate_b_spec-fbaef392.md` — Candidate B: XAUUSD M5 FVG retracement. The frozen specification.
+- `18_next_family_shortlist-fdcecd37.md` — What to test next: the reject ledger, the cost filter, and a shortlist of three
+- `19_candidate_b_development_result-2f44e5ea.md` — Candidate B, development result. The kill criterion fires.
+- `19_candidate_b_development_result-69f32d6e.md` — Candidate B, development result. The kill criterion fires.
+- `20_candidate_c_spec-5b97fbad.md` — Candidate C — SPX500 opening range breakout
+- `20_candidate_c_spec-be099a4d.md` — Candidate C — SPX500 opening range breakout
+- `21_2025_filter_handover-1d448978.md` — The 2025 filter: what `prior_R` is, what I can and cannot reproduce, and what to use instead
+- `21_candidate_c_development_result-2d463d96.md` — Candidate C — SPX500 opening range breakout: development result
+- `22_correction_comparison-232158d3.md` — The corrected book: what changed, and how much of it is the clock
+- `22_correction_comparison-9c6fa815.md` — The corrected book: what changed, and how much of it is the clock
+- `23_loop_handoff_addendum-2e60a6a5.md` — Addendum to HANDOFF.md for the source-setup loop
+- `23_loop_handoff_addendum-fb0379c6.md` — Addendum to HANDOFF.md for the source-setup loop
+- `24_v1_crosscheck-451b62ba.md` — V1 (50% partial at 2R) through the pass chain, corrected
+- `24_v1_crosscheck-735d0cd6.md` — V1 (50% partial at 2R) through the programme's pass chain, independent check
+- `25_target_shape-2345fac7.md` — The shape of the target: how many business days the winners actually take
+- `25_target_shape-77677d6b.md` — The shape of the target: how many business days the winners actually take
+- `26_v1_correction-6dfcaa19.md` — Correction: my V1 was wrong, and the sign flips
+
+## preregistrations/
+
+- `O01-REGISTRATION-v1.0-558e9965.md` — O01 — Registration: volatility-scaled sizing overlay on the book
+- `PREREGISTRATION-f5ae123c.md` — Preregistration: the thirteen forward lines
+- `PREREG_TEMPLATE-6dec61b0.md` — Register: {{TITLE}}
+- `PREREG_TEMPLATE-f0a257bc.md` — Register: {{TITLE}}
+- `PREREG_v1-f2abede4.md` — Index daily search, pre-registration v1
+- `S07-REGISTRATION-v1.0-d3c80f08.md` — S07 — Registration: gold dollar-stop-risk eligibility
+- `prereg_audit_9dec-27f0b0d2.md` — Pre-registration audit of the cross-market transmission proposal
+- `prereg_cal-624aac05.md` — Pre-registration: published calendar and intraday anomalies, round 13
+- `prereg_clockfree-572ce91b.md` — Pre-registration: clock-free risk sweep on the restated book
+- `prereg_data_holes_13dec-a92b154d.md` — PRE-REGISTRATION: missing one-minute bars in the M1 panel, and the fallback rule
+- `prereg_flush_amendment_12dec-fbb3e71d.md` — Amendment 1 to the flush-magnitude reversal prereg: a minimum risk floor
+- `prereg_flush_reversal_12dec-9d40789a.md` — Preregistration: the flush-magnitude reversal
+- `prereg_forward_two_arm_12dec-377f7316.md` — PRE-REGISTRATION: the forward record gains a second arm and a combination series
+- `prereg_frozen_universe_12dec-1dff3fa0.md` — Preregistration: the frozen ORB rule across the universe
+- `prereg_frozen_universe_12dec-e68ae2bd.md` — Preregistration: the frozen ORB rule across the universe
+- `prereg_mr_displacement-cdf9abc9.md` — Pre-registration: displacement reversal (a mean-reversion family with no session extreme)
+- `prereg_orb_volstop_12dec-c9fff6d0.md` — PRE-REGISTRATION: the same break signal with a volatility-scaled stop
+- `prereg_period_effect_12dec-31325efc.md` — PRE-REGISTRATION: what changed between the two decades for the fade family
+- `prereg_r14-dd78cd66.md` — Pre-registration round 14: month-end dollar rebalancing, 52-week-high momentum, quarter-end
+- `prereg_r15-dc1447a3.md` — Pre-registration round 15
+- `prereg_r16-65e1d7fe.md` — Pre-registration round 16: post-earnings-drift proxy on the 38-stock panel
+- `prereg_r17-7ada3603.md` — Pre-registration round 17: post-earnings announcement drift with real earnings dates
+- `prereg_r18-59a29e59.md` — Pre-registration round 18: quad witching and quarterly index rebalancing at the close
+- `prereg_r19-a69a8a1e.md` — Pre-registration round 19: pre-FOMC-minutes drift
+- `prereg_r20-ff97cd41.md` — Pre-registration round 20: MAX effect and same-month seasonality on the 38-stock panel
+- `prereg_r21-2723fcb9.md` — Pre-registration round 21: does the pre-FOMC drift travel outside the US large-cap indices
+- `prereg_r22-cd534b0d.md` — Pre-registration round 22: EIA weekly petroleum report (WTI), the same mechanism with 52 events a year
+- `prereg_r23-d9fc7e44.md` — Pre-registration round 23: MSCI/FTSE quarterly index review, effective at the close
+- `prereg_r24-75228534.md` — Pre-registration R24: Treasury auction concession
+- `prereg_r25-0beb09fe.md` — Pre-registration R25: BoJ decision-day drift
+- `prereg_r26-fbdccdb8.md` — Pre-registration R26: BoE decision-day drift
+- `prereg_reclaim_alone_12dec-abfd46be.md` — PRE-REGISTRATION: the reclaim leg alone, as a single-position strategy
+- `prereg_reclaim_multi-5b9686ba.md` — Pre-registration: frozen EURUSD reclaim construction across a fixed instrument set
+- `prereg_ripster_saty_12dec-c4290cd4.md` — Preregistration: Ripster clouds with Saty ATR trigger levels, one fixed rule
+- `prereg_ripster_saty_v21_12dec-7a2d56fc.md` — Preregistration v2.1: Ripster clouds with Saty ATR trigger levels, one fixed rule
+- `prereg_ripster_saty_v2_12dec-5533c136.md` — Preregistration v2: Ripster clouds with Saty ATR trigger levels, one fixed rule
+- `prereg_rsi2_ndx_10dec-2cd29560.md` — Pre-registration: NDX100 RSI(2) mean reversion, one test
+- `prereg_rsi_divergence_12dec-6a2ad081.md` — Preregistration: regular RSI divergence, own construction, with two controls
+- `prereg_three_families-08c4374a.md` — Pre-registration: three families, 9 Dec 2026 09:15 EET
+- `prereg_vwap_ma_12dec-dfa528d7.md` — Preregistration: price against a session average price and a moving average
+
+## registers/
+
+- `HASH_REGISTER-520db59d.md` — Hash register
+- `HASH_REGISTER-74ac6b3d.md` — Hash register
+- `HASH_REGISTER-98d9d6a2.md` — Hash register
+- `HASH_REGISTER-d10dffb4.md` — Hash register
+- `HASH_REGISTER-d19c15da.md` — Hash register
+- `REGISTER_f3_compression-7f36ba19.md` — REGISTER — F3 range compression, as its own wave
+- `REGISTER_f3_compression-e260ec3e.md` — REGISTER — F3 range compression, as its own wave
+- `REGISTER_overnight_11dec-07f266c8.md` — Register: overnight drift, long the index from the cash close to the next cash open
+- `REGISTER_prefomc_11dec-913da9cd.md` — Register: pre-FOMC announcement drift, NAS100 leg, on the owner's own tape
+- `REGISTER_prefomc_1994-b3621307.md` — Register: pre-FOMC announcement drift extended to 1994, on NASDAQ-100 daily closes
+- `REGISTER_prefomc_qqq-8338db10.md` — Register: pre-FOMC announcement drift, R18's cell, on QQQ one-minute regular hours 2014-2024
+- `REGISTER_qqq_second_feed_11dec-4d28977d.md` — Register: the three registered books on a second feed (QQQ), and the cross-feed agreement test
+- `REGISTER_qqq_second_feed_11dec-a809df60.md` — Register: the three registered books on a second feed (QQQ), and the cross-feed agreement test
+- `REGISTER_rejected_rules_11dec-050fb703.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-0cdb1fc7.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-149f04c8.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-14dad8e9.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-16806e13.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-1f19eccf.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-266a7f4c.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-2add346c.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-2c7e73a2.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-3139f8ab.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-3e0e97e6.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-4a6de858.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-565893f4.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-5cbfbfd0.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-5dc34f1c.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-63d61188.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-6a834367.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-6c27677e.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-7161ed5d.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-71ac4d3c.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-8b8d1df8.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-8e6120cd.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-9745759e.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-9e7144f9.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-a2001941.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-a839643e.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-ae233d59.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-b3349b90.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-be0f9033.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-c73a8b58.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-cb842ef5.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-ceeeedb8.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-d04d8ca4.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-d9fe9784.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-e41c2707.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-e961bd88.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-ee31dedf.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-ef99c049.md` — Rejected-rules register
+- `REGISTER_rejected_rules_11dec-f1a272fa.md` — Rejected-rules register
+- `REGISTER_screen_r24-b977c10d.md` — Register: low-turnover, non-beta screen. Candidates R24 to R27.
+- `REGISTER_wave5_carryfx-eb8637cc.md` — REGISTER — wave five: carry-aware FX
+- `REGISTER_wave6_spx-fd5ee3a9.md` — REGISTER — wave six: S&P 500 primary, Nasdaq 100 replication
+
+## reports-and-results/
+
+- `FINAL-CONFIG-14dec2026-v2.md` — FundingPips — final configuration, reconciled
+- `FINAL-CONFIG-14dec2026-v3.md` — FundingPips — the answer
+- `FINAL-CONFIG-14dec2026.md` — FundingPips — final configuration and honest error bars
+- `REPORT-c82d2544.md` — FP2Step_Multi_EA v2.02 (BO + AR): independent Python reproduction vs the MT5 backtest
+- `RESULT_carry_fx_11dec-db39f80e.md` — Wave five: carry-aware FX — result
+- `RESULT_carry_fx_11dec-f5f61e4c.md` — Wave five: carry-aware FX — result
+- `RESULT_f3_compression-44c69774.md` — RESULT - F3 range compression, its own wave
+- `RESULT_f3_compression-4a73660f.md` — RESULT - F3 range compression, its own wave
+- `RESULT_wave6_spx-e4bf52fc.md` — RESULT - wave six: S&P 500 primary, Nasdaq 100 replication
+- `report-2ae20703.md` — Event-driven challenge simulator: results
+- `report-383edd70.md` — Event-driven challenge simulator: results
+- `report-4d2c70ae.md` — Event-driven challenge simulator: results
+- `report-5cf38e73.md` — Event-driven challenge simulator: results
+- `report-8f51c991.md` — Event-driven challenge simulator: results
+- `report-e810a8e3.md` — Event-driven challenge simulator: results
+- `report-ea05d469.md` — Currency factor momentum: does momentum in the factors explain momentum in the currencies?
+- `report_basis-da6b64f0.md` — Two things. First, you were right that the net column was not net: the fee was subtracted inside the attempt loop and th
+- `report_final-654e2084.md` — FundingPips 2 Step Standard: final lifecycle on verified terms
+- `report_order13-1f905adb.md` — Order 13: does constraining, shrinking or gating remove the refit instability?
+- `report_order14-4256f7cf.md` — Order 14: carry as a standalone strategy, and IBS beside it
+- `report_order15-c92914c4.md` — Order 15: financing scenarios, the challenge objective, and the zero-edge artefact
+- `report_order16-12ae4c54.md` — Order 16: S3 ma5 decomposed, the mechanism, error bars, money
+- `report_order17-bb3b3f80.md` — Order 17 — the structure, priced
+- `report_order19-6b775fb7.md` — Order 19: the 364-day accrual and the real commission
+- `report_order20-2a0bb3cb.md` — Order 20: the same structure at $5,000, and the $10,000 row at the live fee
+- `report_order21-921c6daa.md` — Order 21: the inventory, and cross-sectional momentum
+- `report_order22-fb79945d.md` — Order 22: CFTC positioning as a stream
+- `report_order23-026ce5b4.md` — Order 23: time-series momentum on the wide panel, and the notional screen
+- `report_order24-f1c307a8.md` — Order 24: where the trend book's edge stopped
+- `report_order25-14ddf2af.md` — Order 25: every registered construction on the 27 equity and commodity markets
+- `report_order25-e912e11d.md` — Order 25: every registered construction on the 27 equity and commodity markets
+- `report_order26-876f1882.md` — Order 26: the crypto cell on BTC, ETH, SOL
+- `report_resolve-9cc2ba0c.md` — Resolutions: trend window, S3, S11, and the re-solved combination
+- `report_walkforward-f3fbf6ed.md` — Walk-forward, S3 grid, symbols, third splits
+- `results_rsi2_ndx_and_orb_10dec-4637bbf6.md` — Two tests, two rejections
+- `results_rsi2_ndx_and_orb_10dec-5732b1e7.md` — Two tests, two rejections
+- `results_rsi2_ndx_and_orb_10dec-c23c01dc.md` — Two tests, two rejections
+
+## research/
+
+- `60day_plan_rebuilt_11dec-07c6beec.md` — 60 days, rebuilt on what the book actually does
+- `60day_plan_rebuilt_11dec_v2-2be55981.md` — 60 days, rebuilt on what the book actually does
+- `FAMILY-09b6f168.md` — BO-only family test (InpUseBO on, InpUseAR off, BO-SELL only, TP/RF off)
+- `FAMILY-17d5984c.md` — BO-only family test (InpUseBO on, InpUseAR off, BO-SELL only, TP/RF off)
+- `FAMILY-37cf3bef.md` — BO-only family test (InpUseBO on, InpUseAR off, BO-SELL only, TP/RF off)
+- `FAMILY-43b976a6.md` — BO-only family test (InpUseBO on, InpUseAR off, BO-SELL only, TP/RF off)
+- `FAMILY-4ec4b560.md` — BO-only family test (InpUseBO on, InpUseAR off, BO-SELL only, TP/RF off)
+- `FAMILY-5aef1f9e.md` — BO-only family test (InpUseBO on, InpUseAR off, BO-SELL only, TP/RF off)
+- `FAMILY-9b714004.md` — BO-only family test (InpUseBO on, InpUseAR off, BO-SELL only, TP/RF off)
+- `FAMILY-9d27e0b2.md` — BO-only family test (InpUseBO on, InpUseAR off, BO-SELL only, TP/RF off)
+- `FAMILY-f248080c.md` — BO-only family test (InpUseBO on, InpUseAR off, BO-SELL only, TP/RF off)
+- `FAMILY_TABLE-be4f581d.md` — Clean sweep, seven families, sparse density
+- `FIGURES_13dec-bf1d88a3.md` — Figure register, keyed
+- `MT5-RUN-ORB-London-21f0109e.md` — Running ORB_London_Book in MT5, and what the result has to show
+- `MT5-RUN-ORB-London-26c3e752.md` — Running ORB_London_Book in MT5, and what the result has to show
+- `NASDAQ_DATA_ASSESSMENT-8ba9b05c.md` — Nasdaq minute data: what was obtainable free, and what it can carry
+- `NDX100_ledger-54d018d9.md` — NDX100 index search, ledger for grid idx_daily_v1a
+- `NDX100_ledger-a1ffd029.md` — NDX100 index search, ledger for grid idx_daily_v1a
+- `NDX100_ledger-d1bdb985.md` — NDX100 index search, ledger for grid idx_daily_v1a
+- `NDX100_registered_books_11dec-66c3afd0.md` — The registered books on NDX100 cash, M1, 2019-2025
+- `NDX100_registered_books_11dec-d073584b.md` — The registered books on NDX100 cash, M1, 2019-2025
+- `NSXUSD-calendar-blocks-20261213-bbe83b82.md` — NSXUSD A3: calendar blocks
+- `NSXUSD-reproduction-20261213-e03f1d71.md` — NSXUSD A3: independent two-phase reproduction
+- `ORB_11P6_AUDIT-92316cd6.md` — Independent reproduction of the 11.6% sixty-day pass probability
+- `ORB_11P6_AUDIT-ccf6bbaa.md` — Independent reproduction of the 11.6% sixty-day pass probability
+- `ORB_60DAY_REPORT-090e8a53.md` — Can the 60-calendar-day target be reached without unacceptable risk?
+- `ORB_AUDIT_ADDENDUM-c6f41d6a.md` — Addendum: parts 3 and 4 as originally specified
+- `ORB_AUDIT_REPORT-aa8b30da.md` — Independent audit of the filtered ORB book against FundingPips 2-Step Standard
+- `ORB_MONITORING_PROTOCOL-04d30906.md` — Forward monitoring protocol: detecting decay of the one-day continuation edge
+- `ORB_REGIME_REPORT-0a1d381c.md` — ORB prior-day range regime decomposition
+- `ORB_REGIME_REPORT-20bb311b.md` — ORB prior-day range regime decomposition
+- `ORB_ROUND3_REPORT-94dc8a96.md` — Round 3: the seven checks, in USD, at $5,000
+- `ORB_SEASONAL_VALIDATION-dd97895b.md` — Seasonal validation: what can and cannot be established
+- `QQQ_second_feed_11dec-3bfbb2fa.md` — The three registered books on a second feed (QQQ), and the cross-feed agreement test
+- `QQQ_second_feed_11dec-564afb3a.md` — The three registered books on a second feed (QQQ), and the cross-feed agreement test
+- `README-360747af.md` — Research harness
+- `README-3dda8cb5.md` — Excursion files
+- `README-4e4c6305.md` — Reconciliation pack: opening-range breakout, four instruments
+- `README-6465255b.md` — auditor.py
+- `README-6c44894a.md` — Excursion files
+- `README-702f362c.md` — Reconciliation pack: opening-range breakout, four instruments
+- `README-c563a0a9.md` — Audit pack, seven-cell book (six active + one removed)
+- `README_MT5_EURUSD_ARM-bb46288b.md` — The EURUSD arm of the three-arm book, for the MT5 Strategy Tester
+- `README_MT5_EURUSD_ARM-bf14bd19.md` — The EURUSD arm of the three-arm book, for the MT5 Strategy Tester
+- `README_MT5_EURUSD_ARM-d700eb6d.md` — The EURUSD arm of the three-arm book, for the MT5 Strategy Tester
+- `README_MT5_ORB-03d4c6ae.md` — ORB_London_Book.mq5 — how to run it in MT5
+- `README_MT5_ORB-65306a06.md` — ORB_London_Book.mq5 — how to run it in MT5
+- `README_MT5_ORB_EU-03d4c6ae.md` — ORB_London_Book.mq5 — how to run it in MT5
+- `README_MT5_TWOLEG-9f31ff0b.md` — Two-leg London opening-range book, for the MT5 Strategy Tester
+- `README_SPREAD_BY_HOUR-98a818d7.md` — Spread by hour: what to run and what to send back
+- `README_mt5_export-237b85fe.md` — MT5 history export and parser
+- `RISK_TABLE-f4b219ec.md` — Risk table: Tokyo-session opening range, USDJPY
+- `S-cable-yen-rebuild-spec-661fd2b3.md` — Rebuild specification: CABLE-GATE + YEN90 and the challenge arithmetic
+- `S-cable-yen-rebuild-spec-e1239501.md` — Rebuild specification: CABLE-GATE + YEN90 and the challenge arithmetic
+- `S-nas100-orb-a2ca3553.md` — Spec: the frozen ORB book pointed at NAS100
+- `VALIDATION_fresh_tapes_11dec-692f3f08.md` — Fresh tapes: provenance and validation
+- `bar_calibration_audit_10dec-45d4d431.md` — The 4.30 bar: family-wise calibration audit
+- `bet_count_filter-e976e4c3.md` — The bet-count filter: a governing rule, applied before any implementation
+- `cand2_cell_oneliners_11dec-19deca3c.md` — Candidate 2: one line per cell, why each died
+- `cand2_pullback_11dec-5ddc9cc0.md` — Candidate 2: 1H direction with an hourly pullback entry. Result
+- `candidate-pipeline-gates-f1168541.md` — Candidate pipeline under the two gates, first pass
+- `candidate-register-running-41d71150.md` — Running candidate register
+- `candidate-register-running-444f184c.md` — Running candidate register
+- `candidate-register-running-4f06d25d.md` — Running candidate register
+- `candidate-register-running-567adb16.md` — Running candidate register
+- `candidate-register-running-5d40a0fa.md` — Running candidate register
+- `candidate-register-running-c12e6e87.md` — Running candidate register
+- `candidate-register-running-ca5f2cf6.md` — Running candidate register
+- `candidate-register-running-f1a166cd.md` — Running candidate register
+- `classic-systems-sweep-12dec-3c31a43a.md` — Classic and current systems sweep, 12 Dec 2026
+- `clock-families-batch-2-52f3eb5f.md` — Third-family sweep, batch 2: two clock-based premium families
+- `clock-fixings-batch-3-9511f80d.md` — Third-family sweep, batch 3: FX returns around the clock, evidence window 1999 to 2019
+- `close_book_spec-426f8576.md` — Close book: frozen specification
+- `conditioning-states-prior-tests-and-grid-6ead46ea.md` — Conditioning states: what prior tests exist, and the count grid before anything runs
+- `conditioning-states-prior-tests-and-grid-e24ab261.md` — Conditioning states: what prior tests exist, and the count grid before anything runs
+- `cost_map_12dec-577a9de1.md` — The cost map: the round turn at which each closed family would pass
+- `cot1_specification_11dec-3146152a.md` — Specification for review: COT-1, crowded positioning reversing
+- `cross_class_corr_12dec-d1b117f0.md` — Cross-class correlation of the reversal family: is the ceiling a within-class property?
+- `currency-xs-momentum-batch-36e17260.md` — Cross-sectional momentum in currencies: specifications, and the case that it is dead
+- `currency_momentum_report-64622aa8.md` — Currency-level cross-sectional FX momentum, 2015-2024
+- `currency_momentum_report-814cbc32.md` — Currency-level cross-sectional FX momentum, 2015-2024
+- `ema20_clock_2024_sheet-cc7474d2.md` — No target, exit at 16:00 London, run on 2024
+- `ema20_h4_dev_sheet-7c92cb8c.md` — 20-EMA pullback on H4, development 2020-2023
+- `ema20_pullback_2025_sheet-e2326294.md` — The same setup, frozen, over a whole year
+- `ema20_pullback_nov2026_sheet-a28b4d11.md` — One setup, one month, counted by hand
+- `entry_variants_addendum-4d917b97.md` — Addendum: RB vs RB2, the four questions
+- `entry_variants_addendum-c6962738.md` — Addendum: RB vs RB2, the four questions
+- `entry_variants_report-04ec3041.md` — Entry and confirmation variants on a holdout
+- `entry_variants_report-0f18a0ad.md` — Entry and confirmation variants on a holdout
+- `entry_variants_report-d1cd44ab.md` — Entry and confirmation variants on a holdout
+- `fade_reconciliation_12dec-ce970a50.md` — fadeL10 reconciled: the sweep file is the specification's Leg A, the book's list is a different construction
+- `five_candidates_scope_11dec-95aedc68.md` — Five candidates: ledger overlap, data on disk, and the gate
+- `five_strategies_11dec-7a7127c6.md` — Five strategies: what was run against each, and how
+- `five_strategies_11dec-8bd95c57.md` — Five strategies: what was run against each, and how
+- `five_strategies_11dec-d1505386.md` — Five strategies: what was run against each, and how
+- `fixings-per-currency-costs-66e121af.md` — Fixings family: per-currency cost arithmetic at our spreads
+- `forward_run_note_12dec-a15956e7.md` — Forward-run note: what the record is evidence about
+- `fx-net-evidence-12dec-0a70a8a7.md` — Net-of-cost FX evidence search, December 12, 2026
+- `fx-net-evidence-12dec-3aad2e40.md` — Net-of-cost FX evidence search, December 12, 2026
+- `gold_session_prereg-2fc5d809.md` — Pre-registration: XAUUSD session structure (written before any return/edge computation)
+- `gold_session_research-0c27925f.md` — XAUUSD session structure: what the data supports
+- `gold_session_research-218fd8e0.md` — XAUUSD session structure: what the data supports
+- `horizon-table-b5e181e1.md` — Documented FX and related effects by horizon, with size and cost basis
+- `london-fix-spec-6e440b4e.md` — The 16:00 London fix: literature, attenuation, and a specification
+- `mechanism-common-factor-fx-67439f9f.md` — Mechanism note: how much of FX variation is one factor, and what it implies for the portfolio question
+- `mechanism-information-horizon-fx-635936da.md` — Which FX mechanisms have information that outlasts a session
+- `mechanism-short-horizon-reversal-2fb63d1e.md` — Mechanism note: short-horizon reversal as liquidity provision, and why it transfers badly to FX
+- `mechanism-short-horizon-reversal-8a851f3a.md` — Mechanism note: short-horizon reversal as liquidity provision, and why it transfers badly to FX
+- `mgmt_map_exits_12dec-4ac5ce94.md` — The management axis, exit side: nothing beats the clock, and the design choice reverses
+- `mgmt_map_stops_12dec-6e78e238.md` — The management axis, stop side: a descriptive map with the cell's entries frozen
+- `microstructure-slice-decay-and-conditionals-5a8705d0.md` — Microstructure slice: why a price moves over hours, and whether the mechanism is usable
+- `mr1_specification_11dec-092b1eb5.md` — Specification for review: MR-1, intraday displacement reversion
+- `multi-day-mechanism-and-the-count-gate-9392605b.md` — The multi-day mechanism, and the arithmetic that makes it hard to use
+- `nas100_overnight_strategy-097e52a1.md` — NAS100 overnight drift: long Monday night and Tuesday night
+- `nas100_overnight_strategy-f85c184b.md` — NAS100 overnight drift: long Monday night and Tuesday night
+- `new-half-longform-sweep-12dec-8e447b49.md` — New half, deep pass: long-form 2025-2026 practitioner content
+- `one-to-three-day-band-fx-666781a4.md` — The one-to-three-day band in FX: does anything document an instrument-specific trigger there
+- `one-to-three-day-band-fx-911856b3.md` — The one-to-three-day band in FX: does anything document an instrument-specific trigger there
+- `one-to-three-day-band-fx-d23a7e34.md` — The one-to-three-day band in FX: does anything document an instrument-specific trigger there
+- `orb_random_entry_method-04908969.md` — Random-entry benchmark, frozen USDJPY opening-range cell
+- `orb_rsi2_audit_9dec-a65d51ef.md` — Audit: USDJPY opening-range breakout, and RSI(2) index mean reversion
+- `orb_rsi2_audit_9dec-b8b37b52.md` — Audit: USDJPY opening-range breakout, and RSI(2) index mean reversion
+- `overnight_drift_11dec-8d027347.md` — Overnight drift: long the index from the cash close to the next cash open
+- `overnight_drift_11dec-b05b4b6c.md` — Overnight drift: long the index from the cash close to the next cash open
+- `pairs-modern-verdict-12dec-f1385fb3.md` — Pairs trading: the modern verdict on the Gatev-Goetzmann-Rouwenhorst rule
+- `path_a_full_sample_repricing-c250630f.md` — Path A on the full sample, 2005-2025
+- `path_a_gap_years-1bfff535.md` — The four losing years, in market terms
+- `path_a_passrates_1020_vs_0840-7a28f3d7.md` — Path A pass rates at two ORB net rates, side by side
+- `path_a_report.md` — Path A: can the USDJPY ORB and the book share one 10% floor
+- `path_a_report_restated_1020-4bb2e280.md` — Path A restated: the combination on the all-days ORB basis
+- `period_effect_results_12dec-2cb2fd27.md` — What changed between the two decades: five declared states, none of them survives
+- `portfolio_corr_results_12dec-1b38bd16.md` — Cross-family correlation test, four steps
+- `post-publication-decay-fx-a1876fcb.md` — Post-publication decay in FX: what happened to documented effects after they were published
+- `post_entry_behaviour_usdjpy_12dec-32837e03.md` — Post-entry behaviour of the frozen USDJPY opening-range cell
+- `post_entry_behaviour_usdjpy_12dec-6072a4e1.md` — Post-entry behaviour of the frozen USDJPY opening-range cell
+- `post_entry_behaviour_usdjpy_12dec-e8a2d729.md` — Post-entry behaviour of the frozen USDJPY opening-range cell
+- `practitioner_sweep_12dec-d8a5832f.md` — Practitioner sweep, 12 December 2026
+- `prefomc_1994_drift_11dec-11d42329.md` — Pre-FOMC announcement drift, 1994-2025, on NASDAQ-100 daily closes: result
+- `prefomc_drift_11dec-02ba3f14.md` — Pre-FOMC announcement drift, NAS100 leg, on the owner's tape: result
+- `prefomc_qqq_drift_11dec-5b95548a.md` — Pre-FOMC announcement drift, R18's cell, on QQQ one-minute regular hours 2014-2024: result
+- `prior_R_pit_retest_9dec-0b7cc129.md` — The cable prior_R gate, rebuilt point-in-time
+- `public_rules_shortlist_11dec-12e31fb8.md` — Public trading rules worth testing, stated as rules
+- `ranaldo_clock_prereg_v1-0a3ef86c.md` — Pre-registration: Ranaldo FX time-of-day segmentation (clock family), cell 57
+- `ranaldo_clock_prereg_v2-b023d861.md` — Pre-registration: Ranaldo FX time-of-day segmentation (clock family), cell 57
+- `recorder-yen-pairs-94066c4b.md` — Recorder specification: the frozen cable book, unfiltered, on USDJPY and GBPJPY
+- `reddit_propfirm_thread-d2b8f8d4.md` — r/propfirm thread: "For those who have passed and gotten a payout from a propfirm how did you do it"
+- `research-ledger-2026-12-08-7bf4cf15.md` — Everything tested, and the number that killed it
+- `research_record_2026-12-07-117f2675.md` — Funding a FundingPips 2-Step Standard account
+- `research_state_9dec-2ab3ded7.md` — Research state, 9 December 2026 (written 19:30 Cairo)
+- `research_state_9dec-60edb72d.md` — Research state, 9 December 2026 (written 19:30 Cairo)
+- `research_state_9dec-ede41deb.md` — Research state, 9 December 2026 (written 19:30 Cairo)
+- `residual_corr_12dec-5efb7148.md` — Dollar and carry factors against the two forward arms, and what they do to the joint drawdown
+- `retail-sentiment-and-open-families-52557239.md` — Retail sentiment, the fix family's status, and intervention: three answers
+- `risk_engine_writeup-e127743d.md` — Risk engine: corrected daily-limit test, correlated ceilings, bootstrap and stress
+- `round10_prespec-72e11b3b.md` — Round 10 prespecification - strategies from social media, YouTube, forums, X, TradingView
+- `round12_prespec-cbebe7e6.md` — Round 12 prespecification — frozen before any result was computed
+- `round2_audit_9dec-d2eb992f.md` — Second-round audit: the revised slope methodology
+- `round3_audit_9dec-4e8b1036.md` — Third-round audit: the revised slope methodology
+- `round8_prespec-95284ab0.md` — ROUND 8 PRESPEC (written before any strategy result was computed)
+- `round9_prespec-4091d83c.md` — Round 9 prespec (written before any result)
+- `rsi2-count-stock-universe-35c2205a.md` — RSI(2) on a stock universe: the count question, answered without a backtest
+- `rsi2-count-stock-universe-a0bf10f2.md` — RSI(2) on a stock universe: the count question, answered without a backtest
+- `screen_r24_result_11dec-b77002f3.md` — Low-turnover, non-beta screen, R24-R27: result
+- `session-or-family-batch-1-58f7e45f.md` — Session and opening-range family, batch 1
+- `session_effects_report-1757860b.md` — Session effects, rebuilt on instrument-specific intraday data
+- `session_effects_report-48657ba9.md` — Session effects, rebuilt on instrument-specific intraday data
+- `session_effects_report-b40fba38.md` — Session effects, rebuilt on instrument-specific intraday data
+- `session_effects_report-d2abbac5.md` — Session effects, rebuilt on instrument-specific intraday data
+- `session_effects_report-dde7afa7.md` — Session effects, rebuilt on instrument-specific intraday data
+- `settle_months_12dec-df4450a4.md` — Settling 26.1 against 24.3, and one table with every row dividing
+- `sharpe_and_adverse_excursion_12dec-a0b2446a.md` — Two tables: the bar in Sharpe units, and the adverse excursion inside a five-hour hold
+- `source-verification-4676ba9e.md` — Source verification: attributions and figures
+- `source-verification-554eddde.md` — Source verification: attributions and figures
+- `sweep609_result_11dec-d5bac566.md` — Exhaustive sweep, 609 cells, frozen holdout: result
+- `tod1_specification_11dec-b33071e9.md` — Specification for review: TOD-1, the London session clock family
+- `usdjpy_second_book_report-14fb3bd4.md` — OpenStrats USDJPY H1 session momentum: independent replication and test as a second book
+- `usdjpy_second_book_report-90dfe125.md` — OpenStrats USDJPY H1 session momentum: independent replication and test as a second book
+- `usdjpy_second_book_report-c2e6a928.md` — OpenStrats USDJPY H1 session momentum: independent replication and test as a second book
+- `wave2_result_11dec-448e5d02.md` — Wave two, direction 2: conditioning on something outside the price series. Result
+- `weekend_gap_fade_rebuild-0705d623.md` — The weekend gap fade, rebuilt with executable prices, spread and gap-through modelling
+- `youtube-comment-mining-pass-1-5848766f.md` — YouTube comment mining, pass 1 (browser route)
+- `youtube-comment-mining-pass-2-f961c799.md` — YouTube mining, pass 2: rule sheets in descriptions, comments for replication
+
