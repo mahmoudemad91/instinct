@@ -68,11 +68,38 @@ at most 0.20 and changes no verdict; doubling it does not either.
 683 MB of public vendor files. [data/README.md](../../data/README.md) names the instrument-years and
 the rebuild path. Without the data, the code runs and produces nothing.
 
-## 10. One vendor file is known to be broken
+## 10. Two vendor data defects are known
 
-GRXEUR contains a scale break on 15 June 2020 and is excluded from every pooled figure. The integrity
-check that would catch the same defect elsewhere was run on none of the other twelve instruments, so
-the possibility is unquantified rather than ruled out.
+Both were found by checks of the minute panel rather than by anything in the analysis code, and both
+are stated here with what they do and do not invalidate.
+
+### 10.1 The GRXEUR scale break
+
+The GRXEUR file moves from 3065 to 16429 between consecutive H4 bars on 15 June 2020, a single-bar log
+return of 1.37, and produced a 1.05R artefact before it was caught by eye. GRXEUR is excluded from
+every pooled figure in this repository. What remains open is that the same defect could exist
+undetected in another instrument: the check that would catch it is the maximum single-bar log return
+per instrument, and it has been run on GRXEUR only, and only after the artefact appeared.
+
+### 10.2 The 2023 session thinning
+
+Found by a check of the minute panel, run by the agent that holds the panel on freshly fetched vendor
+files, so the figures here are that check's work rather than the programme document's own.
+
+The hole runs from February to July 2023, deepest in April and July at about a third of each month's
+bars missing, and it is gone by August. It is not a contiguous gap: the longest 2023 gaps are ordinary
+holidays, so this is thinning inside those six months rather than a clean block. It is
+session-specific. Bars by London hour for February to July 2023 run at 0.98 to 0.99 of the 2022 and
+2024 average for hours 00 to 10, and at 0.51 to 0.63 for hours 11 to 23: Asian and European morning
+are intact, and the US session and the evening are gutted.
+
+What it invalidates: it removes trades rather than degrading them, because every cell in the book
+enters in the US session. That is why 2023 trade counts are 113 and 115 against roughly 195 to 200 in
+neighbouring years. The surviving days are not worse: daily R over the clean months of 2023 is +0.0561
+over 155 days, between 2022's -0.0693 and 2024's +0.0823. What it does not invalidate: any conclusion
+drawn from 2015 to 2022 or from 2024 to 2025, and any H4 family result that does not depend on session
+timing. What it weakens: the 2023 contribution to every session-based shape, 91 to 101, and to the
+opening-range family F6.
 
 ## 11. The two independent implementations are not in this repository
 

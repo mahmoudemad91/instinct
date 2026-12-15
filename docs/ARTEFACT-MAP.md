@@ -28,8 +28,8 @@ sha256 of the file in this repository, and it equals the hash of the original.
 The programme document was replaced on 15 December 2026 by the corrected revision produced by independent
 review, 919 lines, sha256 `75d3b124d61b56868578231aacc8ba95d4fa3d1fa407ed6a92871dc55dce2e58`. The earlier
 777-line revision, sha256 `9bcfb0f4a9ab2fecb0448b34b6b7a92faabcdec555ad36e07ce19c74fff94efb`, 69,475 bytes,
-is superseded and is no longer in the working tree; it remains recoverable from the git history at commits
-83e18e0 and 933fc66.
+is superseded and is kept in the archive at `archive/method-and-specs/PROGRAMME-COMPLETE.md`, and it remains
+recoverable from the git history at commits 83e18e0 and 933fc66.
 
 ## Files written for this repository
 

@@ -123,6 +123,17 @@ quarter of that frequency.
   1.37 log move, and produced a 1.05R artefact before it was caught by eye. GRXEUR is excluded from
   every pooled figure. The check that would have caught it (maximum single-bar log return per
   instrument) was run on none of the other twelve.
+- **A session-specific hole in 2023.** A panel check, run by the agent that holds the minute data on
+  freshly fetched vendor files rather than by this document's own work, found that bars are thinned
+  from February to July 2023, deepest in April and July at about a third of each month missing, and
+  back to normal by August. It is not a contiguous gap but thinning inside those months, and it is
+  session-specific: hours 00 to 10 run at 0.98 to 0.99 of the 2022 and 2024 average, hours 11 to 23 at
+  0.51 to 0.63. Every cell in the book enters in the US session, so the hole removes trades rather
+  than degrading them, which is why 2023 trade counts are 113 and 115 against roughly 195 to 200 in
+  neighbouring years. The surviving days are not worse: +0.0561R per day over 155 clean days, between
+  2022's -0.0693 and 2024's +0.0823. It weakens the 2023 contribution to the session shapes 91 to 101
+  and to the opening-range family F6, and it does not touch any conclusion drawn from 2015 to 2022 or
+  from 2024 to 2025.
 - **A superseded implementation.** The first opening-range family used the 00:00 London range instead
   of the declared 08:00 to 09:29 range, and produced a USDJPY cell at t 3.96. The declared rule has
   no positive cell. The earlier number is superseded and must not be quoted.
