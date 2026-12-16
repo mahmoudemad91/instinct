@@ -38,7 +38,7 @@ DeepAI's artefact for this area: a versioned `data_manifest.json` plus a validat
 
 **1.1 The vendor clock is a declared fixed offset, not a daylight-saving zone.** Satisfied by: a loader that parses every vendor stamp against one fixed offset, states it in the code and in the document, and never localises the vendor side to a daylight-saving-observing zone; plus a diff of the old loader against the new one. Fails on: any path that still calls a named zone for the vendor side. Current state: **FAIL**. This is register defect D-02, the highest-priority item in both chatbots' rebuild orders.
 
-**1.2 The vendor convention is established, not chosen.** Satisfied by: the vendor's own statement of its timestamp convention, quoted, with the fixed offset in hours derived from it. Fails on: an offset adopted because it is convenient, or inferred from behaviour. Current state: **NOT DEMONSTRATED**. Both chatbots require a fixed UTC-5 conversion; neither quotes the vendor's statement, and until one does, the conversion is a well-founded assumption rather than a fact.
+**1.2 The vendor convention is established by the files shipped, not by the vendor's statement alone.** Satisfied by: (a) the vendor's own statement of its timestamp convention, quoted; (b) an empirical test, specified in writing before the sweep runs, that distinguishes the stated convention from every plausible alternative using features internal to the shipped files; (c) the test's verdict applied to every file in the delivery, with ambiguous and insufficient-data files recorded separately and their count stated. Fails on: the vendor's statement contradicted by the files; an offset adopted because it is convenient; an offset inferred from behaviour without a pre-committed test. Current state: **SATISFIED ON (a), (b) AND (c)**, with one clause ambiguous. (a) HistData states fixed EST without daylight saving, quoted in full in VENDOR-CLOCK.md section 1. (b) The test was fixed before the sweep ran: if the statement is true, the 08:30 New York release sits at stamp 08:30 in a standard-time month and at stamp 07:30 in a daylight-time month, and nothing else does. (c) Applied to all 179 files: 139 local, 38 ambiguous, 2 insufficient data, 0 consistent with the statement, every row in clock-sweep.csv. **The ambiguity:** read literally, "fails on the vendor's statement contradicted by the files" makes contradiction itself a failure, which would fail this criterion on the very evidence that satisfies (a) to (c). The reading taken is that the clause means relying on the statement when the files contradict it. One line from Qwen settles it.
 
 **1.3 The bar grid is declared and matches the session rules.** Satisfied by: a statement of which timezone the bar boundaries are aligned to, and every session rule expressed in that same clock. Fails on: bars aligned to one clock and session rules to another. Current state: **FAIL**. The H4 panel's bins are aligned to UTC while its labels are London local, so a summer bar labelled 01:00 is 00:00 UTC. See FP8.
 
@@ -474,10 +474,20 @@ Qwen's signature covers the 53 criteria as published at commit 97107f8. The coun
 | published at commit 97107f8 | 296 | 375e36044827655623a46d90d4cc17a32258bc4ddd2038aed90f73de6e0a2d5c | The version Qwen signed. Its criteria count was reported as 53 in six areas, which is wrong by six. |
 | the 53 criteria only, sections 1 to 7 | 161 | `2f7a75b16b8e2a3c48c72908cc12709cf394b53b6500662d662144e506bc3da6` | Hash of the criteria block alone, so that a later change to the surrounding sections can be told apart from a change to a criterion. |
 
+### 14.1 Change log for the 1.2 revision
+
+This is a **criterion change, not a wording fix.** The signed 1.2 could be satisfied by the vendor's statement alone, and the vendor's statement is contradicted by every file in the delivery, so the criterion as signed would have certified a convention that is false. Both auditors said so independently and Qwen supplied the replacement, which is now in place verbatim.
+
+| | |
+|---|---|
+| block hash before this revision | `2f7a75b16b8e2a3c48c72908cc12709cf394b53b6500662d662144e506bc3da6` (161 lines, sections 1 to 7) |
+| block hash after this revision | `46d117938d13ab2fe57c24c338083b51d0fb61ca2034b5a10a6d87930b1ff9d2` (161 lines) |
+| effect on signatures | **the prior signature is invalidated.** A new signature is required from both Qwen and DeepAI against the new block hash. Nothing in this document claims either has been given. |
+
 The hash of this version is reported with the file and recorded in the repository manifest at publication. It is not written into the table above, because a file cannot contain its own hash.
 
 ---
 
 ## 15. Status
 
-Draft, not published. No computation was performed in producing it. No gate is approved, no research freeze is lifted, and no result in this programme is verified by anything written here. Nothing is outstanding. DeepAI's seventeen are inserted verbatim at 12.2, its position on the 53 is recorded at 13, and the 23 it marked NOT MINE are enumerated at 13.1. The document is complete for the owner's read.
+Draft, not published. No computation was performed in producing it. No gate is approved, no research freeze is lifted, and no result in this programme is verified by anything written here. **One thing is outstanding: a new signature from both auditors.** Criterion 1.2 was changed as a criterion, not reworded, in this revision (14.1). The block hash moved from `2f7a75b16b8e2a3c48c72908cc12709cf394b53b6500662d662144e506bc3da6` to `46d117938d13ab2fe57c24c338083b51d0fb61ca2034b5a10a6d87930b1ff9d2`, which invalidates the signature given against the old block. Nothing here claims either auditor has signed the new one. DeepAI's seventeen are inserted verbatim at 12.2, its position on the 53 is recorded at 13, and the 23 it marked NOT MINE are enumerated at 13.1. Gate A NOT APPROVED. Gate B NOT APPROVED. Gate C NOT APPROVED. Section 8 NOT CLEARED.
