@@ -1,0 +1,31 @@
+Bottom line: no particular entry or exit tweak can be inferred to create an edge from these results. A plausible different-in-kind hypothesis is volatility-conditioned post-break acceptance, paired with profit-taking on loss of continuation—but that is a testable hypothesis, not a known remedy. And no: entry and exit changes alone are not a credible basis for expecting net Sharpe 0.8 from a zero-signal base. That target calls for a demonstrably useful information source, or exceptional evidence that a new rule extracts one already present in the panel.
+
+1. Entry: trade acceptance after a break, not the break itself
+
+For an upside break, define a level from data available before the bar (for example, the prior 20-session high). Require a close beyond that level, then wait a fixed number of bars—say two 30-minute bars—and enter only if price holds above the level and the pullback does not close back inside. Reverse the rule for downside breaks. Require adequate, but not extreme, pre-break activity relative to that instrument’s time-of-day baseline.
+
+Mechanism: a level crossing alone mixes sustained repricing with transient stop runs and noise. Requiring price to remain beyond the level conditions on follow-through; rejecting a quick return inside avoids paying spread and slippage on obvious failed acceptance. This is materially different from entering on the initial level, range, or opening-range crossing. It needs reliable intraday timestamps, session boundaries, and time-of-day volume or activity data; without those, the activity filter is not well specified.
+
+This might improve gross expectancy by changing which events are traded, but it could also select moves that have already happened and worsen execution. The stated results do not establish that acceptance predicts continuation.
+
+2. Exit: exit when the reason for holding disappears
+
+Use a state-based exit, not a farther ATR target: stay in while the post-break condition remains true; exit on a close back through the broken level or on a defined failure of continuation. Keep a hard catastrophe stop for risk control. For example, after an upside-break entry, exit if a bar closes back below the broken level; otherwise trail a stop behind completed swing lows, with the rule fixed before testing.
+
+Mechanism: a fixed target can cap the rare sustained moves that might pay for many small losses, while a fixed ATR stop does not distinguish a trade whose continuation premise remains intact from one whose premise has failed. A premise-based exit attempts to cut failed moves and retain successful ones. It is not guaranteed to help: slower exits can increase giveback, costs, and exposure, and the same level may be noisy.
+
+3. Is 0.8 net Sharpe reachable by entry and exit changes alone?
+
+No—not as a responsible expectation from the evidence given. The tested rules show no net edge, and mean costs substantially exceed mean gross return per trade. Changing entry and exit rules can reveal or exploit conditional structure in the existing prices, but cannot manufacture predictive information. To plan around 0.8, first identify a source of information with independently validated predictive power—potentially additional data such as carry inputs, order flow, or other market/fundamental variables. Even then, 0.8 must be demonstrated out of sample after costs; the target is not assured.
+
+4. Do the changes differ by deadline?
+
+The signal hypothesis need not differ; the account objective does. With a six-month deadline and daily loss limits, a rule that waits for confirmation or holds for extended continuation may miss the required path, while higher turnover or tighter exits can make costs and daily drawdowns more damaging. With no deadline, trades can be allowed to unfold longer and there is less need to force a target by a date. But the longer horizon does not make a zero-expectancy strategy profitable: it only relaxes the required pace if a genuine edge exists.
+
+Do not tune separate rules to the two path targets before establishing net predictive value. Then simulate each rule under the actual account mechanics.
+
+5. First test, and abandonment criterion
+
+Test post-break acceptance first, using the close-beyond-level, two-bar hold condition above, with fixed session-aware definitions and the activity filter only if the required data are sound. Compare it against the original break entry on the same events and instruments, with realistic costs, and evaluate a locked-out-of-sample period plus a multiple-testing-aware null.
+
+Abandon it if it fails to produce positive net expectancy out of sample, or if its apparent gross improvement disappears after costs or is concentrated in a few instruments or periods. Do not rescue it by changing thresholds after seeing the result.

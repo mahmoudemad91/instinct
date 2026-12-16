@@ -1,0 +1,110 @@
+1. What the target requires
+
+There is no unique required Sharpe or bet count from the target alone. It depends on volatility, how returns are distributed, dependence between bets, and exactly how the two stages are run. But under a transparent benchmark, the requirement is severe.
+
+Assume:
+
+Each stage starts at a fixed account level and ends at +10% or −10%, whichever barrier comes first. After clearing stage one, stage two starts fresh; stage two’s −10% does not undo stage one’s result.
+Returns are approximately continuous, with constant drift and volatility; no jumps, gaps, changing exposure, or costs omitted.
+Define annualized Sharpe 
+S=μ/σS=\mu/\sigma
+S=μ/σ, with 
+μ\mu
+μ and 
+σ\sigma
+σ measured on the same return basis.
+
+For a driftless process, the chance of hitting +10% before −10% is 50%, so the chance of doing it twice is 25%. With positive drift, let 
+pp
+p be the one-stage success probability. Sequential independent stages require 
+p2=70%p^2=70\%
+p
+2
+=70%, hence 
+p=0.70=83.7%p=\sqrt{0.70}=83.7\%
+p=
+0.70
+	​
+
+=83.7%.
+
+For Brownian returns between symmetric barriers, 
+p=1/(1+e−2μa/σ2)p=1/(1+e^{-2\mu a/\sigma^2})
+p=1/(1+e
+−2μa/σ
+2
+), where 
+a=0.10a=0.10
+a=0.10. Reaching 83.7% requires 
+μa/σ2≈0.806\mu a/\sigma^2\approx0.806
+μa/σ
+2
+≈0.806, or approximately:
+
+ST≈1.27\boxed{S\sqrt{T}\approx1.27}
+S
+T
+	​
+
+≈1.27
+	​
+
+
+where 
+TT
+T is the duration of one stage in years. If both stages together use all 60 calendar days, each stage takes about 30 days, giving a required annualized Sharpe of roughly 5.0. If the 60 days are instead available for each stage, the comparable figure is about 3.6. These are idealized diffusion calculations, not forecasts; costs, jumps, pauses between stages, and drawdown rules can raise the requirement.
+
+That translates to about 0.91 Sharpe over 30 trading days per stage, or 0.64 over 60 trading days. Under the same diffusion assumptions, a 30-day stage with annualized volatility of 10%, 20%, or 40% needs annualized drift of about 50%, 100%, or 200%, respectively. The target is fundamentally about obtaining a large return quickly without hitting the loss barrier—not merely having positive expectancy.
+
+“Independent bets” is not a sufficient specification. If you mean 
+NN
+N independent, equal-risk bets with per-bet mean 
+mm
+m and standard deviation 
+ss
+s, then the Sharpe over the sequence is 
+N(m/s)\sqrt N(m/s)
+N
+	​
+
+(m/s). But converting that into a 70% two-stage barrier probability requires the bet distribution and the rule for sizing and stopping. With compounding, reset rules, correlated positions, or a fixed per-trade account-risk, the answer changes. The 1.27 figure is a useful first benchmark, not a universal trade-count answer.
+
+2. The three candidate premia
+
+No single net Sharpe range applies across markets, samples, sizing rules, and costs. The defensible conclusion is that these are documented, diversified premia with substantial uncertainty—not reliable short-horizon return engines. Published trend research reports long historical evidence across markets, while currency studies find that momentum’s profitability is sensitive to costs and implementation. Research on backtest selection also warns that trying many variants inflates apparent performance. Sources: A Century of Evidence on Trend-Following Investing, Technical Trading Rule Profitability in Currencies, Quantifying Backtest Overfitting.
+
+Candidate	Honest evidence and typical net performance	What commonly breaks it
+Diversified trend following	Long-run, multi-market evidence supports the existence of trend-like returns, but it does not mean a particular FX/index-futures implementation will earn a stable Sharpe. A cautious planning assumption is a modest net Sharpe—roughly 0.3–0.8, with wide variation and some strategies or periods below zero.	Long flat or whipsaw periods; abrupt reversals; costs and slippage during fast markets; leverage and liquidity constraints; choosing markets, lookbacks, or portfolio rules after seeing results.
+Carry	Currency carry has a long empirical record, but returns are compensation for crash and funding risks, not free yield. For a diversified, implemented portfolio, roughly 0.2–0.6 net Sharpe is a cautious planning range, not a guarantee. Evidence and realized performance depend heavily on currency selection and the sample.	Sudden funding or risk-off shocks; crowded positions; changing financing and roll costs; financing availability; exposure to a few common risk factors.
+Cross-sectional momentum	There is evidence across futures and currencies, but results depend on the universe, formation/holding period, execution, and costs. A cautious broad expectation is about 0.3–0.8 net Sharpe for a diversified implementation, with meaningful uncertainty; higher published figures should be checked for turnover and selection bias.	Turnover and spread costs; reversals and crashes; universe membership or survivorship errors; delayed or poor execution; overfitted ranking, weighting, and rebalance choices.
+
+Those ranges are planning ranges, not a claim that every peer-reviewed study finds those numbers. Sharpe estimates are particularly fragile when the sample is short, many configurations were tried, or “realistic costs” do not include market impact, financing, and adverse execution.
+
+3. Can those premia clear this target in 60 days?
+
+Not credibly on their documented, diversified-premium Sharpe levels alone. As a rough illustration, a Sharpe of 0.5 accumulates only about 
+0.530/252≈0.170.5\sqrt{30/252}\approx0.17
+0.5
+30/252
+	​
+
+≈0.17 Sharpe over 30 trading days. The idealized benchmark above calls for about 0.91 over each 30-trading-day stage—and that still ignores estimation error, tail risk, and costs. A portfolio of weakly correlated premia can improve the combined Sharpe, but it does not plausibly turn ordinary long-run Sharpe estimates into a dependable 70% two-stage pass rate in 60 days.
+
+So the honest answer is: the target is not supported by the usual evidence for trend, carry, or cross-sectional momentum. To reach it, one would need an unusually strong short-window edge, leverage, or both. Leverage scales gains and losses together; it does not create edge and makes barrier failure more likely when tails, gaps, and costs are included.
+
+4. What kind of edge could do it?
+
+Potentially, a short-horizon, conditional execution or order-flow edge: for example, predicting near-term price movement from timely trade, quote, order-book, auction, or cross-venue flow data, then executing with sufficiently low latency and all-in costs. Such an edge would need:
+
+Data aligned to the actual decision time, including point-in-time quotes/trades and venue or contract details.
+Realistic bid–ask, fees, slippage, queue position, market impact, financing, and rejected or missed fills.
+A stated holding period short enough that the signal remains predictive, tested at the actual intended frequency.
+Out-of-time and preferably paper/live execution evidence, not only a historical simulation.
+
+That describes a class of possible edges, not evidence that one is available or durable. These edges are capacity- and execution-sensitive and can vanish after costs or competition. Based on the information given, nothing credible has yet been shown to meet this target.
+
+5. The most common false 70%—and the check
+
+The most common failure is selection and leakage: trying many strategies, parameters, instruments, or start dates, then reporting the attractive result as if it were a single pre-specified test. The supplied search already illustrates the problem: its best cell is not persuasive when resampling the whole search frequently produces a better maximum.
+
+Before committing money, freeze the complete selection process and test it on a genuinely untouched, chronological holdout—or, better, a prospective paper/live period. Include the full search in the statistical correction or resampling, use realistic execution costs, and compute the actual two-stage, 60-day pass probability from pathwise simulations that preserve dependence, tails, and the evaluation’s reset and barrier rules. A conventional Sharpe or a bootstrap of only the winning cell is not that test.

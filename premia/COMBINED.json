@@ -1,0 +1,26 @@
+{
+ "corr": {
+  "trend_tsm": {
+   "trend_tsm": 1.0,
+   "trend_donchian": 0.8513,
+   "xsmom": 0.5749
+  },
+  "trend_donchian": {
+   "trend_tsm": 0.8513,
+   "trend_donchian": 1.0,
+   "xsmom": 0.6679
+  },
+  "xsmom": {
+   "trend_tsm": 0.5749,
+   "trend_donchian": 0.6679,
+   "xsmom": 1.0
+  }
+ },
+ "combined": -0.06065554886132927,
+ "combined_unnorm": -0.08582236023758391,
+ "sleeves": {
+  "trend_tsm": -0.09080440459669599,
+  "trend_donchian": -0.08436133221803897,
+  "xsmom": 0.012542492310889395
+ }
+}

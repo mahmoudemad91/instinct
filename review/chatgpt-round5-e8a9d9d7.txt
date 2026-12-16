@@ -1,0 +1,366 @@
+My answers are deliberately asymmetric: I would change the research architecture, replace one trading rule, retain the distinction between signal quality and account survival, and delete one methodological habit.
+
+The central issue is that you have accumulated substantial evidence against the tested sources of alpha. You do not yet have evidence that a different entry pattern will solve the problem.
+
+1. The research-design assumption most likely to be wrong
+
+The assumption that a trading rule must demonstrate standalone profitability before it can be considered useful.
+
+I would replace standalone rule evaluation with conditional portfolio-contribution evaluation.
+
+There is an important distinction:
+
+Standalone profitability asks whether a component makes money independently.
+
+Portfolio contribution asks whether a component improves the portfolio's net outcome when combined with existing exposures.
+
+A component with negligible standalone Sharpe can still contribute through diversification, exposure timing, or reduced portfolio drawdowns.
+
+This changes three things:
+
+The evaluation unit becomes the portfolio contribution, not the individual configuration.
+
+The relevant null becomes zero incremental net portfolio value, rather than zero standalone return.
+
+The primary metric becomes incremental net utility under the actual account constraints, including drawdown and barrier-crossing probability.
+
+This does not rescue losing strategies automatically. A component that loses after costs and adds no diversification benefit should still be rejected.
+
+But it avoids incorrectly discarding components whose value is conditional on other exposures.
+
+What I would expect to change: fewer apparently independent strategy candidates, but a more meaningful assessment of whether different return streams work together.
+
+2. The strategy rule most likely to be wrong
+My choice: holding timeframe
+
+I would change the holding timeframe rather than keep searching for better entries or exits.
+
+Why?
+
+Six intraday rule families have failed after costs.
+
+The compression-retest hypothesis failed.
+
+The trailing exit failed.
+
+Daily trend and cross-sectional momentum also failed.
+
+The evidence suggests that the tested intraday opportunities are too small relative to execution costs, while the tested daily opportunities do not generate sufficient directional persistence.
+
+That makes the tested holding horizons the most questionable structural assumption.
+
+I would change from fixed intraday or daily holding conventions to volatility-normalized, event-driven holding periods.
+
+The important distinction:
+
+Do not exit simply because a predetermined number of bars has elapsed.
+
+Do not assume a trailing stop creates an edge.
+
+Let the holding period reflect whether the original market condition that justified the position remains present.
+
+This is a hypothesis, not an established edge. I would not claim that intermediate holding periods are profitable without evidence.
+
+But it is the structural rule I would challenge first among your five choices.
+
+3. Is fixed-fraction position sizing itself the error?
+
+Yes, for this particular evaluation objective, I think fixed-fraction sizing is the wrong default.
+
+There is a distinction between maximizing expected trading returns and maximizing the probability of passing a barrier-based evaluation.
+
+Your account has:
+
+A static 10% floor.
+
+An 8% target followed by a 5% target.
+
+A 3% daily loss limit.
+
+No time limit.
+
+A 1% self-imposed per-trade risk cap.
+
+Those constraints make the distance to the failure boundary more important than the nominal percentage of account equity being risked.
+
+I would replace fixed-fraction sizing with drawdown-buffer-based risk budgeting.
+
+For example, define:
+
+𝐵
+𝑡
+=
+𝐸
+𝑡
+−
+𝐹
+B
+t
+	​
+
+=E
+t
+	​
+
+−F
+
+Where:
+
+𝐸
+𝑡
+E
+t
+	​
+
+ = current equity.
+
+𝐹
+F = static account floor.
+
+𝐵
+𝑡
+B
+t
+	​
+
+ = remaining drawdown buffer.
+
+Then define allowable risk as:
+
+𝑅
+𝑡
+=
+min
+⁡
+(
+𝑅
+max
+⁡
+,
+𝑘
+𝐵
+𝑡
+,
+𝐷
+𝑡
+)
+R
+t
+	​
+
+=min(R
+max
+	​
+
+,kB
+t
+	​
+
+,D
+t
+	​
+
+)
+
+Where:
+
+𝑅
+max
+⁡
+R
+max
+	​
+
+ is the maximum permitted risk per trade.
+
+𝑘
+k is a conservative buffer-risk coefficient.
+
+𝐷
+𝑡
+D
+t
+	​
+
+ is the remaining daily loss budget allocated to the next trade.
+
+This makes risk responsive to the actual distance from failure.
+
+However, there is an important qualification.
+
+Your simulation says reducing risk improves eventual pass probability when the underlying strategy has genuine positive expectancy and there is no time limit.
+
+That means the optimal risk fraction for eventual passage may simply be much smaller than 1%.
+
+A dynamic rule is not automatically superior to a sufficiently conservative fixed fraction. You should distinguish between improving the probability of passage and merely reducing the time spent exposed to failure.
+
+I would retain the 1% figure as a hard ceiling, not a target.
+
+4. The rule I would delete outright
+Delete: configuration-count-based research
+
+I would delete the practice of treating a large number of tested configurations as evidence of research progress.
+
+3,240 configurations can create an enormous amount of analytical activity without creating a single independent source of predictive information.
+
+The problem is not simply multiple testing. You have already applied corrected significance testing.
+
+The deeper problem is that parameter variations, entry variations, and exit variations can all be different expressions of the same underlying hypothesis.
+
+I would delete the rule:
+
+If we have not exhausted enough configurations, we have not exhausted the research idea.
+
+Replace it with:
+
+Every research experiment must test a distinct economic hypothesis.
+
+A new experiment should have a stated reason why the market would behave differently, not merely a different parameter value.
+
+That is a methodological change, not another screening exercise.
+
+5. What I would act on first
+
+I would act on position sizing, not because it creates alpha, but because it is the one area where your existing simulation already demonstrates a measurable relationship with the actual objective.
+
+I would run one controlled, preregistered experiment within a week.
+
+The experiment
+
+Keep everything else constant:
+
+Identical trade sequence.
+
+Identical entry and exit decisions.
+
+Identical transaction costs.
+
+Identical account starting conditions.
+
+Identical static floor and profit targets.
+
+Compare three risk policies:
+
+Policy
+
+	
+
+Risk per trade
+
+
+
+
+A
+
+	
+
+1.00% fixed
+
+
+
+
+B
+
+	
+
+0.50% fixed
+
+
+
+
+C
+
+	
+
+Buffer-based, capped at 1%
+
+For C, use the drawdown-buffer formula above, with its coefficient fixed before the experiment.
+
+Run the same simulated trade paths through all three policies.
+
+What would convince me?
+
+I would look for:
+
+Higher eventual pass probability.
+
+Lower probability of breaching the static floor.
+
+Compliance with the 3% daily loss constraint.
+
+Median passage time that remains operationally acceptable.
+
+The most important comparison is eventual passage probability, not average return.
+
+If B outperforms A and C does not outperform B, I would conclude that simpler, smaller fixed risk is preferable to the additional complexity of dynamic sizing.
+
+If C materially outperforms both, I would retain buffer-based sizing.
+
+If none of them produces acceptable passage probability, sizing is not the solution.
+
+My final decisions
+
+Question
+
+	
+
+Decision
+
+
+
+
+Research-design assumption
+
+	
+
+Standalone profitability is required for usefulness
+
+
+
+
+Strategy rule
+
+	
+
+Holding timeframe
+
+
+
+
+Sizing rule
+
+	
+
+Replace fixed target risk with drawdown-buffer-based risk budgeting
+
+
+
+
+Delete outright
+
+	
+
+Configuration-count-based research
+
+
+
+
+First action
+
+	
+
+Controlled sizing experiment
+
+One final distinction matters enormously.
+
+Your results establish that the tested strategy families have not demonstrated an exploitable net edge. They do not establish that the account objective is impossible, nor that sizing can manufacture an edge.
+
+I would separate the research problem into two independent questions:
+
+Does the portfolio possess positive net expectancy after costs?
+
+Given positive expectancy, what risk policy maximizes the probability of satisfying the account barriers?
+
+Do not let a successful answer to the second question conceal a failed answer to the first.
+
+I'm not a financial advisor; this is a quantitative research-design assessment, not a recommendation to risk capital.

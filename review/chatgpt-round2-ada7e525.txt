@@ -1,0 +1,1382 @@
+The new results materially strengthen the diagnosis of the sweep, but they do not strengthen the case for the selected cell as much as its individual statistics might suggest.
+
+My overall reading is:
+
+The sweep has demonstrated that it can find positive-looking cells. It has not demonstrated that it can reliably distinguish a genuinely profitable cell from the maximum of a large collection of noisy cells.
+
+The observed maximum of 3.617 is entirely compatible with the noise benchmarks you have calculated.
+
+The negative family locations are now an important finding in their own right. They suggest a problem broader than the cost of the winning cell.
+
+I would not spend the held-out sample yet. There are two things to establish first: dependence-adjusted significance and the decomposition of gross performance versus costs.
+
+I'll address each question.
+
+1. The missing experiment: demonstrate detection power
+
+I would run a prospective power experiment using the actual sweep design, not a generic power calculation.
+
+The distinction matters. A conventional power calculation asks whether a particular test can detect a particular effect. Your actual experiment asks whether a search over thousands of configurations can identify an injected effect without confusing it with the best random result.
+
+Those are different questions.
+
+The simulation design
+
+Use the actual 3,060-configuration search space, with the same configuration structure, trade counts, gross returns, costs, and temporal dependence as the original experiment.
+
+I would run at least 20,000 simulations per scenario, preferably 50,000 for the null and scenarios near the decision boundary.
+
+The scenario set should include:
+
+Scenario
+
+	
+
+Injected effect
+
+	
+
+Purpose
+
+
+
+
+A. Pure null
+
+	
+
+0 R/trade
+
+	
+
+False-positive calibration
+
+
+
+
+B. Weak signal
+
+	
+
++0.025 R/trade
+
+	
+
+Detectability of small edges
+
+
+
+
+C. Modest signal
+
+	
+
++0.050 R/trade
+
+	
+
+Detectability of modest edges
+
+
+
+
+D. Intermediate signal
+
+	
+
++0.075 R/trade
+
+	
+
+Power curve
+
+
+
+
+E. Stronger signal
+
+	
+
++0.100 R/trade
+
+	
+
+Power curve
+
+
+
+
+F. Large signal
+
+	
+
++0.150 R/trade
+
+	
+
+Establish high-power region
+
+
+
+
+G. Sparse signal
+
+	
+
+One planted configuration
+
+	
+
+Ability to find one genuine winner
+
+
+
+
+H. Family signal
+
+	
+
+Same effect across a family
+
+	
+
+Ability to distinguish broad effects from isolated winners
+
+I would also include two important negative controls:
+
+Positive gross edge, but costs larger than gross edge.
+
+Negative gross edge, with costs added on top.
+
+These test whether the procedure can distinguish economic failure from implementation costs.
+
+How to inject the effects
+
+Do not generate independent artificial returns and then run a simplified statistical test.
+
+Start with the observed return structure, preserving the empirical distribution and temporal dependence. Add the specified effect to the gross return of the planted configuration, leaving costs unchanged.
+
+For the sparse-signal experiment, randomly choose one of the 3,060 configurations to receive the injection.
+
+Repeat the entire selection process, including all configuration comparisons.
+
+This is important: you must not simply test the planted cell after injection. That would remove the selection problem you are trying to measure.
+
+The decision rule
+
+I would define the primary criterion before running the experiment:
+
+Adequate power criterion
+
+A design is adequately powered for an effect size if:
+
+The probability of identifying the planted configuration is at least 80%.
+
+The family-wise false-positive rate under the pure-null scenario is no greater than 5%.
+
+The result holds under the dependence-preserving simulation, not just independent draws.
+
+The estimated power is reasonably precise.
+
+For the last point, 20,000 simulations give a Monte Carlo standard error of approximately 0.28 percentage points when estimated power is 80%.
+
+I would also require the procedure to distinguish the positive-gross/negative-net scenario from the negative-gross scenario.
+
+That is not merely a statistical nicety. It determines what you should investigate next.
+
+The deliverable should be a power curve, not a single power number.
+
+Illustrative power curve to be measured
+
+Schematic only, not results from the proposed simulations. The 80% crossing is the quantity to estimate.
+
+Expand chart
+	Detection probability
+0.00	5%
+0.025	12%
+0.05	25%
+0.075	43%
+0.10	61%
+0.15	84%
+0.20	94%
+
+The plotted values are illustrative, not calculated results.
+
+One particularly important distinction: the simulation should report both:
+
+Probability of detecting a real planted effect.
+
+Probability that the selected winner is actually the planted configuration.
+
+The second is harder. A search can have reasonable power to detect that something is present while still selecting the wrong configuration.
+
+2. Smallest detectable per-trade edge
+
+We can calculate an approximate answer from the numbers you supplied.
+
+There are:
+
+493 trades.
+
+3,060 configurations.
+
+A target power of 80%.
+
+A family-wise significance level of 5%.
+
+An observed best-cell statistic of 3.617.
+
+I'll use a one-sided test because the search is looking for positive performance.
+
+Step 1: Correct for the search
+
+Using a conservative Bonferroni correction:
+
+𝛼
+cell
+=
+0.05
+3060
+α
+cell
+	​
+
+=
+3060
+0.05
+	​
+
+
+This gives a critical normal statistic of approximately:
+
+𝑧
+critical
+=
+4.14
+z
+critical
+	​
+
+=4.14
+Step 2: Add the power requirement
+
+For 80% power:
+
+𝑧
+power
+=
+0.842
+z
+power
+	​
+
+=0.842
+
+Therefore the required noncentrality parameter is:
+
+𝛿
+=
+4.14
++
+0.842
+=
+4.982
+δ=4.14+0.842=4.982
+Step 3: Estimate the per-trade standard deviation
+
+Your best cell has:
+
+𝑅
+ˉ
+=
+0.127620
+R
+ˉ
+=0.127620
+
+and:
+
+𝑡
+=
+3.617
+t=3.617
+
+Assuming that 3.617 is its ordinary one-sample t-statistic:
+
+𝑠
+=
+0.127620
+493
+3.617
+s=
+3.617
+0.127620
+493
+	​
+
+	​
+
+𝑠
+≈
+0.783
+s≈0.783
+Step 4: Calculate the detectable edge
+
+The standard error under independence is:
+
+𝑆
+𝐸
+=
+0.783
+493
+SE=
+493
+	​
+
+0.783
+	​
+
+𝑆
+𝐸
+≈
+0.0353
+SE≈0.0353
+
+The minimum detectable mean is therefore:
+
+𝑀
+𝐷
+𝐸
+=
+4.982
+(
+0.0353
+)
+MDE=4.982(0.0353)
+
+Approximate 80%-power minimum detectable edge
+
++0.176 R/trade
+
+Assuming independent trades, one-sided 5% family-wise error, 3,060 configurations and the estimated trade-level standard deviation.
+
+This is a substantial edge.
+
+Your observed edge is:
+
+0.127620
+𝑅
+0.127620R
+
+It is smaller than this approximate detection threshold.
+
+That does not prove the observed edge is false. It says that, under these assumptions, the search is not sufficiently powered to reliably identify an edge of that magnitude while controlling the search-wide false-positive rate.
+
+How it scales with trade count
+
+The relationship is:
+
+𝑀
+𝐷
+𝐸
+(
+𝑛
+)
+=
+𝜎
+(
+4.982
+)
+𝑛
+MDE(n)=
+n
+	​
+
+σ(4.982)
+	​
+
+
+For the same volatility and number of configurations:
+
+𝑀
+𝐷
+𝐸
+∝
+1
+𝑛
+MDE∝
+n
+	​
+
+1
+	​
+
+
+Consequently:
+
+Trades
+
+	
+
+Approximate detectable edge
+
+
+
+
+493
+
+	
+
+0.176 R
+
+
+
+
+986
+
+	
+
+0.124 R
+
+
+
+
+1,972
+
+	
+
+0.088 R
+
+
+
+
+3,944
+
+	
+
+0.062 R
+
+
+
+
+7,888
+
+	
+
+0.044 R
+
+These are independent-trade calculations, not dependence-adjusted results.
+
+One important qualification: Bonferroni is conservative when configurations are correlated. A dependence-aware simulation of the actual search could give a lower critical threshold. Conversely, temporal dependence could increase the standard error. The final power experiment must account for both.
+
+3. Dependence: replacing the ordinary one-sample t-statistic
+
+This is probably the most important outstanding statistical issue.
+
+You have 493 trades across 488 distinct entry days, over sixteen years.
+
+That sounds like a large number of observations, but it is not necessarily 493 independent observations.
+
+Trades may share:
+
+Market regimes.
+
+Volatility conditions.
+
+Common underlying price movements.
+
+Overlapping holding periods.
+
+Common entry signals.
+
+Time-dependent execution conditions.
+
+The fact that there are 488 distinct entry days does not eliminate any of these problems.
+
+What estimator should replace the ordinary t-statistic?
+
+My preferred primary approach would be a HAC-adjusted mean estimator (Newey-West or an appropriate equivalent), supplemented by a dependence-preserving block bootstrap.
+
+There are two related but distinct tasks.
+
+A. Estimate uncertainty in the mean
+
+Aggregate observations by entry date, retaining the trade-level information, and estimate the mean's variance using a heteroskedasticity-and-autocorrelation-consistent estimator.
+
+The general form is:
+
+Var
+⁡
+^
+(
+𝑅
+ˉ
+)
+=
+1
+𝑛
+[
+𝛾
+^
+0
++
+2
+∑
+𝑘
+=
+1
+𝐿
+𝑤
+𝑘
+𝛾
+^
+𝑘
+]
+Var
+(
+R
+ˉ
+)=
+n
+1
+	​
+
+[
+γ
+^
+	​
+
+0
+	​
+
++2
+k=1
+∑
+L
+	​
+
+w
+k
+	​
+
+γ
+^
+	​
+
+k
+	​
+
+]
+
+where:
+
+𝛾
+^
+0
+γ
+^
+	​
+
+0
+	​
+
+ is the variance component.
+
+𝛾
+^
+𝑘
+γ
+^
+	​
+
+k
+	​
+
+ are autocovariances.
+
+𝑤
+𝑘
+w
+k
+	​
+
+ are kernel weights.
+
+𝐿
+L is the bandwidth.
+
+This accounts for serial dependence rather than treating each trade as an independent observation.
+
+With irregular entry dates and multiple trades on a date, the aggregation and weighting convention needs to match the estimand. I would not blindly apply Newey-West to an arbitrary ordered list of individual trades.
+
+B. Validate with a block bootstrap
+
+Yes, a block bootstrap ordered by entry time is the right general idea.
+
+However, I would use calendar-time or trading-session blocks, not arbitrarily sized blocks of individual trades.
+
+Why?
+
+Because the thing you need to preserve is the local temporal structure, including clusters of trades and overlapping exposure.
+
+What block length?
+
+I would not choose a fixed block length from the information supplied.
+
+You haven't given the holding-period distribution or the empirical autocorrelation structure. Those determine the relevant dependence horizon.
+
+My procedure would be:
+
+Examine autocorrelation in the date-level returns.
+
+Examine the distribution of trade holding periods.
+
+Estimate a data-driven block length.
+
+Run sensitivity tests at approximately half, one, two and four times that length.
+
+Use moving-block or stationary-block resampling.
+
+Re-run the full configuration selection inside each bootstrap replication.
+
+That final step is essential.
+
+Bootstrapping only the winning cell estimates uncertainty conditional on having selected it. It does not correct the winner's curse.
+
+How far will 3.617 fall?
+
+There is no defensible way to calculate the actual reduction from the supplied summary statistics alone.
+
+The adjustment depends on the serial covariance structure.
+
+For illustration, suppose dependence increases the variance by a factor 
+𝐷
+D. Then:
+
+𝑡
+adjusted
+≈
+3.617
+𝐷
+t
+adjusted
+	​
+
+≈
+D
+	​
+
+3.617
+	​
+
+
+Variance inflation
+
+	
+
+Adjusted statistic
+
+
+
+
+1.00
+
+	
+
+3.62
+
+
+
+
+1.25
+
+	
+
+3.23
+
+
+
+
+1.50
+
+	
+
+2.95
+
+
+
+
+2.00
+
+	
+
+2.56
+
+
+
+
+3.00
+
+	
+
+2.09
+
+
+
+
+4.00
+
+	
+
+1.81
+
+Illustrative sensitivity analysis, not estimates of your actual dependence.
+
+My expectation is that 3.617 will fall, but I would not pretend to know whether it falls to 3.2, 2.5 or lower.
+
+There is another complication: even if the dependence-adjusted statistic remains reasonably large, the search correction still applies.
+
+The relevant question is not whether the winning cell has a statistically significant adjusted mean in isolation.
+
+It is whether it remains exceptional after accounting for both dependence and the 3,060-way search.
+
+4. Every family has a negative location. Does that change the cost question?
+
+Yes. Significantly.
+
+I think this is now one of the most informative findings in the entire experiment.
+
+Your five family means are:
+
+Family
+
+	
+
+Mean t-location
+
+
+
+
+F1
+
+	
+
+-0.275
+
+
+
+
+F2
+
+	
+
+-1.552
+
+
+
+
+F3
+
+	
+
+-0.375
+
+
+
+
+F4
+
+	
+
+-0.928
+
+
+
+
+F5
+
+	
+
+-0.760
+
+All five are negative.
+
+The first thing I would emphasize is that these are family-level locations, not necessarily the average gross and cost contributions. We need to avoid attributing their negative values to costs without decomposing them.
+
+You now have separately measured gross and cost for every cell.
+
+That gives you the necessary data.
+
+The decomposition
+
+For every cell:
+
+𝑁
+𝑒
+𝑡
+𝑖
+=
+𝐺
+𝑟
+𝑜
+𝑠
+𝑠
+𝑖
+−
+𝐶
+𝑜
+𝑠
+𝑡
+𝑖
+Net
+i
+	​
+
+=Gross
+i
+	​
+
+−Cost
+i
+	​
+
+
+Taking family averages:
+
+𝑁
+𝑒
+𝑡
+‾
+𝑓
+=
+𝐺
+𝑟
+𝑜
+𝑠
+𝑠
+‾
+𝑓
+−
+𝐶
+𝑜
+𝑠
+𝑡
+‾
+𝑓
+Net
+f
+	​
+
+=
+Gross
+f
+	​
+
+−
+Cost
+f
+	​
+
+
+This is the experiment I would run next.
+
+Calculate the following for each family:
+
+Quantity
+
+	
+
+What it tells you
+
+
+
+
+Mean gross
+
+	
+
+Whether the underlying signal is positive
+
+
+
+
+Mean cost
+
+	
+
+How much performance implementation consumes
+
+
+
+
+Mean net
+
+	
+
+Whether the strategy has positive economics
+
+
+
+
+Median gross
+
+	
+
+Whether the gross distribution is dominated by outliers
+
+
+
+
+Median cost
+
+	
+
+Whether costs are systematically substantial
+
+
+
+
+Gross-positive cell fraction
+
+	
+
+How often the underlying signal points in the right direction
+
+
+
+
+Gross-minus-cost distribution
+
+	
+
+Whether negative net performance is widespread
+
+Then examine the joint distribution of gross and cost, not merely their separate averages.
+
+Three possible diagnoses
+Case A
+
+Positive gross, excessive costs
+
+𝐺
+𝑟
+𝑜
+𝑠
+𝑠
+>
+0
+,
+𝐶
+𝑜
+𝑠
+𝑡
+>
+𝐺
+𝑟
+𝑜
+𝑠
+𝑠
+Gross>0,Cost>Gross
+
+This is primarily an implementation or execution problem. There may be something economically interesting underneath, but it has not survived costs.
+
+Case B
+
+Negative gross, additional costs
+
+𝐺
+𝑟
+𝑜
+𝑠
+𝑠
+<
+0
+,
+𝐶
+𝑜
+𝑠
+𝑡
+>
+0
+Gross<0,Cost>0
+
+This is much more concerning. The underlying signal is already economically negative before implementation.
+
+Case C
+
+Positive gross on average, but a highly dispersed distribution
+
+A small number of cells may carry the gross performance while most cells are negative or close to zero.
+
+This could indicate genuine heterogeneity, overfitting, or an isolated effect. It requires further investigation.
+
+What can you establish from the existing data?
+
+You do not need another trading experiment to perform this decomposition.
+
+You already have gross and cost for all 2,700 cells.
+
+Calculate:
+
+𝐺
+𝑟
+𝑜
+𝑠
+𝑠
+‾
+𝑓
+Gross
+f
+	​
+
+𝐶
+𝑜
+𝑠
+𝑡
+‾
+𝑓
+Cost
+f
+	​
+
+𝐺
+𝑟
+𝑜
+𝑠
+𝑠
+‾
+𝑓
+−
+𝐶
+𝑜
+𝑠
+𝑡
+‾
+𝑓
+Gross
+f
+	​
+
+−
+Cost
+f
+	​
+
+
+for each family, using the same cell weighting as your reported family locations.
+
+Then repeat the analysis with trade-weighted aggregation, where appropriate.
+
+I would also calculate the covariance:
+
+𝐶
+𝑜
+𝑣
+(
+𝐺
+𝑟
+𝑜
+𝑠
+𝑠
+,
+𝐶
+𝑜
+𝑠
+𝑡
+)
+Cov(Gross,Cost)
+
+This matters because costs may be systematically larger precisely in the configurations where gross performance is weakest.
+
+For example, if poor gross performance and high costs occur together, the underlying problem may be structural rather than simply a uniformly excessive cost assumption.
+
+Does the winning cell change this interpretation?
+
+Its decomposition is encouraging but limited.
+
+𝐺
+𝑟
+𝑜
+𝑠
+𝑠
+=
+0.140892
+𝑅
+Gross=0.140892R
+𝐶
+𝑜
+𝑠
+𝑡
+=
+0.013272
+𝑅
+Cost=0.013272R
+𝑁
+𝑒
+𝑡
+=
+0.127620
+𝑅
+Net=0.127620R
+
+Costs consume approximately 9.4% of gross.
+
+That is useful evidence against the claim that the winning cell's apparent edge is simply an accounting artefact.
+
+But it does not establish that the gross edge is genuine.
+
+There is a distinction between:
+
+Costs not explaining away the winner.
+
+The winner being statistically distinguishable from the search maximum.
+
+You have evidence for the first, not yet the second.
+
+And the five negative family locations make the gross/cost decomposition more urgent, not less.
+
+5. Should you spend the held-out sample on the winning cell?
+
+My answer is not yet.
+
+I would preserve it.
+
+This is not because the cell is uninteresting. It is because the evidence currently available does not justify spending a resource that can only be used once.
+
+Consider the combined evidence.
+
+Evidence
+
+	
+
+Interpretation
+
+
+
+
+493 trades
+
+	
+
+Meaningful sample, but limited
+
+
+
+
+488 entry days
+
+	
+
+Better temporal coverage than a small cluster of entries, but not independence
+
+
+
+
+Sixteen years
+
+	
+
+Useful historical breadth
+
+
+
+
+Gross exceeds costs
+
+	
+
+Encouraging economic decomposition
+
+
+
+
+Net +0.127620 R
+
+	
+
+Positive observed performance
+
+
+
+
+t = 3.617
+
+	
+
+Interesting before selection and dependence adjustments
+
+
+
+
+Pooled expected maximum = 3.871
+
+	
+
+Observed maximum is not exceptional under the fitted pooled benchmark
+
+
+
+
+Pure-noise expected maximum = 3.517
+
+	
+
+Observed maximum is compatible with independent noise
+
+
+
+
+One-third probability of reaching 3.617 under pure noise
+
+	
+
+Weak evidence against the null
+
+
+
+
+All five family locations negative
+
+	
+
+Broad evidence against the overall design
+
+The most important comparison is:
+
+𝐸
+[
+max
+⁡
+]
+=
+3.871
+E[max]=3.871
+
+versus:
+
+𝑡
+observed
+=
+3.617
+t
+observed
+	​
+
+=3.617
+
+The observed winner is actually below the expected maximum under your pooled fitted-distribution simulation.
+
+That is not evidence of an exceptional discovery.
+
+It does not prove that the cell is noise. But it makes spending the holdout difficult to justify.
+
+What would have to be true before spending it?
+
+I would require four conditions.
+
+1. The dependence-adjusted result must survive.
+
+Calculate the winning cell's HAC-adjusted statistic and block-bootstrap confidence interval.
+
+It should retain a meaningful positive effect, not merely a positive point estimate.
+
+2. The search-adjusted result must survive.
+
+Repeat the entire 3,060-configuration selection process under the dependence-preserving null.
+
+The winning cell must be unusual relative to that distribution.
+
+I would not accept an unadjusted p-value as sufficient.
+
+3. The gross/cost decomposition must be understood.
+
+Establish whether the negative family locations arise from negative gross performance or costs exceeding positive gross performance.
+
+Otherwise, you risk spending the holdout to investigate the wrong problem.
+
+4. The holdout test must be completely frozen.
+
+Before opening the held-out data, specify:
+
+Exact configuration.
+
+Exact return definition.
+
+Exact cost treatment.
+
+Exact trade inclusion rules.
+
+Exact statistical test.
+
+One-sided significance threshold.
+
+Minimum economically meaningful net edge.
+
+Treatment of missing or exceptional observations.
+
+No further optimization after seeing the result.
+
+The holdout must be a confirmation experiment, not another search.
+
+What would I actually test?
+
+If the preceding conditions were met, I would test the single frozen configuration against a predeclared positive net-return hypothesis.
+
+The primary endpoint should be net return per trade, with uncertainty estimated using the dependence-aware procedure.
+
+Gross return and costs should be secondary diagnostic endpoints.
+
+I would also determine the holdout's expected number of trades before opening it. A holdout with too few effective independent observations can be wasted even if it is genuinely untouched.
+
+There is no reason to spend it merely because it exists.
+
+Final assessment
+
+I would separate your conclusions into three levels.
+
+What you have established:
+
+Gross and cost accounting is internally reconciled.
+
+The best cell is not simply positive because costs were omitted.
+
+The search consistently produces positive-looking winners.
+
+The five family locations are negative.
+
+The observed maximum is compatible with the simulated noise benchmarks.
+
+What you have not established:
+
+That the best cell has a genuine positive underlying edge.
+
+That its t-statistic survives temporal dependence.
+
+That the search had adequate power to detect economically meaningful effects.
+
+That negative family performance is caused primarily by costs rather than negative gross performance.
+
+What I would do next, in order:
+
+Decompose gross and cost across all 2,700 cells, family by family.
+
+Calculate dependence-adjusted uncertainty for the winning cell and the family means.
+
+Repeat the maximum-statistic simulation with temporal dependence preserved.
+
+Run the injection experiment and establish the actual power curve.
+
+Reassess whether the winning cell merits the one-time holdout.
+
+There is one particularly important point about the interpretation of the results.
+
+You should not confuse an experiment that has failed to demonstrate a profitable configuration with an experiment that has demonstrated there are no profitable configurations.
+
+Your current results establish neither.
+
+They do, however, establish that the present search procedure produces winners that are not obviously distinguishable from noise, against a background of consistently negative family performance.
+
+My decision: preserve the holdout. The next expenditure should be on resolving the evidence already contained in the 2,700 cells, not on consuming the only independent confirmation sample.
+
+The holdout becomes valuable precisely when you have stopped changing your mind about what it is supposed to confirm.
+

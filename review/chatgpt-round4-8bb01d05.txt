@@ -1,0 +1,549 @@
+The direct answer
+
+Your results point to a fairly specific conclusion: the problem is not primarily where you put the stop or how you define a breakout. It is that the tested entries have not identified a condition under which future price movement becomes predictably directional.
+
+That distinction matters.
+
+You have tested different ways of expressing a price-level hypothesis. You have not necessarily tested whether the market is entering a state in which directional continuation becomes more likely.
+
+I would change the hypothesis, not add another indicator or another parameter sweep.
+
+I'm not a financial advisor. The following is a quantitative research proposal, not a claim that these changes have demonstrated profitability.
+
+1. Entry: trade volatility contraction followed by confirmed directional expansion
+
+My first candidate would be a compression → expansion → retest entry, conditional on higher-timeframe directional alignment.
+
+This is materially different from buying a level break.
+
+The precise condition
+
+Use the existing 30-minute and 4-hour data, with daily bars constructed from the same underlying data where appropriate.
+
+Require all four conditions:
+
+1. Volatility compression: The instrument's 20-session realized volatility is below its 20th historical percentile, calculated using information available at the time.
+
+2. Directional alignment: The daily closing price is above its 50-day moving average, and that moving average has a positive 20-day slope. Reverse the conditions for shorts.
+
+3. Expansion: A completed 30-minute candle closes above the previous 20-bar high. Its true range must exceed 1.5 times the median true range of the preceding 20 bars.
+
+4. Successful retest: Within the next six 30-minute bars, price revisits the breakout level but closes back above it. Enter on the subsequent bar, not on the original breakout.
+
+Reverse the conditions for short trades.
+
+The thresholds above are a concrete initial specification, not empirically established optimal values.
+
+Why this might work
+
+The economic hypothesis is that volatility compression and directional positioning create conditions for an imbalance between buyers and sellers to persist.
+
+The original breakout strategies ask:
+
+Has price crossed a level?
+
+This strategy asks:
+
+Has price transitioned from compression into directional expansion, and has the market demonstrated that the former resistance level is now attracting buyers?
+
+Those are different questions.
+
+The retest is particularly important.
+
+An initial breakout can be caused by:
+
+Temporary liquidity depletion.
+
+Stop activation.
+
+A short-lived order imbalance.
+
+A move that attracts breakout traders but lacks subsequent demand.
+
+A successful retest provides additional evidence that the level is being accepted rather than immediately rejected.
+
+The higher-timeframe condition attempts to distinguish a directional expansion within an established trend from an expansion against the prevailing market state.
+
+What data does it need?
+
+Data
+
+	
+
+Purpose
+
+
+
+
+30-minute OHLC
+
+	
+
+Breakout and retest
+
+
+
+
+4-hour OHLC
+
+	
+
+Intermediate directional context
+
+
+
+
+Daily OHLC
+
+	
+
+Trend and volatility regime
+
+
+
+
+Volume, if available
+
+	
+
+Confirmation of participation
+
+Importantly, this does not require a new external data provider.
+
+It can be constructed from the price panel you already have, assuming the required bar history and timestamps are available.
+
+However, volume confirmation should be treated as a separate hypothesis, not silently added to the first test.
+
+Why I prefer this over another breakout variant: it conditions the trade on the market's state before the breakout and its behaviour after the breakout. Your previous families primarily classified the breakout event itself.
+
+That is the difference in kind.
+
+2. Exit: remove the fixed profit target and use a trend-continuation exit
+
+I would replace the ATR-multiple target with a volatility-scaled trailing exit governed by directional state deterioration.
+
+The mechanism is to stop truncating the right tail of profitable trades.
+
+Your existing structure has three elements:
+
+ATR stop.
+
+ATR profit target.
+
+Time stop.
+
+The problem with a fixed profit target is that it imposes an artificial ceiling on the payoff from a trade.
+
+If the underlying market exhibits occasional persistent directional movement, the fixed target systematically removes the opportunity to capture it.
+
+The proposed exit
+
+For a long position:
+
+Enter with the existing initial protective stop.
+
+Do not place a fixed profit target.
+
+Once the trade reaches +1R, activate a trailing stop.
+
+Set the trailing stop using a 3 ATR Chandelier-style distance from the highest high since entry.
+
+Exit when a completed 4-hour candle closes below the trailing stop.
+
+Retain a maximum holding period as an operational safeguard, rather than as the primary exit mechanism.
+
+Reverse for shorts.
+
+The 3 ATR distance is a starting specification, not an optimized result.
+
+How the exit changes the payoff
+
+FIXED TARGET
+
+Capped
+
+A trade reaching its target exits, even if the trend continues substantially further.
+
+TRAILING EXIT
+
+Open-ended
+
+A trade remains open while directional persistence survives.
+
+Illustrative payoff shapes, not observed results.
+
+Chart
+
+Illustrative distribution of winning trade returns, not backtest data.
+
+Expand chart
+	Fixed target	Trailing exit
+Ordinary winner	2	2
+Large winner	2	5
+Exceptional winner	2	9
+Why might this work?
+
+There is a particular market behaviour that matters here: serial dependence in directional returns.
+
+If positive returns tend to cluster after a successful directional entry, the distribution of future returns is not independent from one bar to the next.
+
+A fixed target discards that potential persistence.
+
+A trailing exit attempts to retain it.
+
+But there is an important mathematical qualification:
+
+An exit cannot manufacture positive expected returns from a genuinely fair, conditionally unpredictable price process.
+
+If there is no directional persistence, a trailing exit may simply increase holding time, exposure and transaction costs.
+
+The exit is therefore conditional on the entry identifying a state in which continuation is more likely.
+
+This is why I would test the entry and exit together eventually, but initially measure their individual contributions separately.
+
+3. Is net Sharpe 0.8 reachable through entry and exit changes alone?
+
+My answer is no: I would not consider 0.8 a credible development target starting from your current zero-signal base without introducing a genuinely new source of information.
+
+There is a mathematical distinction between what is possible and what is a reasonable research expectation.
+
+An entry filter can improve conditional expectancy.
+
+An exit can improve the distribution of realized returns.
+
+Neither automatically creates information about future prices.
+
+Your existing evidence is particularly important:
+
+Median gross expectancy across the intraday configurations is zero.
+
+Mean gross expectancy is only 0.0030R.
+
+Mean cost is 0.0253R.
+
+The strongest observed configuration fails the multiple-testing challenge.
+
+Daily time-series momentum is negative after costs.
+
+Cross-sectional momentum is effectively zero.
+
+Combining the two does not rescue the result.
+
+This is not a situation in which a reasonably successful strategy merely needs a better stop.
+
+Your existing gross edge is insufficient to pay the transaction-cost burden.
+
+What would change my assessment?
+
+A new information source that identifies conditional future returns.
+
+Examples:
+
+Information source
+
+	
+
+What it potentially identifies
+
+
+
+
+Futures positioning
+
+	
+
+Crowded positioning and potential unwinds
+
+
+
+
+Funding and basis
+
+	
+
+Differences between spot and derivatives demand
+
+
+
+
+Open interest
+
+	
+
+Participation and changes in positioning
+
+
+
+
+Order-book imbalance
+
+	
+
+Actual buying/selling pressure
+
+
+
+
+Economic surprise data
+
+	
+
+Changes in expectations relative to consensus
+
+
+
+
+Cross-asset relationships
+
+	
+
+Information transmitted between related markets
+
+These are not guaranteed profitable signals.
+
+The point is that they introduce information not contained in the price-level classifications you have already exhausted.
+
+There is one qualification: the proposed compression/retest entry and trailing exit could discover genuine price-path information that the existing strategies did not capture. If so, they could produce an edge without external data.
+
+But I would treat that as a hypothesis to establish, not as a reasonable basis for projecting a 0.8 Sharpe.
+
+My working assumption would be that 0.8 requires a new predictive information source, not better trade management.
+
+4. Do the six-month and no-deadline cases require different entries and exits?
+
+The signal-generation problem is fundamentally the same.
+
+The risk-management problem is not.
+
+Your two targets have different required Sharpe levels:
+
+SIX-MONTH DEADLINE
+
+0.8
+
+Required approximate per-component net Sharpe
+
+NO DEADLINE
+
+0.4–0.5
+
+Required approximate per-component net Sharpe
+
+The research implications
+
+Six months: prioritize stronger conditional expectancy and sufficient opportunity frequency.
+
+No deadline: allow lower-frequency signals and longer holding periods if their expected return justifies them.
+
+Six-month deadline
+
+I would favour:
+
+Stronger entry confirmation.
+
+Higher-quality volatility expansion.
+
+Directional alignment.
+
+Fewer, more selective trades.
+
+A trailing exit that captures exceptional moves without excessively long holding periods.
+
+The danger is that filtering too aggressively reduces the number of independent trades.
+
+A high Sharpe estimated from a handful of trades is not a reliable high-Sharpe strategy.
+
+Also, the 3% daily loss limit and 10% static floor mean that volatility and drawdown characteristics matter alongside Sharpe.
+
+No deadline
+
+I would favour:
+
+The same underlying conditional entry hypothesis.
+
+More tolerance for lower-frequency opportunities.
+
+A wider trailing structure where justified by the instrument's volatility.
+
+Longer holding periods.
+
+Less pressure to realize profits quickly.
+
+The most important difference is that a strategy can have a lower annualized return and still be useful if its risk-adjusted characteristics and eventual probability of passing are acceptable.
+
+There is no reason to force an inferior exit simply to generate more short-term realized profits.
+
+I would not develop two unrelated signal systems for the two targets. I would develop one predictive signal and evaluate its performance under two different account-path constraints.
+
+5. The ONE change I would test first
+First experiment
+
+Compression → directional expansion → successful retest, with higher-timeframe trend alignment.
+
+Not the trailing exit.
+
+The entry comes first because the current evidence says you do not have a demonstrated gross predictive advantage.
+
+Changing the exit first risks improving the appearance of the return distribution without establishing that the strategy has anything worth holding.
+
+The exact experiment
+
+Freeze the following specification before running it:
+
+Component
+
+	
+
+Definition
+
+
+
+
+Compression
+
+	
+
+20-day realized volatility below historical 20th percentile
+
+
+
+
+Trend
+
+	
+
+Daily close above rising 50-day moving average
+
+
+
+
+Breakout
+
+	
+
+30-minute close above previous 20-bar high
+
+
+
+
+Expansion
+
+	
+
+True range above 1.5× preceding 20-bar median
+
+
+
+
+Retest
+
+	
+
+Return to breakout level within six bars
+
+
+
+
+Confirmation
+
+	
+
+30-minute close back above breakout level
+
+
+
+
+Entry
+
+	
+
+Following bar
+
+
+
+
+Direction
+
+	
+
+Symmetric long and short
+
+
+
+
+Initial exit
+
+	
+
+Existing baseline ATR stop and target
+
+Use identical costs, instruments, dates and position sizing to the original experiment.
+
+Do not optimize the thresholds against the test results.
+
+What would make me abandon it?
+
+I would use four rejection criteria.
+
+1. No positive gross expectancy: The aggregate out-of-sample expectancy is not positive after accounting for uncertainty.
+
+2. No statistical evidence: The block-bootstrap confidence interval for gross expectancy includes zero, with no credible improvement over the unconditional baseline.
+
+3. No regime consistency: The apparent edge is concentrated in one instrument or one historical period and disappears across the remaining instruments and periods.
+
+4. No economic viability: The strategy's net expectancy remains negative after realistic transaction costs, slippage and execution assumptions.
+
+I would also require the effect to survive a multiple-testing correction, since the original research has already demonstrated the danger of selecting the best-looking configuration.
+
+If those conditions fail, I would abandon the hypothesis rather than change 20th percentile to 25th percentile, six bars to eight bars, or the breakout window to 18 bars.
+
+That would be parameter searching, not learning.
+
+My overall conclusion
+
+I would separate your research into three distinct questions:
+
+Question
+
+	
+
+My assessment
+
+
+
+
+Can a new price-state entry create positive gross expectancy?
+
+	
+
+Plausible, unproven.
+
+
+
+
+Can a trend-continuation exit improve the payoff distribution?
+
+	
+
+Plausible, conditional on genuine persistence.
+
+
+
+
+Can these changes credibly deliver 0.8 net Sharpe?
+
+	
+
+Not on the present evidence.
+
+The most important distinction is this:
+
+You have tested how to trade price movements. You have not yet demonstrated what information makes those movements predictable.
+
+The compression-and-retest hypothesis is worth one disciplined experiment because it attempts to identify a different market condition, rather than another way to draw a line on a chart.
+
+If it fails, I would stop trying to extract the required Sharpe from OHLC-based entry and exit engineering alone.
+
+I would move the research effort to additional information sources, particularly positioning, derivatives and order-flow data.
+
+And I would not let the six-month deadline persuade me to lower the evidential standard. A strategy that passes a simulated account challenge but has no repeatable underlying edge is not a solution.

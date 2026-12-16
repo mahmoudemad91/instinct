@@ -1,0 +1,99 @@
+The new results make the winner less extraordinary under a noise benchmark, but they do not establish that the search could reliably detect a real edge. The family simulations are useful diagnostics, not power analyses: they simulate fitted family distributions, not a controlled range of known true effects, and their independence assumptions may misstate uncertainty.
+
+1. A concrete power experiment
+
+Define the full procedure before simulating: the same 3,060 configurations, trade-generation and cost calculation, dependence structure, ranking rule, and final decision rule intended for the real analysis.
+
+Use a scenario set including:
+
+Global null: zero true net edge everywhere.
+Sparse alternatives: one configuration has a positive net edge; all others are null.
+Near-winner alternatives: inject effects into configurations with trade counts and dependence resembling the observed best cell.
+Diffuse alternatives: several configurations share a smaller edge.
+Dependence and cost stress tests: vary clustering/overlap and plausible cost assumptions.
+
+For each alternative, inject a grid of net effects—for example 0.02, 0.04, 0.06, 0.08, 0.10, and 0.13 R per trade—then refine around the 80% crossing. Run at least 10,000 simulations per scenario and effect size; use more near the threshold. In every replicate, rerun the entire search and apply the predeclared decision rule.
+
+One defensible rule is: declare evidence only if the selected cell’s dependence-adjusted, search-corrected lower confidence bound for net edge is above zero (with family-wise error controlled at 5%). Adequate power means this rule succeeds in at least 80% of simulations for the effect size the study claims it can detect, while its false-positive rate is at most 5% under the global null. Report power across scenarios, not just one favorable setup. A rule that is too conservative to reach 80% is evidence the design lacks that power—not grounds to relax the rule after seeing results.
+
+2. Approximate detectable edge for 493 trades
+
+A rough calculation is possible, but only under strong assumptions: independent trades, known unit variance in R, a one-sided test, and a Bonferroni correction over 3,060 configurations. Then
+
+MDE≈z1−0.05/3060+z0.80493≈4.11+0.8422.20≈0.223 R/trade.\text{MDE}\approx \frac{z_{1-0.05/3060}+z_{0.80}}{\sqrt{493}} \approx \frac{4.11+0.84}{22.20} \approx \mathbf{0.223\ R/trade}.
+MDE≈
+493
+	​
+
+z
+1−0.05/3060
+	​
+
++z
+0.80
+	​
+
+	​
+
+≈
+22.20
+4.11+0.84
+	​
+
+≈0.223 R/trade.
+
+This is an illustrative normal-theory threshold, not a reliable estimate for these data. It assumes variance 1; with per-trade standard deviation 
+σ\sigma
+σ, multiply 0.223 by 
+σ\sigma
+σ. A two-sided test raises it slightly. Dependence reduces effective sample size, raising it further.
+
+With fixed variance and independent observations, the detectable edge scales approximately as 
+1/n1/\sqrt{n}
+1/
+n
+	​
+
+, not 
+1/n1/n
+1/n. For dependent trades, replace 
+nn
+n with an appropriately estimated effective sample size. Also, this calculation treats 3,060 tests as the multiplicity burden; the actual burden depends on the dependence among configurations and the exact search-and-selection rule.
+
+3. Dependence and the 3.617 statistic
+
+Do not use the plain one-sample t statistic as the inferential result. Use a time-indexed net-return series and estimate uncertainty with a dependence-robust method, such as a HAC/Newey–West standard error, or a moving/stationary block bootstrap. The resampling unit should reflect how returns accrue: if multiple trades overlap or cluster on the same entry day, aggregate or resample at the day level rather than pretending those trades are independent. If trades span different holding periods, preserve that overlap structure too.
+
+A block bootstrap ordered by entry time is a reasonable instrument if blocks preserve the relevant temporal dependence and the whole selection procedure is repeated within each resample. There is no defensible block length inferable from “488 entry days over sixteen years” alone. Choose it using dependence diagnostics and an automatic block-length method, then report sensitivity across plausible lengths. The cited Politis–White work describes automatic block-length selection: https://public.econ.duke.edu/~ap172/Politis_White_2004.pdf
+
+I would not guess how far 3.617 will fall. It could fall materially if clustering is strong, or little if dependence is weak; trade count and calendar span alone do not determine the adjustment. Estimate it from the dated series, and report the effective sample size and the adjusted statistic with uncertainty.
+
+4. What negative family locations say about costs
+
+They change the interpretation in an important way: the fact that each family’s best cell has gross above cost does not show that costs explain the generally negative results, nor does it show that gross edge is absent. The family mean of net returns combines gross performance and costs.
+
+Because gross and cost were measured separately, decompose each family and cell directly:
+
+net‾=gross‾−cost‾.\overline{\text{net}}=\overline{\text{gross}}-\overline{\text{cost}}.
+net
+=
+gross
+	​
+
+−
+cost
+.
+
+Then examine the distributions and uncertainty of gross and cost separately, including their relationship to trade frequency, holding period, market conditions, and configuration. If family gross means are negative, that points toward a negative gross signal (or a measurement/model issue), not merely excessive costs. If gross means are positive but costs exceed them, the cost model and execution assumptions are central. Verify that costs are realistic and consistently applied, and use time-aware uncertainty for both components. The reconciliation is reassuring arithmetic, but it does not validate either component’s economic measurement.
+
+5. Whether to spend the holdout
+
+I would not spend the holdout on this cell yet. The observed net mean is positive, but the winner was selected from a large search; its statistic is not unusual against the stated pure-noise benchmark, and the available inference ignores dependence. The 493 trades and 488 entry days are not 493 independent observations. The family results also show broadly negative locations, while the fitted-family simulations are not a substitute for a calibrated power and selection analysis.
+
+Before using the one-shot holdout, I would require:
+
+A frozen specification of the cell, execution and cost rules, and the test statistic.
+A dependence-aware, selection-aware analysis of the discovery data, including robustness to reasonable cost assumptions.
+A predeclared holdout success criterion and confirmation that the holdout is truly untouched and sufficiently informative.
+
+If those checks still make this specific cell a credible, economically meaningful candidate, spending the holdout once on that frozen cell could be justified as a confirmatory test—not as another opportunity to tune or choose among variants. The holdout should not be opened until the protocol and required evidence are written down.

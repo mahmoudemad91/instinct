@@ -1,0 +1,141 @@
+{
+ "family": "F1",
+ "B": 4000,
+ "block": 2,
+ "cells": 540,
+ "scenarios": {
+  "null: no edge anywhere": {
+   "detect_prog": 0.00075,
+   "detect_nom": 0.23675,
+   "select_planted": 0.001,
+   "delta": 0.0,
+   "kind": "none"
+  },
+  "uniform 0.020": {
+   "detect_prog": 0.00675,
+   "detect_nom": 0.70775,
+   "select_planted": 0.00175,
+   "delta": 0.02,
+   "kind": "uniform"
+  },
+  "uniform 0.030": {
+   "detect_prog": 0.0325,
+   "detect_nom": 0.92275,
+   "select_planted": 0.00125,
+   "delta": 0.03,
+   "kind": "uniform"
+  },
+  "uniform 0.050": {
+   "detect_prog": 0.36025,
+   "detect_nom": 0.9995,
+   "select_planted": 0.001,
+   "delta": 0.05,
+   "kind": "uniform"
+  },
+  "uniform 0.060": {
+   "detect_prog": 0.69125,
+   "detect_nom": 1.0,
+   "select_planted": 0.00025,
+   "delta": 0.06,
+   "kind": "uniform"
+  },
+  "uniform 0.070": {
+   "detect_prog": 0.93325,
+   "detect_nom": 1.0,
+   "select_planted": 0.0,
+   "delta": 0.07,
+   "kind": "uniform"
+  },
+  "uniform 0.075": {
+   "detect_prog": 0.977,
+   "detect_nom": 1.0,
+   "select_planted": 0.0,
+   "delta": 0.075,
+   "kind": "uniform"
+  },
+  "uniform 0.100": {
+   "detect_prog": 1.0,
+   "detect_nom": 1.0,
+   "select_planted": 0.0,
+   "delta": 0.1,
+   "kind": "uniform"
+  },
+  "uniform 0.150": {
+   "detect_prog": 1.0,
+   "detect_nom": 1.0,
+   "select_planted": 0.0,
+   "delta": 0.15,
+   "kind": "uniform"
+  },
+  "sparse 0.020 one planted cell": {
+   "detect_prog": 0.00075,
+   "detect_nom": 0.24,
+   "select_planted": 0.01675,
+   "delta": 0.02,
+   "kind": "sparse"
+  },
+  "sparse 0.040 one planted cell": {
+   "detect_prog": 0.001,
+   "detect_nom": 0.2515,
+   "select_planted": 0.0695,
+   "delta": 0.04,
+   "kind": "sparse"
+  },
+  "sparse 0.060 one planted cell": {
+   "detect_prog": 0.00225,
+   "detect_nom": 0.305,
+   "select_planted": 0.17925,
+   "delta": 0.06,
+   "kind": "sparse"
+  },
+  "sparse 0.080 one planted cell": {
+   "detect_prog": 0.00875,
+   "detect_nom": 0.3965,
+   "select_planted": 0.34475,
+   "delta": 0.08,
+   "kind": "sparse"
+  },
+  "sparse 0.100 one planted cell": {
+   "detect_prog": 0.02625,
+   "detect_nom": 0.53875,
+   "select_planted": 0.53825,
+   "delta": 0.1,
+   "kind": "sparse"
+  },
+  "sparse 0.150 one planted cell": {
+   "detect_prog": 0.274,
+   "detect_nom": 0.89425,
+   "select_planted": 0.914,
+   "delta": 0.15,
+   "kind": "sparse"
+  },
+  "sparse 0.200 one planted cell": {
+   "detect_prog": 0.76275,
+   "detect_nom": 0.99475,
+   "select_planted": 0.99325,
+   "delta": 0.2,
+   "kind": "sparse"
+  },
+  "sparse 0.250 one planted cell": {
+   "detect_prog": 0.97575,
+   "detect_nom": 1.0,
+   "select_planted": 0.9995,
+   "delta": 0.25,
+   "kind": "sparse"
+  },
+  "planted gross 0.15 minus its cost": {
+   "detect_prog": 0.17475,
+   "detect_nom": 0.826,
+   "select_planted": 0.8445,
+   "delta": 0.15,
+   "kind": "sparse"
+  },
+  "planted gross -0.15 with cost added": {
+   "detect_prog": 0.00075,
+   "detect_nom": 0.2365,
+   "select_planted": 0.0,
+   "delta": -0.15,
+   "kind": "sparse"
+  }
+ }
+}
