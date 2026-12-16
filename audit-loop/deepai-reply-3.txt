@@ -1,0 +1,26 @@
+$200 free, no minimums – Deepgram voice AI APIs start with $200 free credit and no credit card.
+Deepgram
+Claim your $200 credit
+I can’t responsibly give the defect-by-defect verdict mapping you asked for: the register was not retrieved in full. The available page summary omits most of the 26 defects and does not reliably identify their severities, affected verdicts, or bias directions. Guessing which published findings survive would risk inventing audit conclusions. (Defect register)
+What I can say from the excerpts is that several issues invalidate specific kinds of claims:
+D-04 — wrong-side stop and mismatched entry/fill bar: any result from engine5.py D2 that uses those fills is invalid until recomputed. The direction of bias cannot be inferred from the excerpt.
+D-07 — overlapping same-instrument positions, then independent-trade t-statistics: the affected 56-shape sweep’s significance claims do not survive as reported. Overlap can also distort portfolio returns; the excerpt alone does not determine the net return bias.
+D-09 — a rule defect shared by both implementations: agreement between those implementations is not independent validation. Any gate relying on that agreement is unsupported until checked against an independent specification or implementation.
+D-10 and D-11 — missing challenge constraints and unenforced 1% ceiling: sizing-study claims about passing under the stated constraints are unsupported.
+D-12 — only trailed rows retained: the resulting book is selected on a downstream condition; any conclusions based on it omit signals that never generated a trailed leg.
+D-14 — UTC rather than London grouping: day/week statistics and challenge-limit checks based on those groupings need recomputation using the applicable timezone.
+D-17 — phase 2 uses phase 1’s closing balance: phase-2 sizing findings do not answer a fixed-initial-size question and must be rerun under the intended sizing rule.
+D-18 — every trade assumed to go one full R against first: the block simulation is not a credible model of drawdown paths as described; whether it is conservative or flattering overall depends on how this assumption interacts with the actual trade paths and limits.
+These are issue-to-claim mappings, not a complete ruling on published verdicts. The package’s earlier stated gate position—Gates A, B, and C not approved, Section 8 not cleared, research freeze maintained—survives as a statement of status, not as independent confirmation of the underlying quantitative findings. (Round-seven package)
+Bias direction
+Among the cited excerpts, the 56-shape sweep’s t-statistic is liable to be flattered by treating overlapping trades as independent, because dependence can make uncertainty look smaller. The trailed-rows-only book is a selection problem, but the excerpt does not establish the direction of its effect on a particular result. D-04, D-10, D-11, D-14, D-17, and D-18 cannot be assigned a reliable up-or-down effect from the available descriptions alone.
+So the programme-wide net direction cannot be determined from the evidence retrieved. Some defects may inflate apparent performance or confidence; others may suppress it, alter which trades count, or change risk-limit outcomes. Without all defect descriptions and reruns, claiming the errors net out—or that they all make the result worse—would be unjustified.
+Minimum rebuild, in order
+Obtain the full register and map each defect to every published table, verdict, and code path. Freeze the existing outputs as superseded; do not patch conclusions by hand.
+Fix the simulator’s contract with an independent reference: define signal time, executable entry price, stop side, exit/fill priority, costs, sizing, timezone, and firm constraints. Independently test these with hand-constructed cases.
+Rebuild the complete trade ledger from raw signals. Include every signal, including those with no trailed leg; preserve timestamps, order decisions, fills, costs, stops, sizes, and rejection reasons.
+Recompute returns and dependence-aware inference. Eliminate or explicitly model overlapping exposure; redo uncertainty estimates and multiple-testing adjustments across the full strategy search.
+Rerun exact challenge simulations with the actual 60-day rules, sizing ceiling, intraday/daily floors, inactivity requirements, and correct balance basis.
+Reproduce from a clean, versioned run with immutable inputs, configs, code commit, dependencies, and output hashes; only then issue revised verdicts.
+I would reorder the register’s severity by damage to decision validity, not by its own labels: first, execution/fill and stop defects (such as D-04); next, missing or misapplied challenge constraints and sizing (D-10, D-11, D-17); next, incomplete trade capture and time grouping (D-12, D-14); then dependence and inference defects (D-07); then shared-implementation blind spots (D-09), which undermine validation but need not by themselves prove a numerical result wrong. That is only a provisional ordering of the defects visible in the excerpts—not a severity ranking of all 26.
+To answer the three questions as asked—including which verdicts survive and the complete direction assessment—I need the full register text, or its contents pasted here.

@@ -1,0 +1,46 @@
+On the figures you give, this is not a strategy-selection problem so much as a feasibility test. 13R in 60 days is about 0.217R net per calendar day, before accounting for the chance of hitting the firm’s drawdown or other rules. A strategy that merely averages 13R occasionally—or takes a median 377 days to pass—doesn’t establish a 70% pass probability. And if every tested chart pattern loses after costs, renaming or recombining patterns is not a credible route to the target.
+I would rank only a few mechanisms worth testing. None can honestly be presented as likely to meet the target without evidence. The rules below are testable, fully mechanical candidate specifications, not claims that these strategies work. Fix the market, session, data and firm rules before testing; do not tune them on the evaluation period.
+1. Short-horizon trend continuation after a volatility shock — highest priority to test
+Why it might persist: Large information shocks can trigger gradual portfolio adjustment, hedging and stop-driven continuation. This is a plausible market mechanism, unlike a visual pattern’s presumed predictive power. It may fail in noisy or mean-reverting markets, and costs can erase the edge.
+Mechanical candidate rules
+Instrument: one predeclared, liquid futures contract; no switching instruments based on results.
+Signal bars: 5-minute bars, using only completed bars.
+At each session close, calculate the prior 20-session median 5-minute true range and the current session’s completed-bar true range.
+If a completed bar’s true range is at least 2.0 times that median, and its close is in the top 10% of its range, enter long at the next bar’s open. If in the bottom 10%, enter short. Otherwise, do nothing. One trade maximum per session.
+Stop: 1.0 times the signal bar’s true range from entry. If the next-bar open is beyond the stop, exit at that open; otherwise stop at the stop price.
+Exit: at the first of a 2.0R limit, stop, or session close. No overnight holding.
+Size: risk 0.25% of account equity at the stop, including commissions and a predeclared slippage allowance; round down to the permitted contract size. Do not increase risk after losses.
+Falsification: On a locked, untouched sample, net expectancy is non-positive after realistic costs; results vanish when the largest winner is removed; or performance is concentrated in one instrument or a handful of dates. Passing these tests would still not prove a 70% challenge-pass probability.
+2. Scheduled-event post-release continuation — second priority
+Why it might persist: Scheduled releases can create genuine information shocks, while slower participants may adjust after the initial move. But the effect is crowded, event-specific, and highly exposed to slippage; an apparent edge can be a fill-model artifact.
+Mechanical candidate rules
+Pre-register one event class and release calendar; do not pool or select events after seeing performance.
+Use 1-minute bars. At the scheduled release, wait for the first five complete post-release minutes.
+Measure the five-minute close-to-close return and the median 1-minute true range over the prior 20 sessions at the same clock time.
+Enter at the next 1-minute open only if the absolute return is at least 1.5 times that median range; direction is the sign of the return. One trade per event.
+Stop: 1.0 times the five-minute true range, placed from the actual entry price.
+Exit: first of a 2.0R limit, stop, or 30 minutes after entry.
+Size: risk 0.25% of equity, with event-time spread and slippage measured from executable prices; if the required size is below the minimum permitted size, skip.
+No entry if the spread at the entry quote exceeds a fixed, pre-registered threshold based on the instrument’s prior 60-session median spread.
+Falsification: The edge disappears using transaction-level or conservative executable fills; net expectancy is non-positive out of sample; or results depend on one release, one regime, or a few extreme observations.
+3. Short-term reversal after forced-flow exhaustion — third priority
+Why it might persist: In some markets, temporary liquidity demand and stop cascades can push prices away from short-term value, followed by a liquidity-provider rebound. This is not a general rule that “oversold reverses”; it requires measurable evidence of an extreme move and a reversal trigger. It may be defeated by real information shocks.
+Mechanical candidate rules
+Use 5-minute bars and a predeclared liquid instrument.
+Compute the 20-session rolling distribution of the session’s 30-minute returns, using only prior data.
+After a 30-minute move exceeds the prior distribution’s 99th percentile in absolute size, wait. Enter against that move only after a complete 5-minute bar closes past the preceding bar’s midpoint in the reversal direction; enter at the next bar’s open.
+Stop: beyond the extreme price of the 30-minute move by 0.25 times the 20-session median 5-minute true range.
+Exit: first of a 1.0R target, stop, or 30 minutes after entry. No averaging down or re-entry.
+Skip if the trigger occurs within a predeclared window around scheduled high-impact releases.
+Size: risk 0.20% of equity at the stop including costs.
+Falsification: Reversal expectancy is non-positive after costs; losses cluster in the largest moves; or removing scheduled-news days does not improve the mechanism’s interpretability. If losses come from genuine information shocks, this is not a robust exploitable reversal.
+Why I reject other tempting routes
+More chart patterns or parameter searches: You report that all tested patterns lost after costs. More variants increase selection bias; they do not supply an economic reason for an edge.
+Higher fixed risk or leverage: Risk changes the distribution of outcomes, not the underlying expectancy. It can increase the probability of breaching limits and does not turn a weak strategy into a 70% pass strategy.
+Martingale, grid, or averaging down: These can manufacture frequent small wins at the cost of rare, very large losses. That tail risk is especially incompatible with a funded-account drawdown limit.
+Trade more often merely to reach 13R: More trades help only if each has positive net expectancy and tolerable dependence. Otherwise they accelerate losses and fees.
+A 2R target with a 377-day median pass time: That measured pace is nowhere near the required 60-day horizon. Extrapolating it to a higher risk level is not evidence that the pass probability reaches 70%.
+A “combine the best cells” portfolio: Without independent sources of edge and measured correlations, combining selected cells risks compounding overfit and shared drawdowns.
+Ranking and decision
+The ranking is test priority, not estimated probability of success: (1) volatility-shock continuation, (2) scheduled-event continuation, (3) extreme-move reversal. Their mechanisms are at least economically articulable, but none should be promoted unless it survives preregistered, cost-aware out-of-sample testing and a direct simulation of the firm’s exact challenge rules.
+Most importantly, do not infer a 70% chance from a backtest’s average R. Estimate the pass rate under the actual 60-day rules, including daily/overall drawdown, position limits, costs, and dependence between trades, with uncertainty bounds. If the candidate strategies cannot demonstrate that probability on untouched data, the honest conclusion is that the 13R target is unsupported—not that risk needs to be turned up.

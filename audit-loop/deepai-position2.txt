@@ -1,0 +1,65 @@
+Position on Qwen’s criteria
+NOT MINE means the specific test was not in my rubric; it does not imply objection. ACCEPT means I support the criterion as written.
+
+1. Data integrity
+1.1 — ACCEPT
+1.2 — ACCEPT
+1.3 — ACCEPT
+1.4 — ACCEPT
+1.5 — ACCEPT
+1.6 — ACCEPT
+1.7 — ACCEPT
+1.8 — NOT MINE
+1.9 — NOT MINE
+2. Execution model
+2.1 — ACCEPT
+2.2 — ACCEPT
+2.3 — ACCEPT
+2.4 — ACCEPT
+2.5 — ACCEPT
+2.6 — ACCEPT
+2.7 — NOT MINE
+2.8 — NOT MINE
+2.9 — NOT MINE
+2.10 — NOT MINE
+2.11 — ACCEPT
+2.12 — ACCEPT
+2.13 — NOT MINE
+2.14 — NOT MINE
+2.15 — NOT MINE
+3. Statistical inference
+3.1 — ACCEPT
+3.2 — NOT MINE
+3.3 — ACCEPT
+3.4 — NOT MINE
+3.5 — ACCEPT
+4. Multiple testing
+4.1 — ACCEPT
+4.2 — ACCEPT
+4.3 — ACCEPT
+4.4 — ACCEPT
+4.5 — ACCEPT
+4.6 — NOT MINE
+5. Risk model
+5.1 — ACCEPT
+5.2 — NOT MINE
+5.3 — ACCEPT
+5.4 — NOT MINE
+5.5 — NOT MINE
+5.6 — NOT MINE
+6. Reproducibility
+6.1 — ACCEPT
+6.2 — ACCEPT
+6.3 — ACCEPT
+6.4 — NOT MINE
+6.5 — NOT MINE
+6.6 — ACCEPT
+7. Governance
+7.1 — NOT MINE
+7.2 — NOT MINE
+7.3 — ACCEPT
+7.4 — NOT MINE
+7.5 — NOT MINE
+7.6 — NOT MINE
+
+I reject none, so no substitute wording or stricter/looser comparison is applicable. In substance, as the recorded comparison says, my criteria set general, transferable verification principles; Qwen’s set operationalizes programme-specific repairs and failure modes.

@@ -1,0 +1,20 @@
+DAI-01: ACCEPT
+DAI-02: ACCEPT
+DAI-03: ACCEPT
+DAI-04: ACCEPT
+DAI-05: ACCEPT
+DAI-06: ACCEPT
+DAI-07: ACCEPT
+DAI-08: ACCEPT
+DAI-09: ACCEPT
+DAI-10: ACCEPT
+DAI-11: ACCEPT
+DAI-12: ACCEPT
+DAI-13: ACCEPT
+DAI-14: ACCEPT
+DAI-15: ACCEPT
+DAI-16: ACCEPT
+DAI-17: ACCEPT
+Substantive Difference
+Substantively, my criteria function as a binding remediation contract tailored to the specific, documented failure modes (e.g., the UTC/London clock mismatch, the unenforced 1% cap guideline, specific defect registers) and explicit rebuild sequencing of the "Instinct" programme, complete with strict tripartite governance and provisional verdict language rules. DeepAI’s criteria are abstract, universally applicable, and principle-based, focusing on the generic existence of ideal artefacts (e.g., "versioned data manifest") without prescribing the exact sequencing of repairs, the handling of known programme-specific defects, or the rigid "survives provisionally" vs. "verified" distinctions required to prevent this specific programme from rationalizing its past errors.
+Auto

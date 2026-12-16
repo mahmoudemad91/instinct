@@ -1,0 +1,97 @@
+I’m treating the pasted register as the audit evidence. A code-level defect can void a result as evidence for the declared rule without proving that a corrected strategy would fail. The register reports no reruns, and explicitly says it establishes no corrected figures. So a sound answer must distinguish “the verdict survives provisionally” from “the verdict is verified.”
+
+1. Published verdicts: void, unsupported, or still defensible
+Void as measurements of the declared rule
+
+Every F6 opening-range result—register rows 90, 93, 95 and 101, and the F6 summary (“pooled median t −0.60,” best cell GBPUSD touch X2, k=0.0, t +1.81)—is void for the declared rule. D-01 uses the current day’s completed range to set that same day’s trigger. It affects all seven F6 modules and passes through the two-implementation gate because both sides share the defect. This does not establish the corrected F6 result or its direction.
+
+The A2 results in vx_*.csv / the reconstructed book are invalid as priced wherever a trade gaps through the level. D-05 records the level rather than the worse available opening price. The register establishes that XAUUSD_A2 is in the book and contains 3,153 of its 11,490 rows; it does not establish how many of those rows gap through the level. The A2 cell therefore needs a gap-corrected rerun. The other three named book cells are not affected by D-05.
+
+All D2 results from vx_*.csv are void as R outcomes. D-04 makes the stop wrong-sided and the entry price inconsistent with the fill bar. D2 is not one of the four book cells, so this defect does not void the four-cell book on its own.
+
+Every C2 and D3 outcome in engine5.py is invalid as reported. D-03 tests the bar’s range against a stop after entering at that same bar’s close. The register says this defect is punishing and applies to every such trade. This is distinct from the family and shape engines, whose entries are at bar opens.
+
+The D1 results are not measurements of a point-in-time D1 filter. D-06 gates entries using a session-range statistic that includes the session being traded. Its direction is described as likely flattering, not proven. D1 is not one of the four listed book cells.
+
+Every F1–F7 and shape result using the affected vendor-data pipeline is invalid as a test of the declared London sessions. D-02 shifts timestamps by an hour for much of the year and changes session membership and resample alignment. It is an upstream data-definition error, not just a defect in one strategy. There is no defensible correction without rebuilding the timestamps and rerunning. Its return bias is indeterminate.
+
+All shape-sweep t-statistics are invalid as precision estimates. D-07 allows overlapping same-instrument positions but computes the t-statistic as though trades were independent. Shape R60 estimates are also invalid because their trade-count scaling assumes non-overlapping opportunities. The sign of most means may remain negative, but the quoted certainty and annualized/trade-rate extrapolation do not survive.
+
+The two-implementation “agree” verdict for shapes does not validate P&L. D-08 says the gate compares entry price and exit type, not exit price or R. In addition, D-09 says a shared defect is invisible to the gate. Thus neither gate agreement nor a shared-rule pass can rescue a defective result. D-21 gives a concrete time-exit price mismatch between shape implementations.
+
+Any book analysis using only the trailed rows is selection-contaminated. D-12 says signals with no trailed leg disappear from the book. Any claim about that book’s distribution, trade frequency, or challenge-path performance is void until reconstructed from all raw signals with the exit rule fixed before outcomes are selected.
+
+The 1% sizing/ceiling verdict is unsupported. D-11 says the ceiling is not enforced, so claims that results satisfy a 1% constraint do not follow from the simulation. D-10 separately says the sizing study omits the daily loss limit, intraday floor and inactivity; SIMULATION-SPECIFICATION §4.5 is not a description of what was actually simulated. Those findings cannot establish funded-account passability.
+
+The phase-2 sizing result is void for the intended fixed-initial-size question. D-17 sizes phase 2 from phase 1’s closing balance instead of initial size.
+
+The block-simulation drawdown/pass result is invalid as a path model. D-18 assigns every trade, including winners, a one-R adverse excursion. That is not a measured path reconstruction. The resulting bias cannot be assumed from this description alone.
+
+The affected shape rows are invalid as tests of their registered definitions. D-13 and D-14 undermine the named day/session references for shapes 41–44 and 96–98; D-16 makes part of shapes 33, 34 and 45’s signal definitional; D-22 gives shapes 37, 38, 46, 49, 60, 99 and 100 a different entry than specified. D-15, D-20 and the remaining omitted details in the pasted register also need the register’s specific mappings before I could responsibly assign them to more verdicts. I will not invent those mappings.
+
+The Donchian control’s provenance claim is unsupported. D-23 means control_plainbreak.py cannot produce its claimed output as written. Any reported control figure must be tied to a different, identified driver and reproducible run.
+
+Verdicts that survive only in a limited sense
+The documentary verdict that research remains frozen and gates are not approved survives: it is a status statement, and these defects strengthen rather than overturn the case for not approving the gates. It is not evidence that corrected strategy performance is negative.
+The package’s broad negative findings for results not affected by the defects may remain directionally defensible, but they are not thereby verified. The register itself says most shape means are negative and the two tiny positive “zero within noise” rows would remain unconvincing under a larger true standard error. That does not validate their numbers, nor establish that every other family/cell verdict survives.
+The register says the family and shape implementations handle intrabar stops/targets, gaps, entry-bar stops for open-price entries, costs, trailing/lookback windows, and resample bin boundaries correctly, subject to the explicit exceptions and D-02. Those code-path checks survive as static review findings; they are not a validation of the resulting backtest, data provenance, or complete account simulation.
+D-26 drops the first year and final incomplete block without stating it. That makes those block results incomplete, but does not, from the register alone, establish a directional bias.
+D-24 is behaviorally inert; D-25’s dead-code items are mostly inert, with the stated small, indeterminate qualification for sr_a3.py. They do not independently void results on impact grounds. They do, however, weaken confidence in source provenance and review discipline.
+
+Net conclusion: none of the contested numerical verdicts becomes verified merely because its defect is classified as punishing or inert. Only unaffected, fully traceable results could survive, and the pasted material does not provide enough per-verdict mappings for a complete cell-by-cell survival list.
+
+2. Which defects flatter or punish, and net direction
+
+The register explicitly classifies:
+
+Flattering: D-05 (A2 gap entry), D-06 (D1 same-session gate), D-08 (weak shape comparison gate), D-09 (shared implementation defect evades the gate), D-10 (sizing study omits account constraints).
+Punishing: D-03 (C2/D3 same-bar stop test), D-17 (phase 2 sized from phase 1 closing balance), D-18 (one-R adverse excursion imposed on every trade, winners included).
+Mixed: D-07: it inflates apparent precision; because most shape means are negative it makes failure look more certain, but the effect on individual estimates is not a uniform return-direction bias.
+Indeterminate from code alone: eleven defects, including D-01, D-02, D-04, D-12, D-13, D-14, D-16 and D-22, plus other entries whose details are not reproduced in the relevant excerpts. These need reruns or fuller result mapping.
+Documentary: D-23.
+No material result movement: five, including D-24 and D-26; D-25 is mostly inert but has the stated small indeterminate exception.
+
+No honest programme-wide net direction can be determined. Defects hit different result sets, some alter eligibility or timing rather than shifting returns monotonically, and several require corrected execution to measure their effect. It would be wrong to net “five flattering” against “three punishing”: their magnitudes, populations and interactions differ. The strongest secure statement is that there are flattering defects on the book and on the validation/sizing machinery, alongside punishing defects, and a large unresolved set.
+
+3. Minimum rebuild, in order
+
+I would prioritize by dependency and decision impact, not accept the register’s labels as the work plan:
+
+Freeze and identify the executable provenance. Archive the exact commit, inputs, configs, environment, drivers that generated every published table, and hashes. Resolve D-23 and the recovered/reconstructed-file issue before claiming reproduction.
+Repair the data clock first (D-02). Convert the vendor’s fixed EST timestamps as fixed UTC−5; rebuild all bars and session labels in Europe/London. Recheck day boundaries, resampling, and all session windows. Every downstream run depends on this.
+Repair the strategy-rule/execution defects before rerunning: D-01, D-03, D-04, D-05, D-06, D-13, D-14, D-15, D-16, D-19, D-21, D-22 and any other entry/selection defects in the register. Make each rule executable from a written, point-in-time specification. Do not retain a “corrected” result derived by editing summary tables.
+Replace the validation gate (D-08/D-09). Compare full signal and trade ledgers—timestamps, side, entry, stop, exit timestamp, exit price, costs, and net R—against an independently specified implementation. Shared copies of the same faulty rule do not count as independent checks.
+Rebuild the full book, not just trailed rows (D-12). Preserve every raw eligible signal, its eligibility/rejection reason, and all resulting exits. Predeclare the exit policy and apply it to the complete signal population.
+Recompute inference and search accounting (D-07 plus full multiple-testing ledger). Use non-overlapping portfolio returns or dependence-aware inference; disclose all cells/trials and correct for selection. Recalculate R60 only from valid portfolio opportunities.
+Rebuild the account simulator (D-10, D-11, D-17, D-18). Enforce the actual 1% ceiling, daily and total loss rules, intraday floor, inactivity, and fixed sizing basis. Simulate event-level paths and fills, not a blanket adverse-excursion assumption.
+Recompute every verdict from the clean artifacts, with an untouched evaluation period and uncertainty around challenge-pass probability. Label old findings superseded; preserve the freeze until this is complete.
+
+I rank D-02 and D-01 ahead of the register’s severity ordering for rebuilding because the clock and look-ahead defects contaminate entire result families/pipelines. D-12 and the account-simulation defects are also decision-critical even where their directional sign is unknown. A known punishing defect such as D-03 still must be fixed, but it does not take precedence over an upstream timestamp error affecting the whole programme.
+
+4. One concrete artefact per acceptance criterion
+
+These would be the records that actually move the six rubric items from “not demonstrated” to demonstrated—not a plan to create evidence later:
+
+Data integrity: a versioned data_manifest.json plus validation report recording vendor, raw-file hashes, fixed-EST conversion, timezone/session mapping, date coverage, missing/duplicate checks, and bar-construction tests.
+Execution model: a machine-readable execution_spec.yaml and a trade-level fill ledger that records signal availability, order time, modeled fill, gap handling, spread, commissions, slippage, and stop/target priority.
+Statistical inference: a frozen out_of_sample_report.json (or equivalent signed report) with the untouched dates, portfolio-return series, dependence-aware uncertainty intervals, and challenge-pass confidence bounds.
+Multiple testing: an immutable trial_ledger.csv containing every attempted cell, parameter variant, rerun and selection decision, paired with the declared correction procedure and final adjusted results.
+Risk model: a challenge_simulation_trades.csv/account-path artifact that records equity and intraday floor through each fill, actual 1% cap, daily/total loss limits, inactivity, and all pass/fail outcomes under the exact firm rules.
+Reproducibility: a clean-run bundle—run_manifest.json, commit hash, dependency lockfile, input hashes, config, command, seed where applicable, and output hashes—whose rerun reproduces the reported outputs.
+
+No one file can establish truth by its name alone; each artifact must contain the described evidence and reconcile with the others.
+
+5. Raw signal count per 60 days
+
+It cannot be established from the supplied existing artefacts without a rerun. I will not guess.
+
+The register says D-12 removes signals that do not produce a trailed row. D-19 is identified as a signal-population filter, and D-26 says the block simulation also drops 2010 and the last incomplete block; D-02 changes session assignment. A count from the trailed book or a filtered block table therefore is not the raw eligible-signal count. The register gives no raw, pre-filter event ledger or raw-count series.
+
+The specific artefact needed is a pre-filter signal ledger—for example, raw_signal_ledger.csv—generated after correcting the data clock but before D-12’s trailing-row filter, D-19’s end-of-data filter, overlap/eligibility filters, or any exit selection. It must include, for every signal, instrument, strategy/cell, timestamp, direction, source bars, and inclusion/exclusion flags with reasons.
+
+To obtain an honest “per 60 days” figure, that ledger must cover the declared evaluation period, then report both:
+
+raw signals per 60 calendar days, using a specified calendar convention; and
+the distribution across non-overlapping 60-day blocks, so one average does not conceal clustering.
+
+The register states that no engine was run and corrected figures require a rerun. That pre-filter ledger, produced by a corrected replay of the raw data, is exactly what would settle the count.

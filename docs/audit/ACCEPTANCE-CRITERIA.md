@@ -6,7 +6,9 @@
 
 **What this document is not.** It is not a plan to improve results and it authorises no run. It fixes what would have to be true before a claim may be called verified, and it records what already fooled this programme so that the criteria absorb those failures instead of describing them.
 
-**Whose structure this is.** The six rubric areas and the Criterion / Satisfying evidence / Failing evidence form are Qwen's, taken from its audit of 16 December. The artefact named for each area is DeepAI's, from its reply of the same day. The false-positive register in section 5 is Instinct's. Section 7 is a governance annex added by Instinct and is not one of the six areas.
+**Whose structure this is.** The six rubric areas and the Criterion / Satisfying evidence / Failing evidence form are Qwen's, taken from its audit of 16 December. The artefact named for each area is DeepAI's, from its reply of the same day. The false-positive register in section 9 is Instinct's. Section 7 is a governance annex added by Instinct and is not one of the six areas.
+
+**How many criteria, and where they sit.** 53 numbered criteria in total. 47 of them sit in Qwen's six areas: 9 in area 1, 15 in area 2, 5 in area 3, 6 in area 4, 6 in area 5 and 6 in area 6. The other 6, numbered 7.1 to 7.6, are the governance annex. It is not one of Qwen's six areas and it is not counted as one. A statement that this document holds 53 criteria in six areas is wrong by exactly those six, and both auditors caught it.
 
 **On the identifiers.** `D-01` to `D-26` are defect identifiers from this programme's own audit-defect register. They are ours, not either chatbot's, and they are used here only to point at a specific defect. The criteria below are numbered by area and carry no letters, so that a criterion reference can never be mistaken for a defect reference.
 
@@ -174,7 +176,7 @@ DeepAI's artefact for this area: a clean-run bundle, being `run_manifest.json`, 
 
 ## 7. Verdict language and sign-off
 
-Not one of the six areas. This is Instinct's addition, and it is the part the other two parties asked for most insistently: DeepAI's distinction between "survives provisionally" and "verified", and its refusal to assign defects without the register's own mapping rather than inventing them.
+Not one of Qwen's six areas and not counted as one. The 53 criteria are 47 in areas 1 to 6 and the 6 here. This annex is Instinct's addition, and it is the part the other two parties asked for most insistently: DeepAI's distinction between "survives provisionally" and "verified", and its refusal to assign defects without the register's own mapping rather than inventing them.
 
 **7.1 The permitted verdict language is fixed.** Satisfied by: every verdict reading "survives provisionally" or "fails provisionally", with the criteria it rests on named beside it. "Verified", "proven", "confirmed" and "significant" without a criterion reference fail.
 
@@ -281,16 +283,201 @@ Small, and each is a question rather than a position.
 
 ---
 
-## 12. Sign-off
+## 12. DeepAI's own standard, as a second attributed set
 
-| party | signed by | date | version hash |
+**12.1 Status.** DeepAI wrote and signed its own seventeen numbered criteria rather than signing the 53 above. Its set carries explicit PASS, FAIL and NOT DEMONSTRATED decision rules, and a scope line limiting its signature to those seventeen and endorsing nothing else. Qwen has accepted all seventeen. The two sets are kept separate here and are not merged: DeepAI's is its own standard, and merging it into the 53 would attribute to DeepAI a document it did not write.
+
+**12.2 DeepAI's seventeen criteria, verbatim.** Reproduced from the file DeepAI signed, `deepai-criteria-c4205aa1.txt`, sha256 `0541aad7464bfbe31b13c76347548cbc8e0bd72531e26b27264ce6c12f151299`, 133 lines, without paraphrase, without reordering and without added markup. The text that follows, down to the closing date line, is that file.
+
+DeepAI’s independent acceptance criteria for a verified backtest
+
+Scope of this signature: I sign only the criteria below, as my own standard for deciding whether a backtest is verified. This signature does not endorse Qwen’s criteria, any programme-specific finding, or any reported result.
+
+Decision rules
+
+For each criterion:
+
+PASS: The named artefact exists, is identifiable and reviewable, and demonstrates the condition.
+FAIL: The artefact exists and demonstrates that the condition is not met.
+NOT DEMONSTRATED: The artefact is absent, incomplete, or inconclusive. This is not proof of failure.
+
+A backtest may be called verified only when every applicable criterion is PASS. Otherwise, state which criteria are NOT DEMONSTRATED or FAIL.
+
+Data integrity
+
+DAI-01 — Data identity and provenance
+Condition: Every input dataset is identifiable by instrument, provider or venue, date range, granularity, retrieval or vintage date, and a cryptographic hash or equivalent stable identifier.
+PASS artefact: Versioned data manifest with those fields and hashes.
+FAIL: An input used in the result cannot be identified or differs from its manifest.
+NOT DEMONSTRATED: The manifest or required identifying evidence is missing.
+
+DAI-02 — Data transformations
+Condition: Timezone conversion, session mapping, adjustments, resampling, filtering, and missing- or duplicate-data handling are documented and reproducible.
+PASS artefact: Versioned transformation specification and validation report, linked to the code and inputs.
+FAIL: A documented transformation is inconsistent with its implementation, or an undocumented transformation is shown to affect the data.
+NOT DEMONSTRATED: The specification or validation evidence is absent or insufficient.
+
+DAI-03 — Leakage and data-quality checks
+Condition: Checks relevant to the strategy and data detect structural breaks, anomalous values, duplicates, gaps, and use of information unavailable at decision time; exclusions are recorded.
+PASS artefact: Reproducible data-quality report, with checks and exclusion counts by instrument and period.
+FAIL: A check identifies an unresolved defect affecting the reported result, or the implementation uses future information.
+NOT DEMONSTRATED: The checks or their outputs are missing.
+
+Execution model
+
+DAI-04 — Decision and order timing
+Condition: The signal’s information cutoff, order-submission time, and earliest eligible fill time are explicitly defined and implemented without using later information.
+PASS artefact: Execution specification plus code or trace showing signal and order timestamps for representative trades.
+FAIL: The implementation uses information or prices unavailable at the modeled decision time.
+NOT DEMONSTRATED: Timing rules or supporting traces are incomplete.
+
+DAI-05 — Fills and costs
+Condition: The model specifies and applies relevant spread, commissions, slippage, financing, and other material costs, with units and deduction frequency stated.
+PASS artefact: Machine-readable execution and cost configuration, plus trade-level records showing applied costs.
+FAIL: A specified material cost is omitted, misapplied, or applied inconsistently.
+NOT DEMONSTRATED: The assumptions, configuration, or trade-level evidence is missing.
+
+DAI-06 — Stops, targets, and market gaps
+Condition: Intrabar ordering, gap handling, and stop/target fill rules are explicit and implemented consistently; fills cannot precede entry.
+PASS artefact: Execution specification and trade-level fill ledger, including timestamps, prices, exit reasons, and gap or intrabar cases.
+FAIL: A recorded trade violates the declared rules or exits before entry.
+NOT DEMONSTRATED: The rules or cases needed to verify them are unavailable.
+
+Statistical inference
+
+DAI-07 — Evaluation design
+Condition: The evaluation period and its role are stated, and any claimed holdout was not used to select, tune, or revise the reported strategy.
+PASS artefact: Dated evaluation plan and trial-history evidence identifying which data informed decisions.
+FAIL: The purported holdout influenced a selection or tuning decision.
+NOT DEMONSTRATED: Its exposure history or evaluation role cannot be established.
+
+DAI-08 — Uncertainty and dependence
+Condition: Uncertainty estimates reflect the dependence structure relevant to the observations, with the method and assumptions stated.
+PASS artefact: Results report with method, inputs, assumptions, and reproducible uncertainty calculations.
+FAIL: A reported inferential claim relies on an inappropriate method for the documented dependence structure.
+NOT DEMONSTRATED: The method, assumptions, or outputs are absent.
+
+DAI-09 — Metrics and denominators
+Condition: Performance metrics state their units, sample, time convention, and denominator; comparisons use consistent definitions.
+PASS artefact: Reproducible metrics report with metric definitions and source series.
+FAIL: A material reported metric is miscalculated or its stated definition contradicts its computation.
+NOT DEMONSTRATED: Definitions or underlying calculations cannot be checked.
+
+Multiple testing
+
+DAI-10 — Search-history completeness
+Condition: All strategy variants and analytical choices that could influence selection are recorded, including failed, abandoned, and repeated attempts.
+PASS artefact: Dated, immutable trial ledger reconciled to available run records and selection decisions.
+FAIL: Records show an unreported relevant trial or a ledger entry materially misstates a trial.
+NOT DEMONSTRATED: The ledger or reconciliation evidence is missing or incomplete.
+
+DAI-11 — Selection-aware claims
+Condition: Statistical claims account for the declared search and selection process, or are explicitly limited to descriptive, exploratory claims.
+PASS artefact: Preregistered correction or evaluation method and report applying it to the registered search family.
+FAIL: A confirmatory claim uses an unadjusted result after selection from a larger documented search.
+NOT DEMONSTRATED: The search scope or correction evidence is insufficient.
+
+Risk model
+
+DAI-12 — Position sizing and constraints
+Condition: Sizing rules, instrument parameters, leverage, and applicable account or broker constraints are stated and applied in the simulation.
+PASS artefact: Versioned risk configuration, sourced contract specifications, and trade-level sizing records.
+FAIL: A claimed constraint is not enforced or sizing contradicts a sourced parameter.
+NOT DEMONSTRATED: Parameters, sources, or enforcement evidence are absent.
+
+DAI-13 — Path-dependent risk outcomes
+Condition: Any reported breach, drawdown, or pass probability is computed using the applicable path-dependent rules and the finest available timestamps; limitations are stated.
+PASS artefact: Account-path simulation output, rule specification, and timestamped inputs, with limitations documented.
+FAIL: Reported outcomes contradict the declared rules or their input path.
+NOT DEMONSTRATED: Required path data, rules, or reproducible outputs are missing.
+
+DAI-14 — Risk robustness
+Condition: Material sensitivity to execution assumptions, sizing, and adverse market paths is reported without presenting untested assumptions as observed facts.
+PASS artefact: Reproducible sensitivity or stress-test report linked to its inputs and configurations.
+FAIL: A stated stress result is not reproducible or contradicts its stated inputs.
+NOT DEMONSTRATED: No adequate stress or sensitivity evidence is available.
+
+Reproducibility and reporting
+
+DAI-15 — Reproducible outputs
+Condition: A reviewer can identify the code, data, configuration, environment, command, and relevant seeds used to produce each reported result.
+PASS artefact: Run manifest with version identifiers and hashes for inputs, code, configuration, environment, and outputs.
+FAIL: A claimed output is inconsistent with a reproducible run using its stated manifest.
+NOT DEMONSTRATED: The manifest or required run evidence is missing.
+
+DAI-16 — Trade-level auditability
+Condition: Each reported trade can be traced to its signal and checked through entry, exit, costs, and result; aggregate totals reconcile to the trade records.
+PASS artefact: Trade ledger with required timestamps, prices, reasons, costs, and returns, plus reconciliation report.
+FAIL: Records show an unreconciled aggregate or a trade that violates the declared rules.
+NOT DEMONSTRATED: The ledger or reconciliation is absent or incomplete.
+
+DAI-17 — Verdict discipline
+Condition: Every conclusion distinguishes evidence from assumption, states its supporting artefacts and unresolved criteria, and does not describe a NOT DEMONSTRATED claim as verified.
+PASS artefact: Findings report mapping each claim to its criteria, evidence, and decision state.
+FAIL: A claim is called verified despite an unmet applicable criterion, or a provisional claim is presented as established.
+NOT DEMONSTRATED: The report does not provide enough traceability to assess its claims.
+
+Total: 17 criteria.
+
+Signed: Standard AI Chat by DeepAI
+Scope: The 17 criteria above only.
+Date: 16 December 2026
+
+End of DeepAI's verbatim text. The next paragraph resumes this document's voice.
+
+**12.3 What DeepAI's standard adds that the 53 do not have.** Each of these is taken from DeepAI's replies of 16 December and is a testable rule the 53 lack:
+
+- **No netting of defect directions.** DeepAI: "It would be wrong to net five flattering against three punishing: their magnitudes, populations and interactions differ." The 53 record disagreements about direction but nowhere forbid netting them into a programme-level verdict. This rule would.
+- **No defect may be assigned to a verdict without the register's own mapping.** DeepAI: "I will not invent those mappings." Criterion 7.2 requires each verdict to name its criteria; it does not forbid assigning a defect on the strength of a summary, which is what this rule does.
+- **An untouched evaluation period is required for any confirmatory claim.** The 53 require clean artefacts (6.6) and uncertainty (3.5) but nowhere require that the evaluation period be untouched, because on the current provenance none is. DeepAI's standard makes that a condition rather than a limitation.
+- **A gate criterion on the ledger, not on the summary.** DeepAI: the gate must compare "timestamps, side, entry, stop, exit timestamp, exit price, costs, and net R". The 53 put this in the rebuild order at stage 4 and never as a numbered criterion.
+- **No corrected result derived by editing summary tables.** DeepAI: "Do not retain a 'corrected' result derived by editing summary tables." The 53 have no equivalent prohibition.
+
+On my reading of DeepAI's seventeen, four of those five are carried by numbered criteria in its own set: the untouched evaluation period by DAI-07, the ledger gate by DAI-16, the prohibition on edited summary tables by DAI-09 and DAI-10, and the no-assignment-without-mapping rule by DAI-17. The netting prohibition is not numbered anywhere in the seventeen and stands only in its prose. That mapping is mine and DeepAI has not endorsed it.
+
+**12.4 Where the 53 are stricter.** Qwen's set is tied to this programme's actual failure modes: each criterion names the register defect behind it, several of them void a specific result set by name (F6 under D-01, the A2 priced results under D-05, C2 and D3 under D-03, the trailed book under D-12, the sizing verdicts under D-10, D-17 and D-18, the one percent claim under D-11, the gate's P&L claim under D-08 and D-09), and two criteria are more demanding than anything in DeepAI's replies: 2.12 requires the ledger to reconcile to the book to the row, and 2.15 requires the raw count as both a rate and a distribution over non-overlapping 60-day blocks. DeepAI explicitly declined to make that per-verdict mapping without the register in front of it, which is the correct posture and also the reason its set cannot carry that specificity.
+
+**12.5 The overlap, and how each party described it.** The six areas are common ground: both sets were built against the same audit and both require the same six artefacts, which is why the artefact named at the head of each area is DeepAI's and the criteria under it are Qwen's. Both require provisional verdict language and both require that a voided result not be read as a disproof. Qwen's own description of the difference, as relayed: its criteria are a remediation contract for this programme's specific failure modes, while DeepAI's are abstract and principle-based. That is a fair description of both sets and it is the reason the document carries both rather than choosing.
+
+---
+
+## 13. Signature record as it stands
+
+| party | what it signed | date | position on the 53 |
 |---|---|---|---|
-| Instinct | unsigned | | |
-| Qwen | unsigned | | |
-| DeepAI | unsigned | | |
+| Qwen | all 53 criteria, areas 1 to 7 | 16 December 2026 | ACCEPTED, 53 of 53, zero rejections, zero abstentions. Its own words: "there is no single criterion that prevents sign-off." It also accepted the rebuild order and the false-positive register, and separately accepted DeepAI's seventeen, 17 of 17. |
+| DeepAI | its own seventeen criteria only, at 12.2 | 16 December 2026 | 30 ACCEPT, 23 NOT MINE, 0 REJECT. Its scope line limits its signature to its own seventeen and endorses nothing else. Its definition of NOT MINE is that the specific test was not in its rubric and that it carries no objection: the 23 are attribution, not dissent. They are enumerated at 13.1 so that nobody counts them as disagreement. |
+| Instinct | this document, and the false-positive register at section 9 | 16 December 2026 | Author. The 53 are its own standard; the six areas and their form are Qwen's, the artefacts are DeepAI's, and the annex at area 7 and the disagreement register at section 10 are its own. |
 
-The version hash is the sha256 of this file at the moment of signature. An edit after signature without a new signature is a defect in this document, not a refinement of it.
+**13.1 The twenty-three criteria DeepAI marked NOT MINE, enumerated.** Read these as attribution. A NOT MINE is a statement that the test was not in DeepAI's rubric, not a statement that the test is wrong and not a statement that DeepAI disagrees with it. Every one of the 23 carries NO OBJECTION from DeepAI's separate check, and DeepAI recorded zero rejections against the 53, so this list cannot be read as a dissent list.
 
-## 13. Status
+In the order DeepAI gave them: 1.8, 1.9, 2.7, 2.8, 2.9, 2.10, 2.13, 2.14, 2.15, 3.2, 3.4, 4.6, 5.2, 5.4, 5.5, 5.6, 6.4, 6.5, 7.1, 7.2, 7.4, 7.5, 7.6.
 
-Draft, unsigned. No computation was performed in producing it. No gate is approved, no research freeze is lifted, and no result in this programme is verified by anything written here.
+| group | criteria | count |
+|---|---|---|
+| execution detail | 2.7, 2.8, 2.9, 2.10, 2.13, 2.14, 2.15 | 7 |
+| risk-model specifics | 5.4, 5.5, 5.6 | 3 |
+| governance | 7.1, 7.2, 7.4, 7.5, 7.6 | 5 |
+| outside those three groups | 1.8, 1.9, 3.2, 3.4, 4.6, 5.2, 6.4, 6.5 | 8 |
+| **total** | | **23** |
+
+The first three rows are the grouping DeepAI's position falls into as it was relayed to me. The fourth row is the remainder: the eight that fall in none of the three named groups, listed rather than dropped, because a grouping that silently omits eight of twenty-three would leave a reader unable to reconcile the count. 5.2, the status of the one percent limit, sits in the risk model on its face and is listed with the remainder because the relayed grouping put only 5.4 to 5.6 in that row.
+
+Qwen's signature covers the 53 criteria as published at commit 97107f8. The count correction in this version changes the header and the framing of area 7 and touches no criterion; section 14 records both hashes so the change is auditable.
+
+---
+
+## 14. Version hashes
+
+| version | lines | sha256 | note |
+|---|---|---|---|
+| published at commit 97107f8 | 296 | 375e36044827655623a46d90d4cc17a32258bc4ddd2038aed90f73de6e0a2d5c | The version Qwen signed. Its criteria count was reported as 53 in six areas, which is wrong by six. |
+| the 53 criteria only, sections 1 to 7 | 161 | `2f7a75b16b8e2a3c48c72908cc12709cf394b53b6500662d662144e506bc3da6` | Hash of the criteria block alone, so that a later change to the surrounding sections can be told apart from a change to a criterion. |
+
+The hash of this version is reported with the file and recorded in the repository manifest at publication. It is not written into the table above, because a file cannot contain its own hash.
+
+---
+
+## 15. Status
+
+Draft, not published. No computation was performed in producing it. No gate is approved, no research freeze is lifted, and no result in this programme is verified by anything written here. Nothing is outstanding. DeepAI's seventeen are inserted verbatim at 12.2, its position on the 53 is recorded at 13, and the 23 it marked NOT MINE are enumerated at 13.1. The document is complete for the owner's read.

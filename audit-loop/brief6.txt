@@ -1,0 +1,11 @@
+Now the questions.
+
+1. Which of the programme's published verdicts are void as a result of these defects, and which survive? Be specific about which result depends on which defect.
+
+2. Which of these defects would flatter a result and which would punish one, and can the net direction across the whole programme be determined at all?
+
+3. What is the minimum rebuild that would make the remaining results trustworthy, in order? Reorder the register's own severity if you disagree with it and say why.
+
+4. Separately: for each of the six criteria in your earlier rubric, name the specific artefact that would move it from "not demonstrated" to demonstrated. A list, one artefact per criterion, named as a file or record that would exist, not a promise of future work.
+
+5. And the number everything now turns on. Given the D-12 filter, the D-19 filter and anything else that suppresses the trade population, what is the honest raw signal count per 60 days before any filter is applied? Do not guess a number. Say whether it can be established from the existing artefacts without a rerun, name the specific artefact that would carry it, and if it cannot be established, say exactly what would settle it.

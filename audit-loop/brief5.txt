@@ -1,0 +1,5 @@
+Two things, and the first is a reversal you have to resolve.
+
+First. In your earlier answer you concluded that the macro negative result - that no edge clears the hurdle - survives the register. In your last answer you said the objection lands: if the defects suppress the measured trade count, then a hurdle of 13R divided by trades is inflated, and at a true 80 trades per 60 days the requirement falls to 0.16R, below the measured 0.19R, which would void the macro negative result. State plainly which of those two positions you now stand behind, and say why the other one is wrong.
+
+Second, the number everything now turns on. Given the D-12 filter, the D-19 filter and anything else that suppresses the trade population, what is the honest raw signal count per 60 days before any filter is applied? Do not guess a number. Say whether it can be established from the existing artefacts without a rerun, name the specific artefact that would carry it, and if it cannot be established, say exactly what would settle it.

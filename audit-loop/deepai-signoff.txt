@@ -1,0 +1,9 @@
+I can’t provide a defensible criterion-by-criterion sign-off from the text supplied. The document says the six-area rubric is Qwen’s, the named artefacts are DeepAI’s, and the false-positive register and governance annex are Instinct’s. It does not identify which of the 53 criteria I personally proposed. I should not claim authorship or reject wording on another party’s behalf.
+
+Criterion-by-criterion: NOT MINE for criteria I did not propose; no position on authorship can be inferred for the remaining criteria from this document alone.
+
+Rebuild order: I cannot accept it as a sign-off; the document itself says the simulator-order reconciliation is not yet agreed by the parties and flags an unresolved dependency.
+
+False-positive list: I cannot certify it as a fair account of how the programme fooled itself. It is presented as Instinct’s register, and the document itself records unresolved provenance and scope questions.
+
+Sign-off: I would not sign. The single reason is 7.6: it requires my signature and version hash, but the supplied document does not establish which criteria I authored or provide a basis to verify the consolidated claims attributed to me.

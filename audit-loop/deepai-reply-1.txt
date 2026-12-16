@@ -1,0 +1,39 @@
+Acceptance rubric for a verified backtest
+I would treat “verified” as an empirical claim, not a label attached to a strategy or a completed document. The package itself says Gates A, B, and C are not approved, Section 8 is not cleared, the research freeze remains in place, and no experiment was run. On that stated record, it does not demonstrate a verified backtest. (Package)
+The requested order—package first, then qwen/ and deepseek/—matters. I could retrieve the package page, but the available evidence did not expose the contents of either folder. I therefore cannot fairly claim to have audited their implementations or treat them as corroboration. The assessments below are limited to evidence available from the package summary and excerpts; where details are inaccessible, I mark the criterion not demonstrated, not proven false.
+Data integrity
+Accept: Identify the exact instruments, venue/feed, bar or tick data, date range, timezone, adjustments, missing-data handling, and data-vintage/source. Provide checks or an auditable sample that rules out look-ahead, survivorship, and leakage.
+Fail: Data provenance or transformations are unclear; the test uses future information, revised data without disclosure, or unexplained exclusions.
+Package: Not demonstrated. The accessible package evidence does not establish data provenance or integrity checks. A preregistration or strategy register is not a substitute for evidence about the actual data used.
+Execution model
+Accept: Specify order timing, fills, spread, commissions, slippage, latency, market impact where material, rejected/partial orders, and financing. Show that signals only use information available at the modeled decision time.
+Fail: Assume frictionless next-price fills, omit material costs, or use bar details unavailable to the strategy.
+Package: Not demonstrated. No experiment was run, and the accessible material does not establish a complete execution model or its validation.
+Statistical inference
+Accept: Report the number of independent observations, uncertainty intervals or appropriate tests, dependence-aware inference, and a genuinely untouched evaluation period or equivalent out-of-sample design.
+Fail: Rely on headline returns, Sharpe, or a single favorable backtest without uncertainty, dependence treatment, or out-of-sample evidence.
+Package: Not demonstrated. With no experiment run, there are no realized results or inferential evidence to assess.
+Multiple testing
+Accept: Disclose the full search space and all tried variants, including abandoned runs; control false discoveries or selection bias using a defensible procedure; preserve a holdout not used to choose the winner.
+Fail: Present a selected strategy while omitting the number of trials, or treat a preregistered rule as proof that no unreported exploration occurred.
+Package: Not demonstrated. The package references family rules and parallel implementations, but the available evidence does not show a complete trial ledger or adjustment for selection across strategies and variants.
+Risk model
+Accept: Define sizing, leverage, stop/exit logic, drawdown and loss limits, and treatment of gaps, tail events, and correlated exposures. Report risk-adjusted results and stress tests under plausible adverse execution and market conditions.
+Fail: Show returns without a complete exposure model, or depend on stops/fills that cannot be assumed in real markets.
+Package: Not demonstrated. The accessible evidence does not establish a tested risk model or stress results.
+Reproducibility
+Accept: Provide runnable code, fixed data inputs or verifiable data references, configuration, dependency/environment versions, seeds where relevant, and logs/results that reproduce the reported numbers.
+Fail: Provide prose or code fragments without a reproducible run, or results that cannot be tied to a specific code/data/configuration version.
+Package: Not demonstrated. It names implementation files and says the documents are complete and merged, but also explicitly says no experiment was run. Named files do not establish a reproducible result; I could not inspect qwen/ or deepseek/ from the available retrieval.
+Conclusion: On the evidence available, none of the six criteria is shown to pass. That is not a finding that every underlying file is defective; it is a finding that the package does not establish a verified backtest—and its own stated gate status reinforces that conclusion.
+Single change that would most improve credibility: Run and publish one fully auditable, preregistered evaluation on a genuinely untouched holdout, including the exact data, execution assumptions, complete trial history, risk results, and a reproducible run artifact.
+Fireworks
+SPONSORED
+Up to 4x higher throughput on open models – Custom kernels, speculative decoding, and disaggregated prefill keep latency low as traffic grows.
+Try Now
+Deleting a Character
+Are you sure you want to delete this character?
+This action cannot be undone.
+Delete
+Cancel
+×

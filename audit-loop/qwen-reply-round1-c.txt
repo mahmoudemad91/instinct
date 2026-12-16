@@ -1,0 +1,54 @@
+Thinking completed
+Based on a rigorous, adversarial reading of the AUDIT-DEFECT-REGISTER.md, here are the answers to your three questions. I do not accept the register’s own severity ordering; a rebuild must be prioritized by systemic impact and threat to the core thesis, not by the author’s initial categorization.
+1. Void vs. Surviving Verdicts
+Void Verdicts (Specific Dependencies):
+All F6 (Opening Range) results: Void due to D-01. The Crabel stretch calculation includes the current day’s range, meaning the entry trigger is a function of the day’s own outcome. Affects register rows 90, 93, 95, 101, and all F6 pooled/best-cell claims.
+All 56-shape sweep t-statistics and R60 projections: Void due to D-07. Overlapping positions are treated as independent draws, artificially inflating the t-statistic and the 60-day return projection. The precision claims in the register are mathematically invalid.
+Session-based shapes (91, 92, 94, 96, 97, 98, 99, 100): Void due to D-13 combined with D-02. Evaluated on 4-hour bars, the declared 1- or 2-hour session windows are actually 4 to 8 hours wide and shift by an hour twice a year due to the timezone bug.
+F2 and shapes 41–44 (Pivot/Level based): Void due to D-14. "Previous day high/low" is calculated using the UTC label date, not the London trading day, misaligning the reference level for ~7.5 months of the year.
+Round-number level shapes (33, 34, 35, 36, 45) and F2: Void due to D-16. The round-number level is computed from the current bar’s low, making the "support" test partly definitional rather than a test of a prior level.
+F4 (Order Block) results: Void due to D-15. The scan gives each block exactly one bar to be touched and has no maximum age limit, making the trade population a non-random artefact of list iteration order.
+The 60-day challenge pass/fail verdicts (Sizing Study): Void due to D-10 and D-17. The simulation fails to test the intrabar daily loss limit or inactivity rules (D-10), and incorrectly sets the Phase 2 target based on the Phase 1 closing balance rather than the initial account size (D-17).
+The claim that "the 1% risk ceiling is a tested constraint": Void due to D-11. The 1% figure is merely a swept input parameter; no code exists to enforce it as a hard ceiling, making any textual claim that the strategy "failed at the 1% limit" unsupported.
+The "Trailed" Trade Book (all 4 cells): Void due to D-12. The published book is a post-hoc filtered subset (exit_kind == 'trailed'). Signals that did not generate a trailed leg are silently dropped, and the choice of exit is made ex post without a pre-committed rule.
+Any reliance on the "two-implementation gate" as proof of correctness: Void due to D-08 and D-09. The gate does not compare exit prices or net R (D-08), and shared specification errors (like D-01) pass the gate cleanly by design (D-09).
+Surviving Verdicts:
+The macro conclusion: "No tradeable edge found" / "Nothing clears the 13R/60-day hurdle". This survives. The defects that have a determinate directional bias are overwhelmingly punishing (see below). The gap between the required ~0.32R/trade and the measured ~0.19R/trade (or negative) is too vast to be bridged by correcting these bugs.
+Intrabar stop/target testing, gap handling (outside engine5.py), and cost application. The audit explicitly verifies these mechanics as "sound" across the family and shape modules. The scoring of a valid trade is largely intact.
+The exclusion of GRXEUR. The vendor data break remains a valid reason for its exclusion.
+2. Flattering vs. Punishing Defects & Net Direction
+Flattering Defects (Inflate performance or credibility):
+D-05: engine5.py A2 records the breakout level as the entry price, ignoring gaps through the level. This credits the trade with a better price than was achievable, shrinking risk and inflating gross R. (Directly flatters XAUUSD_A2, 27.4% of the book).
+D-06: engine5.py D1 gates on a session range that includes the current day. This mechanically selects days that turn out to have small ranges, lowering the stop-out rate artificially.
+D-08 & D-09: The two-implementation gate fails to check exit prices and allows shared errors to pass. This flatters the perceived robustness of the codebase, not the P&L directly.
+D-10: The sizing study ignores intrabar daily loss limits and inactivity. This unambiguously flatters the pass rate by failing to count breaches that would occur in real time.
+D-16: Round-number levels derived from the current bar flatter the number of trades (generating more signals), though the effect on mean R is indeterminate.
+Punishing Defects (Deflate performance or increase breach rate):
+D-03: engine5.py C2 and D3 enter at the close of the bar whose range is then tested. Because the engine has no target, this same-bar test can only produce stop-outs, recording exactly -1R or worse. Unambiguously punishing.
+D-17: Phase 2 target is priced off the Phase 1 closing balance (which is ≥108% of initial), making the Phase 2 target larger than the specification dictates. This understates the pass rate.
+D-18: The block simulation assumes every trade, including winners, first went one full R against. This artificially inflates modelled drawdown and breach rates, understating the pass probability.
+Net Direction Determination:
+Yes, the net direction across the whole programme can be determined: the programme’s failure is likely understated, not overstated.
+The most severe mechanical defects with a determinate direction (D-03, D-17, D-18) are punishing. The sizing study, which forms the basis of the 60-day challenge verdict, artificially inflated the pass rate by ignoring intrabar breaches (D-10) while simultaneously inflating the drawdown (D-18) and the target (D-17). If corrected, the pass rate would be even lower. The only major flattering defect on the primary trade book is D-05, which affects a single cell (A2). The indeterminate defects (e.g., timezone shifts, look-ahead in F6) are highly unlikely to generate a uniform, massive +10R swing across all instruments to bridge the 13R gap. The core thesis holds.
+3. Minimum Rebuild (Reordered by Systemic Impact)
+I reject the register’s "Critical / High / Medium / Low" ordering. A rebuild must prioritize defects that poison the entire data foundation, invalidate the core thesis, or corrupt the primary artefacts. Strategy-specific bugs come last.
+Priority 1: Fix the Data Pipeline Timezone (D-02)
+Why first: This is the foundation. If timestamps are wrong by an hour for 7.5 months of the year, every session-based rule, daily aggregation, and 4-hour bar is misaligned with reality. No other rebuild matters if the underlying time index is hallucinated.
+Action: Replace tz_localize('America/New_York') with a fixed UTC-5 offset (Etc/GMT+5) before converting to London time.
+Priority 2: Fix the Sizing/Risk Simulation (D-10, D-17, D-18)
+Why second: The programme’s headline claim is about passing a 60-day funded challenge. The current simulation is fundamentally broken: it ignores intrabar daily limits, uses the wrong Phase 2 baseline, and artificially inflates drawdowns. It cannot be trusted to evaluate any strategy.
+Action: Rewrite sim_sizing.py to track intrabar equity against the daily limit, reset Phase 2 to the initial account size, and use actual recorded adverse excursion (or a validated, non-punishing proxy) instead of a hardcoded 1R floor for winners.
+Priority 3: Fix the Primary Trade Book Exit Logic (D-12, D-05)
+Why third: The published "book" is a post-hoc filtered subset, dropping valid signals arbitrarily. Furthermore, the largest cell (XAUUSD_A2) has a known, flattering gap-entry bug.
+Action: Modify engine5.py to apply the gap-adjusted entry (max(open, level)) for A2 (and all breakout variants). Modify rebuild.py to pre-commit to a single, declared exit rule before the trade is evaluated, outputting all valid exits with their true exit_kind, rather than filtering ex post.
+Priority 4: Repair the Two-Implementation Gate (D-08, D-09)
+Why fourth: The gate currently provides a false sense of security. It must be tightened before any strategy-level fixes can be trusted.
+Action: Update the gate assertion to require exact matches on entry price, exit price, exit timestamp, and net R. Document explicitly that this only catches implementation drift, not shared specification errors.
+Priority 5: Fix Specific Strategy Logic Errors (D-01, D-06, D-13, D-14, D-15, D-16)
+Why fifth: These are isolated to specific families/shapes. They must be fixed, but they do not poison the entire pipeline or the core risk thesis.
+Action:
+F6 (D-01, D-06): Lag the stretch and rank calculations by 1 full day.
+Session shapes (D-13): Rewrite to evaluate on 1-minute or 15-minute data for precise session windows, not 4-hour bars.
+F2/Shapes (D-14, D-16): Ensure pivot and round-number levels are derived strictly from t-1 or earlier.
+F4 (D-15): Add a maximum age limit to order blocks and a multi-bar touch window.
+This reordered rebuild ensures that when the code is finally run, the time is correct, the risk model is honest, the trade book is complete, the validation is rigorous, and the strategies are logically sound.

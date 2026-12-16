@@ -1,0 +1,15 @@
+First: The Resolution of the Reversal
+I stand plainly behind the first position: the macro negative result survives.
+The objection I articulated in the previous turn is wrong because it relies on a fatal conflation of two different data points from the audit. It hypothetically paired the in-sample Donchian edge (+0.19R) with an inflated trade count to beat the hurdle. However, the audit register explicitly establishes that this +0.19R edge is an in-sample artifact that collapses to -0.0137R on unseen instruments.
+The actual fastest rule measured out-of-sample (the Tokyo-session cell) has a measured edge of +0.053R at roughly 41 trades per 60 days. Even if the D-12 and D-19 defects were suppressing the trade count by a massive factor of two (e.g., inflating the true count to 82 trades per 60 days), the hurdle would only drop from 0.317R to roughly 0.158R. The measured out-of-sample edge of 0.053R would still be a factor of three short of that lowered hurdle. The gap between the required edge and the measured edge is driven by the strategy's actual out-of-sample performance, not merely by an artificially inflated denominator. Fixing the trade-count defects cannot bridge a factor-of-three-to-six shortfall when the underlying edge is near-zero or negative.
+Second: The Honest Raw Signal Count
+Can it be established from the existing artefacts without a rerun?
+No. It cannot be established.
+Why:
+The audit register explicitly states that the number of dropped signals due to the D-12 filter is an "unknown number" and that its volume is "not knowable without a run." The only trade-book artefact preserved in the repository is results/book/book4_rebuilt_full.csv. As documented in the register, this file is the product of rebuild.py line 8, which applies the hard filter: D=D[D.exit_kind=='trailed'].copy(). This permanently discards all "intraday" exit rows and any signals where the trail calculation returned NaN. Furthermore, the D-19 defect silently terminates the scan for an entire instrument once a single trade remains unresolved at the end of the file, dropping all subsequent signals. Because the unfiltered, pre-truncation engine output was not saved as a distinct artefact, the raw population is irrecoverable from the current files.
+What would settle it:
+A rerun of the relevant engine (e.g., engine5.py or the specific family/shape modules) with two explicit modifications:
+Disabling or bypassing the D-12 filter in rebuild.py so that it exports all generated rows (both intraday and trailed), rather than filtering for trailed only.
+Removing the if exit_i is None: break condition (D-19) to prevent premature scan termination at the end of the data file.
+This would generate a new, unfiltered artefact (e.g., book4_unfiltered_raw.csv). The honest raw signal count per 60 days could then be settled by directly querying the timestamp distribution of that new file, without any post-hoc suppression.
+Auto

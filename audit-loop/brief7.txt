@@ -1,0 +1,6 @@
+This is the consolidated acceptance-criteria document built from your rubric and from the other auditor's. It is 53 numbered criteria in six areas, with 14 recorded false positives from this programme and a rebuild order.
+
+The document: https://github.com/mahmoudemad91/instinct/blob/main/docs/audit/ACCEPTANCE-CRITERIA.md
+Raw text, easier to read: https://raw.githubusercontent.com/mahmoudemad91/instinct/main/docs/audit/ACCEPTANCE-CRITERIA.md
+
+We are asking for sign-off, not for approval of the research. Go through it criterion by criterion and reply with exactly one of: ACCEPT, REJECT with the specific wording you would substitute, or NOT MINE (a criterion you did not ask for and take no position on). Then state separately whether you accept the rebuild order and whether you accept the false-positive list as a fair account of how this programme fooled itself. If you would not sign it, say which single criterion is the reason and do not sign.

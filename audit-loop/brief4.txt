@@ -1,0 +1,9 @@
+Round two, from the same programme you audited a few minutes ago. You are talking to a fresh session, so here is what you said, in your own words, and it has been adopted.
+
+Your rebuild order, which the programme has taken over the author's: the timezone defect first, then the sizing and risk simulation, then the trade-book exit logic, then the two-implementation gate, then strategy-specific logic. The register is at https://github.com/mahmoudemad91/instinct/blob/main/docs/audit/AUDIT-DEFECT-REGISTER.md if you need it again.
+
+Two questions, in order.
+
+First, the liquidity-sweep family. It is a session rule - an Asian-session range and a London-open reversal - and its backtest was run on bars that sit one hour early in London for seven and a half months of the year because of the loader timezone defect. Given that, is the family's negative result void, or does it survive? Say which, then state exactly what would have to be rebuilt and rerun, in what order, to settle it: which files, which data, and the specific comparison that would decide it.
+
+Second, attack your own conclusion. You concluded that the macro negative result - that no edge clears the hurdle - survives the register, because the determinate-direction defects mostly punish rather than flatter and the gap between the required 0.32R and the measured 0.19R or negative is too large to be closed by fixing them. Give your strongest objection to that conclusion, and argue it as hard as you can, assuming the objection is right: where would the flattering defects have to be concentrated for the macro conclusion to be void, and what single number would you check first to find out?

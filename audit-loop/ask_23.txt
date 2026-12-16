@@ -1,0 +1,50 @@
+You accepted 30 of the 53 criteria in this document and marked 23 as NOT MINE, with the explicit note that NOT MINE means the test was not in your rubric and does not imply objection.
+
+The question now is different: not whether you authored them, but whether you object to any of them in substance. Below are the 23, quoted exactly. For each, answer OBJECT or NO OBJECTION, one line each, and where you answer OBJECT give the wording you would substitute. A criterion you would test with different words but not different meaning is NO OBJECTION - say so rather than rewording it.
+
+**1.8 No duplicate rows in any result table.** Satisfied by: a recorded check that every published grid has no duplicated rows. Current state: **FAIL** on at least one grid, where rows appear twice. See FP7.
+
+**1.9 The thinning period is quantified from the data.** Satisfied by: bar counts by year and by hour for the affected instrument-years, produced by the declared pipeline. Current state: **NOT DEMONSTRATED**. The counts are carried from a report with no surviving artefact. See FP14.
+
+**2.7 Time of day on every trade.** Satisfied by: entry and exit timestamps carrying a time, not only a date, for every row. Current state: **FAIL** for the published book, which is date-only; **PASS** for one family dump that carries hour-level timestamps.
+
+**2.8 The exit reason is the real reason.** Satisfied by: an exit-reason field distinguishing at least stop, target, trailing stop and time, with the distribution reported. Current state: **FAIL**. The published book reads `trailed` on every row while the engine emits two distinct kinds. See FP10.
+
+**2.9 The book is a straight dump of the engine.** Satisfied by: row counts and exit-reason distribution matching what the engine emits, and any filtering between engine and book declared with its rule and its count. Current state: **FAIL**. Register defect D-12: `rebuild.py` line 8 keeps only `exit_kind=='trailed'` rows, so intraday exits and signals with a NaN trail vanish.
+
+**2.10 One position at a time, and the overlap rule declared.** Satisfied by: a statement of whether overlapping signals are skipped, stacked or netted, and a trade count consistent with it.
+
+**2.13 Filters are declared before the run and applied in the ledger.** Satisfied by: every filter that can remove a signal written down with its parameters before the cell is run, and each appearing as a reason code in the ledger.
+
+**2.14 The end-of-data break is flagged, not dropped.** Satisfied by: signals whose exit cannot be resolved before the data ends recorded with that reason, and the count reported beside the trade count. Current state: **FAIL**. Register defect D-19: the scan terminates for an entire instrument when a single trade is unresolved, silently dropping every later signal.
+
+**2.15 The raw count per 60 days is a first-class reported number, as a rate and as a distribution.** Satisfied by: for every cell, the raw signal count per 60 calendar days before filters, reported both as a mean rate over a stated calendar convention and as a distribution over non-overlapping 60-day blocks, with the hurdle computed from the raw and the executable count so the effect of the filters on the hurdle is visible. Current state: **NOT DEMONSTRATED**. Neither chatbot will produce a count without a rerun, and DeepAI says plainly that it will not guess.
+
+**3.2 The block definition is declared before the run.** Satisfied by: the resampling unit, the replicate count, the seed and the treatment of empty blocks written down in advance and present in the output.
+
+**3.4 The 60-day return is scaled from non-overlapping opportunities.** Satisfied by: R60 computed from non-overlapping portfolio opportunities, or a statement that the scaling assumes independence and is therefore an upper bound. Current state: **FAIL**. Qwen voids the R60 projections for this reason.
+
+**4.6 No post-hoc change to the test or the verdict.** Satisfied by: every test and verdict registered before the data was seen; a change after the fact is a new registration with its own bar, and the old verdict stands as recorded. See FP4 and FP12.
+
+**5.2 The status of the one percent limit is declared where the conclusions are.** Satisfied by: a statement in the findings, not only in an appendix, of whether the one percent per-trade limit was treated as a binding constraint or a guideline, which document was treated as governing, and what the conclusion becomes under the other reading. Current state: **FAIL**. Register defect D-11: the cap is a swept input and no code enforces it, while the headline describes results as failing at it. See FP11.
+
+**5.4 The sizing simulation's parameters are declared, swept and enforced where claimed.** Satisfied by: the risk fraction, lot quantisation, minimum lot and position limit named, the sweep over risk levels reported, and the line that applies each constraint identified. Current state: **FAIL**. Register defects D-10, D-17 and D-18: the daily loss limit and inactivity are not simulated, the phase-2 target is sized from the phase-1 closing balance, and every trade including winners is given a one-R adverse excursion. Both chatbots void the pass/fail verdicts on these grounds; they disagree on the net direction, which is recorded in section 4.
+
+**5.5 Breach accounting is timestamped or labelled approximate.** Satisfied by: daily-loss and drawdown breach counts computed from timestamped records, or, where only date-only data exists, labelled approximate with the direction of the resulting error stated.
+
+**5.6 The platform day is reconstructable or the limitation is stated.** Satisfied by: the reset boundary applied at the documented hour, or an explicit statement that the data cannot locate it and that no breach count from it estimates the true breach probability.
+
+**6.4 No critical directory or file is absent from the repository.** Current state: **FAIL**. The audit found the deepseek directory missing at the time of its review, which has since been fixed, and the original result files are acknowledged as destroyed and rebuilt.
+
+**6.5 One trade can be reproduced end to end by hand.** Satisfied by: a worked example in the repository taking a single trade from raw minute bars through the fill, the stop and the exit to the R, with the arithmetic shown. This is the check Qwen calls the single most impactful change; it is satisfiable today for one family, using the 235-minute sample and the 857-row export, and it does not require a rerun.
+
+**7.1 The permitted verdict language is fixed.** Satisfied by: every verdict reading "survives provisionally" or "fails provisionally", with the criteria it rests on named beside it. "Verified", "proven", "confirmed" and "significant" without a criterion reference fail.
+
+**7.2 Each verdict names what it does and does not satisfy.** Satisfied by: every verdict listing the criteria that are PASS and those NOT DEMONSTRATED.
+
+**7.4 A verdict is never strengthened by a later unregistered analysis.** Satisfied by: a result appearing after the verdict being recorded as a separate observation, not folded in.
+
+**7.5 Nothing reaches the owner as verified.** Satisfied by: every message reporting a result using the provisional language and naming the criteria behind it.
+
+**7.6 Three-party sign-off is recorded.** Satisfied by: this document carrying a signature block for Instinct, Qwen and DeepAI, with a date and the version hash each signed; a later edit without a new signature is a defect in the document.
+

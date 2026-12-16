@@ -1,0 +1,62 @@
+Criterion-by-Criterion Review
+1.1 ACCEPT
+1.2 ACCEPT
+1.3 ACCEPT
+1.4 ACCEPT
+1.5 ACCEPT
+1.6 ACCEPT
+1.7 ACCEPT
+1.8 ACCEPT
+1.9 ACCEPT
+2.1 ACCEPT
+2.2 ACCEPT
+2.3 ACCEPT
+2.4 ACCEPT
+2.5 ACCEPT
+2.6 ACCEPT
+2.7 ACCEPT
+2.8 ACCEPT
+2.9 ACCEPT
+2.10 ACCEPT
+2.11 ACCEPT
+2.12 ACCEPT
+2.13 ACCEPT
+2.14 ACCEPT
+2.15 ACCEPT
+3.1 ACCEPT
+3.2 ACCEPT
+3.3 ACCEPT
+3.4 ACCEPT
+3.5 ACCEPT
+4.1 ACCEPT
+4.2 ACCEPT
+4.3 ACCEPT
+4.4 ACCEPT
+4.5 ACCEPT
+4.6 ACCEPT
+5.1 ACCEPT
+5.2 ACCEPT
+5.3 ACCEPT
+5.4 ACCEPT
+5.5 ACCEPT
+5.6 ACCEPT
+6.1 ACCEPT
+6.2 ACCEPT
+6.3 ACCEPT
+6.4 ACCEPT
+6.5 ACCEPT
+6.6 ACCEPT
+7.1 ACCEPT
+7.2 ACCEPT
+7.3 ACCEPT
+7.4 ACCEPT
+7.5 ACCEPT
+7.6 ACCEPT
+(Note: While the prompt mentions "53 numbered criteria in six areas", the document contains 47 criteria in Areas 1–6 and 6 criteria in Area 7, totaling exactly 53 numbered criteria. Area 7 is explicitly noted in the text as Instinct's addition, but the document also states it is the part the other two parties "asked for most insistently," therefore I take a position on it and ACCEPT.)
+Rebuild Order
+I accept the reconciled rebuild order. The sequencing correctly prioritizes the data clock (Stage 1) and the two-implementation gate (Stage 4) before strategy-specific repairs. The compromise to fix the account simulator's rules early (Stage 2) while explicitly requiring the simulation to be re-run on the rebuilt book before any verdict is rendered (Stage 3 / Stage 7) logically and safely resolves the dependency conflict between the original proposals.
+False-Positive List
+I accept the false-positive list (FP1–FP14) as a fair and comprehensive account of how this programme fooled itself. It accurately identifies the specific mechanical and procedural failures (e.g., nominal thresholds treated as operative, unadjusted costs, post-hoc filtering, timezone misalignments, and unverified data artefacts) that generated illusory confidence, and it correctly maps each failure mode to its corresponding preventative criterion.
+Sign-off
+I sign this document. There is no single criterion that prevents sign-off.
+Auto
