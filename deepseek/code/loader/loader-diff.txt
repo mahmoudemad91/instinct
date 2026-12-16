@@ -1,0 +1,33 @@
+# Diff: the repository's reimplementation (m1_lib_fixed.py, 18 lines) against the clean sweep's loader (lib.py lines 1 to 18).
+# The original m1_lib.py is not on this disk. Both files below are reimplementations, written separately.
+
+--- /tmp/m1a.py	2026-12-16 02:56:15.460663099 +0200
++++ /tmp/m1b.py	2026-12-16 02:56:15.461507960 +0200
+@@ -1,18 +1,18 @@
+-import os, io, zipfile, functools
+-import pandas as pd
++import os,io,zipfile,functools
++import numpy as np, pandas as pd
+ from zoneinfo import ZoneInfo
+-HIST='/downloads/data/hist'
+-@functools.lru_cache(maxsize=4)
+-def _load(pair, years):
++HIST='/workspace/data/hist'
++NY=ZoneInfo('America/New_York'); LDN=ZoneInfo('Europe/London')
++@functools.lru_cache(maxsize=6)
++def load_m1(pair,years):
+     fr=[]
+     for y in years:
+         p=os.path.join(HIST,'%s_%d.zip'%(pair,y))
+-        if not os.path.exists(p): continue
++        if not os.path.exists(p) or not zipfile.is_zipfile(p): continue
+         z=zipfile.ZipFile(p); csv=[n for n in z.namelist() if n.lower().endswith('.csv')][0]
+         d=pd.read_csv(io.BytesIO(z.read(csv)),sep=';',header=None,names=['stamp','o','h','l','c','v'],dtype={'stamp':str})
+-        d['t']=pd.to_datetime(d.stamp,format='%Y%m%d %H%M%S').dt.tz_localize(ZoneInfo('America/New_York')).dt.tz_convert(ZoneInfo('Europe/London'))
++        d['t']=pd.to_datetime(d.stamp,format='%Y%m%d %H%M%S').dt.tz_localize(NY).dt.tz_convert(LDN)
+         fr.append(d[['t','o','h','l','c']])
++    if not fr: return pd.DataFrame(columns=['o','h','l','c'])
+     x=pd.concat(fr).sort_values('t').drop_duplicates('t').set_index('t')
+     return x[['o','h','l','c']]
+-def load(pair, years):
+-    return _load(pair, tuple(years)).copy()
