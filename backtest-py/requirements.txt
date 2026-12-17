@@ -1,0 +1,4 @@
+backtesting==0.6.5
+numpy==2.2.6
+pandas==2.3.3
+bokeh==3.9.2

@@ -1,0 +1,35 @@
+==========================================================================
+Monday long - EURUSD, long only, one entry per week
+==========================================================================
+data file        : eurusd_5m_2011_2025.csv
+bar size         : 0 days 00:05:00 (median bar spacing)
+date range       : 2011-01-02 17:00 to 2025-12-31 16:55 (15.0 years)
+rows             : 1,109,564   trading weeks: 783
+entry / exit     : week_open / barriers
+cost             : 1.8 pips round trip = spread 0.50 pip/side + commission 0.40 pip/side
+--------------------------------------------------------------------------
+trades                   : 782
+win rate                 : 53.1%  (415 wins)
+avg R per trade (gross)  : +0.095
+avg R per trade (net)    : +0.035
+avg pips per trade (gross): +2.85
+avg pips per trade (net) : +1.05
+avg holding period       : 14.7 hours (0.61 days)
+exit reasons             : target 415 (53.1%), stop 361 (46.2%), time 6 (0.8%)
+final equity             : 12,620.31 (+26.20%)
+max drawdown             : -35.99%
+buy & hold return        : -11.98%
+same-bar barrier deferrals: 3 trade(s) opened on a gap where the stop and target sat in the entry bar; backtesting.py moved them to the next bar
+--------------------------------------------------------------------------
+two-phase challenge (8% then 5%, static 10% floor, 1% risk)
+starting indices         : 782
+phase 1 pass             : 77.0%
+phase 2 given phase 1    : 90.5%
+joint pass               : 69.7%
+--------------------------------------------------------------------------
+cost sensitivity
+ cost (pips)  trades   win %  pips/trade   R net   final equity  joint pass
+         1.0     782   53.6%       +1.71  +0.057         15,013       70.7%
+         1.8     782   53.1%       +1.05  +0.035         12,620       69.7%
+         2.5     782   52.4%       +0.36  +0.012         10,562       67.3%
+trade log written to     : trades_week_open.csv
