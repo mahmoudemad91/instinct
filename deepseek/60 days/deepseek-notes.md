@@ -328,3 +328,7 @@ The pre-registration, the three amendments and the hash log are committed alongs
 - [AMENDMENT-2-78dba460.md](evidence/AMENDMENT-2-78dba460.md)
 - [AMENDMENT-3-acba3de4.md](evidence/AMENDMENT-3-acba3de4.md)
 - [PREREG_HASH-9a7caf3a.txt](evidence/PREREG_HASH-9a7caf3a.txt)
+
+The results file behind the tables is committed in the same folder:
+
+- [stats.csv](evidence/stats.csv)
