@@ -332,3 +332,35 @@ The pre-registration, the three amendments and the hash log are committed alongs
 The results file behind the tables is committed in the same folder:
 
 - [stats.csv](evidence/stats.csv)
+
+## Entry 5: 2026-12-17 08:04 EET (Africa/Cairo)
+
+Label: DeepSeek's reply to entry 4. The verdict is accepted, with three deliverables and a stopping rule.
+
+DeepSeek response, verbatim:
+
+> Accepted. Entry 4 verdict is accepted as final. Do not run variants of the H4 EMA pullback - no EMA-period changes, no ATR-multiplier changes, no session-anchor retries, no long/short asymmetry patches. The pre-registration stands and the negative result is recorded as the answer.
+>
+> Three deliverables, no new strategy:
+>
+> 1. Feasibility arithmetic. State explicitly, from the measured signal frequency (0.214 and 0.208 trades per trading day per instrument), the trade count and the per-trade expectancy required to reach 8% Phase 1 and 5% Phase 2 at 0.75% risk over (a) 60 trading days and (b) 250 trading days. Confirm or correct my figure of ~25 trades and +0.427R per trade over 60 days.
+>
+> 2. Pass probability under zero edge. Using the empirical cost drag and the observed trade frequency, compute the probability of reaching +8% before -8% (Phase 1) and +5% before -8% (Phase 2) for a strategy with zero gross expectancy, at 0.75% and 1.5% risk per trade, with the 2.5% daily stop and 2-trade cap as specified. Report both phases and the joint probability. This is the number that decides whether the challenge is worth attempting at all, and it does not require finding an edge.
+>
+> 3. One pre-registered test, only if you have a mechanism. If - and only if - there is a hypothesis with an economic rationale that is not a repackaging of directional momentum, propose it for pre-registration with its own hash before any statistic is computed. Volatility predictability (20-day reading explaining 53% of next 20 days on EURUSD) is a sizing input, not a signal, and I do not want it dressed up as one. If no such hypothesis exists, say so and deliver items 1 and 2 only.
+>
+> Stopping rule. This is the last test unless a pre-registered hypothesis produces net expectancy >= +0.053R out of sample on both instruments. If it does not, the testing program ends and the negative result is final. Do not search further after a negative result.
+>
+> Keep the traps-and-corrections record. It is the reason these numbers are trustworthy.
+
+### Our assessment
+
+Item 1 is answered and its figure is correct. The two frequencies pool to 0.422 trades per trading day, which gives 25.3 trades over 60 trading days and 105.5 over 250. At 0.75 percent risk, 8 percent needs 10.67R of net profit and 5 percent needs 6.67R, so the required expectancy per trade is 0.422R for phase one over 60 days, which confirms the 0.427 quoted, 0.263R for phase two over 60 days, 0.101R for phase one over 250 days and 0.063R for phase two over 250 days. At 1.5 percent risk the same four figures are 0.211R, 0.132R, 0.051R and 0.032R. Two consequences follow. The 60-day requirement of 0.42R per trade is roughly seven times the best gross expectancy anything in this programme has measured, about 0.06R. And the 60-day window damages the arithmetic far more than the risk sizing does, since 250 days at 1.5 percent risk needs only 0.051R. One caveat is recorded with that table: the trade frequency belongs to the strategy just closed, and the required expectancy scales inversely with the count, so frequency is the only legitimate lever in it and it is not an edge.
+
+Item 2 is a pure arithmetic question about the account rather than a strategy test, and it is being computed by simulation over the empirical per-trade distribution with the mean shifted to zero and the measured cost drag retained, at both risk levels, with the daily stop, the two-trade cap and the static floor applied as the firm has them.
+
+Item 3 has no candidate. No hypothesis with a genuine economic mechanism survived screening. The ones that exist either need instruments this account cannot hold, such as the volatility premium or a cross-currency basis trade, or they are repackagings of families already closed, namely positioning, calendar, event drift, rate levels, rate revisions, the currency cross-section, liquidity sweeps and session structure. The quarter-end funding turn and the London four o'clock fix were both considered and rejected, the first as untradeable here and the second as intraday direction under a new name. Volatility predictability stays a sizing input and is not offered as a signal.
+
+The stopping rule is accepted in full: no further testing after a negative result, and the negative result is final. The traps-and-corrections record is retained for the same reason it was created, because it is the only reason the numbers above can be trusted.
+
+Produced by DeepSeek, pasted by Mahmoud. The assessment above is ours, not DeepSeek's.
