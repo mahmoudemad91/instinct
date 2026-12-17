@@ -1,0 +1,15 @@
+created_at_utc: 2026-12-17T05:52:08Z
+file: PREREGISTRATION.md
+sha256: 98bfe19307ccda74aa8baef3f24c2dff7ba14ebbc656402c2e68694bb7ccda89
+bytes: 13672
+created_at_utc: 2026-12-17T05:54:01Z
+file: AMENDMENT-1.md
+sha256: 8046c6410db1262ae7e59466909c41e626e552702a7b127045ece6344c10aaee
+created_at_utc: 2026-12-17T05:54:44Z
+file: AMENDMENT-2.md
+sha256: 7e9d1540d1d7696250158a57c1e7ceed34bf929d860795bfd32520839d85c3c9
+reason: primary sample moved to 2003-2025 (systematic Thu/Fri deletion 2001-2002); long/short split added; news-veto counts added; EMA20 crossover reading fixed
+created_at_utc: 2026-12-17T05:55:46Z
+file: AMENDMENT-3.md
+sha256: 309934575abe722788f50222126ef1d9a88735258b5eaa92a1d99e3cc3f8f3b2
+reason: bad-print cleaning rule (one 1965.0001 print in EURUSD 2001); disclosure of first-build break-even bug; ungated measurement cell O

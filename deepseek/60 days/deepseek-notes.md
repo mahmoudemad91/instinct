@@ -212,3 +212,119 @@ Two trades were re-derived end to end through a separate implementation and matc
 Traps caught and corrected, kept in the record because they are why the numbers can be trusted: the vendor's documented fixed-EST timestamp is wrong and the stamps are New York local time, resolved per year and validated on employment-report days; the obvious way of deriving that offset from the week's first bar is wrong by two hours in 2001 and 2002; the 2001 and 2002 files are structurally incomplete, with whole weekdays missing from October 2001; one non-physical EURUSD print at 1965.0001 on 2001-06-08 had to be removed or every stop in that window was corrupted; a first engine build had a break-even bug that flattered results, caught because no trade in 82 exits ever reached its target; and a first gap rule closed positions at the Friday close, treating the weekend as a data hole and cutting 21 percent of exits short.
 
 Written by us, for Mahmoud to paste back to DeepSeek. The evidence section is our own record.
+
+
+### Appendix to entry 4: full results for the H4 EMA pullback test
+
+The complete final report, reproduced in full and untrimmed. It is inside a fenced block because its tables are fixed-width text, and quoting or reflowing them would destroy the columns.
+
+````text
+NO. Net expectancy in R per trade, out of sample 2017-2025: EURUSD -0.101, GBPUSD -0.075. Gross of every cost it is still negative: -0.018 and -0.012. Nothing was tuned and no variant was hunted afterwards.
+
+WHAT WAS RUN, AND WHEN IT WAS FROZEN
+
+Pre-registration frozen at 2026-12-17T05:52:08Z, sha256 98bfe19307ccda74aa8baef3f24c2dff7ba14ebbc656402c2e68694bb7ccda89, 13672 bytes. Three amendments, each hashed before any reported statistic existed: 05:54:01Z (8046c641...), 05:54:44Z (7e9d1540...), 05:55:46Z (30993457...). Every cell, the cost model, the guard order, the day definition and the pass rule were fixed in those files. All four are attached, with the hash log.
+
+Data: HistData one-minute ASCII, 50 instrument-years, EURUSD and GBPUSD, 2001-2025. After cleaning: 8,577,412 and 8,473,253 one-minute bars. H4 built on UTC-aligned buckets at 00/04/08/12/16/20: 38,938 and 38,798 bars. Entry at the next bar's open, exit path resolved minute by minute, stop tested before target inside a minute, break-even applied from the next minute after the 1R touch.
+
+TABLE 1. Primary measurement. Guards on except the 8% halt (see table 6 for why).
+Per-trade figures in R. Sample 2003-2025, the primary sample.
+
+                    trades  win%   R gross  R net   sd(R)  cost drag
+EURUSD full           1282   25.8   -0.017  -0.081   1.095   0.064
+  in sample 03-16      798   26.1   -0.016  -0.069   1.093   0.053
+  out 17-25            484   25.4   -0.018  -0.101   1.098   0.083
+GBPUSD full           1250   25.8   -0.016  -0.070   1.069   0.054
+  in sample 03-16      733   25.5   -0.019  -0.067   1.069   0.048
+  out 17-25            517   26.3   -0.012  -0.075   1.071   0.063
+Pooled full           2532   25.8   -0.017  -0.076     -       -
+  in sample           1531   25.8   -0.018  -0.068     -       -
+  out of sample       1001   25.9   -0.015  -0.088     -       -
+
+Average trades per day: 0.153 EURUSD and 0.149 GBPUSD per calendar day, 0.214 and 0.208 per trading day. About 56 trades a year per instrument.
+
+Cost drag is 0.064R on EURUSD and 0.054R on GBPUSD, which on a typical 47-pip stop is the spread plus two pips of slippage plus the 5 dollars a lot. There is no spread assumption that rescues this: the gross expectancy is already below zero, so the break-even spread is negative. The edge is absent, not eaten.
+
+TABLE 2. Daily P&L, in percent of the day's opening equity, over days with at least one exit.
+
+                days  mean    sd   worst    p1     p5    p50    p95    p99  days<=-2.5%  days<=-5%
+EURUSD          1262  -0.06  0.83  -1.64  -0.86  -0.80  -0.55   1.38   1.45      0            0
+GBPUSD          1225  -0.05  0.82  -1.94  -1.37  -0.79  -0.41   1.38   1.44      0            0
+
+Worst day -1.64% and -1.94%. No day breaches the 5% daily limit, and none comes close. Longest run of consecutive losing days: 16 on EURUSD, 27 on GBPUSD.
+
+TABLE 3. Long versus short, net R per trade.
+
+EURUSD  long  625 trades  27.0% win  -0.040     short 657 trades  24.7% win  -0.120
+GBPUSD  long  654 trades  25.2% win  -0.094     short 596 trades  26.5% win  -0.044
+
+The sides differ by about 0.08R inside each instrument and the sign flips between instruments: EURUSD shorts are the worse side, GBPUSD longs are. That is what noise looks like, not an asymmetry you could trade.
+
+TABLE 4. The break-even diagnostic, identical entries and exits, break-even on versus off.
+
+                     trades  win%   R gross  R net   sd(R)  2R targets  stops  BE scratches
+EURUSD BE on           1282   25.8   -0.017  -0.081   1.095      312      950      301
+EURUSD BE off          1138   33.2   -0.012  -0.076   1.258      364      749        0
+GBPUSD BE on           1250   25.8   -0.016  -0.070   1.069      305      928      295
+GBPUSD BE off          1110   33.1   -0.028  -0.082   1.220      352      737        0
+
+Your prediction is half right. Break-even does truncate the right tail: without it the payoff distribution is wider (sd 1.26 versus 1.10 on EURUSD, 1.22 versus 1.07 on GBPUSD) and there are 52 and 47 more 2R winners. But the win rate goes UP without break-even, not down: 33.2% versus 25.8%, and 33.1% versus 25.8%. The mechanism is that with break-even on, 301 and 295 trades (about 23%) end as scratches at entry, which are losses once costs are paid; without it those trades split into full 2R wins and full 1R losses, and more of them win than lose. Net expectancy barely moves, and on GBPUSD it gets worse. Neither version is profitable.
+
+TABLE 5. Other pre-registered diagnostics. Net R per trade, full sample and out of sample.
+
+                                    EURUSD full / OOS    GBPUSD full / OOS
+O  primary                           -0.081 / -0.101      -0.070 / -0.075
+J  swap-free, 10 dollars a lot       -0.089 / -0.111      -0.073 / -0.073
+K  NY 17:00 anchored H4 bars         -0.039 / -0.089      -0.049 / -0.027
+N  EMA20 read on the current bar     -0.078 / -0.107      -0.066 / -0.075
+M  secondary sample from 2001        -0.083 / -0.105      -0.072 / -0.064
+
+Cell K is the one that matters for the boundary question. Anchoring H4 to the New York 17:00 session instead of UTC does move the result materially, from -0.017 to +0.025 gross on EURUSD, which is the brief's warning about broker boundaries confirmed on our own data. It still does not clear costs: -0.039 net. And its in-sample positive gross does not survive out of sample (-0.008 gross, -0.089 net).
+
+TABLE 6. The guarded run, exactly as specified, and the account limits.
+
+                              trades before halt   halted            equity at halt
+EURUSD, 2003-2025                    154           2005-11-18 14:02   4580
+GBPUSD, 2003-2025                    190           2006-10-16 08:36   4582
+EURUSD, from 2001                     53           2001-11-27 15:18   4588
+GBPUSD, from 2001                     36           2001-09-12 08:22   4574
+
+The 8% maximum-loss guard halts both instruments inside the first three years of the primary sample. That is a result in its own right: the strategy does not survive the account long enough to reach the out-of-sample window at all. Under the guarded run the 2017-2025 period has zero trades, which fails the pass rule on its own.
+
+On the two limits the brief asks about explicitly:
+- 5% daily loss: never breached, on any day, in any cell. Worst day -1.94%.
+- 10% total loss: breached in every ungated cell. Equity ends at 44% (EURUSD) and 50% (GBPUSD) of the 5,000 start, with a maximum drawdown of 58% and 54% on closed equity. Under the guard the strategy halts at 8% before the 10% floor is reached.
+
+TABLE 7. Why the guards are mostly inert at this frequency.
+
+The two-trades-a-day cap bound 3 times in 23 years. The 2.5% daily stop never bound. At 0.15 trades a day there is nothing for them to do. The news filter vetoed 43 entry decisions on EURUSD and 46 on GBPUSD, about two a year, roughly 3% of the signals that would otherwise have been taken: with entries only at 00/04/08/12/16/20 UTC, a 30-minute window around 08:30 New York catches the 12:00 UTC entry in the summer half of the year and nothing at all in winter, when 08:30 New York is 13:30 UTC. The filter is near-decorative at H4, and it is US-only, so euro-area and UK releases are uncovered entirely.
+
+TRAPS CAUGHT
+
+1. The timestamp trap is real, and it is the direction the brief said. Vendor documents fixed EST; the stamps are New York local time with daylight saving. Resolved per year and per DST regime, then validated on employment-report days: the largest one-minute range of the day sits exactly on the 08:30 New York minute for most report days in every year 2001-2025, and every competing offset puts it 60 minutes or more away. Winter -5, summer -4, all 25 years.
+2. The obvious way to derive that offset is wrong. Reading the week's first bar as the Sunday 17:00 open gives a two-hour error for 2001 and 2002, because the vendor's early data starts about two hours after the open. Using it would have silently shifted every H4 bar in those years. The NFP test is what settled it.
+3. The 2001 and 2002 files are structurally incomplete, not merely thin. From October 2001 the file is Monday to Wednesday only, and 2001 carries 37 Fridays out of 52 against 2002's 24. Missing whole weekdays removes entry days systematically. The primary sample is therefore 2003-2025 and 2001-2025 is reported as the declared secondary; the verdict does not depend on which you use.
+4. One non-physical print. EURUSD 2001-06-08 03:32 prints 1965.0001 against a level of 0.8497. Left in, it produces an H4 ATR of 880 pips and corrupts every stop in that window. Dropped by a stated rule (50% deviation from the 721-bar centred median), one bar on EURUSD, none on GBPUSD.
+5. My first engine build had a break-even bug that flattered the result. Once the stop moved to entry the loop re-tested the break-even trigger, which stays true beyond 1R, so the trade never reached its target check and fell through to the data-gap exit at whatever price was available. The tell was that no trade in 82 exits ever hit its 2R target. Unit-tested on synthetic paths, fixed so break-even arms exactly once, re-tested. Nothing in the tables above comes from the buggy build, and the bug made results better than reality.
+6. My first gap rule closed every position at the Friday close, which is not a data hole, it is the weekend. That cut 21% of exits short at an arbitrary price. Fixed to distinguish weekend closures from genuine holes in the input; only the holes force a close, and they now account for 20 exits in 1,282.
+7. The H4 boundary question is not academic. UTC-aligned bars and New York 17:00 anchored bars differ by 0.042R of gross expectancy on EURUSD and 0.020R on GBPUSD, and by 6 to 8 trades a year in count. Both are reported; neither is profitable.
+8. The entry rule has a genuine ambiguity. "The bar's close above EMA20, and the previous bar's close below EMA20" can measure the previous close against the previous bar's EMA20 or the current one. Both readings are reported (cell N); the difference is 0.003R on EURUSD and 0.004R on GBPUSD, so nothing here turns on it.
+9. The calendar archive has no impact rating and is US-only. The high-impact set was fixed by event type in advance (jobs, CPI, PPI, retail sales, GDP, PCE, durable goods, FOMC decisions), FOMC times had to be derived because those rows are all-day records, and coverage is 10 to 12 events a year per type with no year unfiltered.
+10. The guards make two of the requested limit checks trivial. A 2.5% daily stop means a 5% daily breach is nearly impossible by construction, and it never happened; the honest statement is that the 5% number was never in play, not that the strategy passed a 5% test.
+
+WHAT A PASS WOULD HAVE NEEDED
+
+Net expectancy of at least +0.053R per trade on both instruments out of sample, being 10.67R of profit over 200 trades at 0.75% risk. Observed: -0.101 and -0.075. The strategy is short by about 0.13R per trade on EURUSD and 0.13R on GBPUSD against that bar, and about 0.08R against merely breaking even. At the observed expectancy the account halves roughly every 1,200 trades per instrument, which is the 23-year path the ungated runs show: 5,000 to 2,192 and to 2,486.
+
+No variant was run after the verdict. Cells I to N and M were fixed in the amendments before the first result existed, they are reported in full, and none of them changes the answer: every one of them is negative net out of sample except cell K on GBPUSD, which is -0.027.
+
+Attached: PREREGISTRATION.md, AMENDMENT-1.md, AMENDMENT-2.md, AMENDMENT-3.md, PREREG_HASH.txt (the hash and wall-clock log), and stats.csv (every cell, every subset, every column behind the tables above).
+````
+
+The pre-registration, the three amendments and the hash log are committed alongside this entry, referenced here by relative path:
+
+- [PREREGISTRATION-999d6161.md](evidence/PREREGISTRATION-999d6161.md)
+- [AMENDMENT-1-d6f87b56.md](evidence/AMENDMENT-1-d6f87b56.md)
+- [AMENDMENT-2-78dba460.md](evidence/AMENDMENT-2-78dba460.md)
+- [AMENDMENT-3-acba3de4.md](evidence/AMENDMENT-3-acba3de4.md)
+- [PREREG_HASH-9a7caf3a.txt](evidence/PREREG_HASH-9a7caf3a.txt)
