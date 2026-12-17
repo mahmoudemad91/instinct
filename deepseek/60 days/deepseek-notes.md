@@ -1246,3 +1246,29 @@ The evidence files for this entry are committed in the same folder:
 - [code-aa235815.zip](evidence/code-aa235815.zip), the nine code files the report lists
 
 The test, the report, the code and the assessment are ours.
+
+## Entry 10: 2026-12-17 09:30 EET (Africa/Cairo)
+
+Label: Correction to entry 9. Every date the statistics printed was 33 years early, and the halt dates and counts are corrected here.
+
+This is a dated correction, not a new test. Entry 9 is left exactly as it was written and stands as the record of what the run printed at the time. What follows supersedes its dates and its halt counts, and nothing else.
+
+What was wrong. Trade times are stored as minutes since 2003-01-01 UTC, and two date fields added them to 1970-01-01 instead, so every date printed from the stats function came out 12,053 days early, which is 33 years. That produced the impossible "between 1970 and 1991" halt range, and it moved every worst-day date in the tables back by the same 33 years. The worst-day R values were never affected, because they are sums of R and never touch a date.
+
+Corrected facts, which are the numbers the record now carries:
+- H4 column: all 24 cells halt, between 2003-01-20 and 2013-11-15, so the entire column dies before its own out-of-sample period opens.
+- D1 column: 17 cells halt, between 2005-03-21 and 2021-06-16. Twelve halt before 2017 and five inside the out-of-sample window.
+- Five cells never halt: both C7 cells, GBPUSD C4, and the two C1 cells that have no usable trade sample.
+- 41 of 46 cells halt in total, and 36 of them halt before 2017, not the 41 that entry 9's prose implied.
+- Stated for the first time in the corrected report: for the five D1 cells that halt inside the out-of-sample window, that column contains trades an account following the rule would not have taken. All five are negative or unproven either way, so no verdict moves.
+
+What did not change. Every expectancy, trade count, win rate, cost figure, confidence interval, stability flag and verdict in entry 9 stands. The fix was an epoch patch plus exact inverse re-dating of all 142 result files, verified by re-running four cells from scratch with the patched engine and matching them to the minute.
+
+The four evidence files for this entry supersede the corresponding files from entry 9. Nothing from entry 9 is deleted, so both versions stay readable side by side:
+
+- [REPORT-5e56cbc5.md](evidence/REPORT-5e56cbc5.md) supersedes REPORT-ce7ded10.md
+- [table-4fed2013.md](evidence/table-4fed2013.md) supersedes table-3073c8a5.md
+- [results-fd8a6051.json](evidence/results-fd8a6051.json) supersedes results-f5cb0b0c.json
+- [code-7ef3f2a1.zip](evidence/code-7ef3f2a1.zip) supersedes code-aa235815.zip
+
+This correction is ours, written against our own entry 9, and it is not a DeepSeek response. The assessment in entry 9 stands; only its dates and halt counts are superseded here.
