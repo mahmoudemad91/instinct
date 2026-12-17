@@ -2039,3 +2039,23 @@ Two caveats are recorded and both matter. GBPUSD declines in point estimate but 
 One item belongs in the record as a data warning rather than a finding. HistData documents its timestamps as fixed EST without daylight saving, and they are not: the Friday close stamps 16:59 and the Sunday open 17:00 in both January and July, and in 14-25 March 2016, when US daylight saving is on and European is not, the London-open spike moves from stamp hour 3 to stamp hour 4. The stamps are US Eastern local time with daylight saving. Entries 7, 8, 9 and 11 each verified their clock against the employment report or the weekend gap and are consistent with this, but any older work that applied a fixed five-hour offset to this source is an hour out through the summer, and that warning is written here so nobody reuses it.
 
 The test, the report, the code and the assessment are ours.
+
+## Entry 14: 2026-12-17 10:49 EET (Africa/Cairo)
+
+Label: Correction. Positioning was recorded as a closed family with no test behind it. Retail positioning is measured and dead, institutional positioning is the real gap, and a test of it is now running.
+
+### The defect
+
+Entries 1 (2026-12-17 07:32), 4 (07:59) and 5 (08:04) list positioning among the inputs already searched and closed. There is no test behind that claim anywhere in the record: no registered run, no number, no P&L. It is an assertion that was copied forward three times, from entry 1 into our reply in entry 4 and into DeepSeek's item 3 text in entry 5. It must not be quoted as a closed family.
+
+### What the record does hold
+
+Retail broker positioning has been tested externally and the answer is a null. fxeresearch RP-004 of 17 April 2026 covers 75,864 sentiment-extreme onset events across 27 pairs, March 2014 to December 2023 with January 2024 to March 2026 held out: MAE-first 50.3 percent against a 49.9 percent random baseline, recovery 20.7 against 21.6, and retail positioning does not Granger-cause price in any of seven majors, with information flowing from price to sentiment three to four times the reverse rate. So the retail version is measured and dead, and the causality runs the wrong way.
+
+Institutional positioning is the genuine gap. archive/research/cot1_specification_11dec-3146152a.md, dated 11 December 2026 and titled COT-1 crowded positioning reversing, says in its own header that it is NOT REGISTERED and NOT RUN, with no P&L computed. The data inventory behind it is done: CFTC legacy futures-only annual files 1986 to 2026, 41 files downloaded and hashed, usable weeks JPY 1,946, CHF 1,944, CAD 1,946, GBP 1,826, AUD 1,809 with a ten-year hole from 1993 to 2003, MXN 1,647.
+
+### Status
+
+A proper test is now running, so the gap is being closed rather than only noted.
+
+This correction is ours, written against entries 1, 4 and 5. It is not a DeepSeek response.
