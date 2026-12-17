@@ -159,6 +159,9 @@ bool GetD1(MqlRates &rates[], const int count)
    int copied = CopyRates(_Symbol, PERIOD_D1, 0, count, rates);
    if(copied < 2)
       return(false);
+   //--- make sure index 0 really is the newest bar, whatever the copy did
+   if(rates[0].time < rates[copied - 1].time)
+      ArraySetAsSeries(rates, true);
    return(true);
   }
 
