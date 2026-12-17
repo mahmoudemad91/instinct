@@ -1,0 +1,4 @@
+{
+  "prior_sha256": "8ed66f1843172345c3239f5ffdf92e2bbc4aec6192d5cdc8c4b81cfe3e99469c",
+  "scope": "Sensitivity of the fixed M5 grid to a constant modern round-trip cost of 1.95 bp. Identical timestamps, rules, direction, signals, holds, frequency, offsets and split. Retain the separate 0.66 dollars result unchanged. Recompute frame and conditional break-even capture, net and its shuffled best-of-grid null at 1.95 bp; capture distribution and p-values unchanged. Apply original 1.25x cost, frequency, reference capture and p<=0.05 gates. Freeze, then only advance qualifying cells to 2023-25 if any. Treat post-result alternative cost as sensitivity, not independent confirmation."
+}
