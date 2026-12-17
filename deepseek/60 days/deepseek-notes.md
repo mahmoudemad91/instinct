@@ -112,3 +112,63 @@ Our independent figure for exactly the setup described, on 1,326 weeks of EURUSD
 Context on the third-party pass-rate table this began from: that site's own methodology states the samples are eleven made-up traders, every one but the martingale given a real edge, never breaking their rules, with no spreads, commissions, swaps or slippage and every winner and loser the same size. Its FundingPips pages say the figure describes how the rules treat the style, not the reader's own odds. So the table measures rule fit and cannot estimate a real trader's chance of passing.
 
 Produced by the proppasscheck.com strategy builder, pasted by Mahmoud. The assessment above is ours, not the builder's.
+
+## Entry 3: 2026-12-17 07:46 EET (Africa/Cairo)
+
+Label: Implementation brief for an H4 EMA pullback on EURUSD and GBPUSD inside the FundingPips 2 Step Standard risk template
+
+DeepSeek response, verbatim:
+
+> Task: Implement and validate the FundingPips 2 Step Standard strategy described below in this repo. Do not optimize it to fit the 60-day window.
+>
+> Account rules (constraints, hard):
+> - Firm: FundingPips 2 Step Standard.
+> - Phase 1 target: 8%. Phase 2 target: 5%.
+> - Daily loss limit: 5%, measured from the higher of opening balance or opening equity, floating losses included.
+> - Max loss: 10% static.
+> - No time limit. Minimum 3 trading days per phase.
+>
+> Strategy spec:
+> - Instruments: EURUSD and GBPUSD.
+> - Timeframe: H4 only. Signal evaluated on bar close; entry at next bar open.
+> - Indicators: EMA(20, close), EMA(50, close), ATR(14).
+> - Long entry: EMA20 > EMA50, and close > EMA20, and previous bar close < EMA20.
+> - Short entry: EMA20 < EMA50, and close < EMA20, and previous bar close > EMA20.
+> - Stop loss: 1.5 x ATR(14).
+> - Take profit: 2R (2 x stop distance).
+> - Break-even: move stop to entry once trade reaches 1R.
+> - One position per instrument at a time. No pyramiding.
+>
+> Risk and guards:
+> - Risk per trade: 0.75% of equity.
+> - Max trades per day: 2.
+> - Personal daily loss stop: 2.5% - stop opening new trades for the day when reached.
+> - Max loss guard: 8% - halt strategy.
+> - No new trades after Friday 20:00 UTC.
+> - News filter: no new entries 30 minutes before or after high-impact events.
+>
+> Epistemic status (important):
+> - The risk template above is the invariant. It is derived from the account arithmetic and should not be changed.
+> - The directional entry rules are unverified. Prior testing in this repo found no directional edge surviving costs and corrected significance on these instruments. Do not assume positive expectancy. Do not tune EMA periods, ATR multiplier, or R target to make the backtest hit the targets - that is overfitting.
+>
+> Deliverables:
+> 1. Backtest with realistic spread, commission, and slippage. Report: trade count, win rate, expectancy in R, average trades per day, distribution of daily P&L, and whether any simulated day breaches 5% daily loss or 10% total loss.
+> 2. Walk-forward or out-of-sample validation, not in-sample optimization.
+> 3. A clear verdict: if expectancy after costs is <= 0, say so and do not ship. Do not present a positive backtest as evidence of an edge without out-of-sample confirmation.
+> 4. If the spec is ambiguous or the repo lacks data/costs for these instruments, stop and ask before implementing.
+
+### Our assessment
+
+The risk template holds up, and the epistemic section is the strongest part of the document. It states that the directional rules are unverified, that prior work in the repository found no directional edge surviving costs and a corrected significance bar, that the backtest must not be tuned to hit the targets, and that a positive in-sample result is not evidence without out-of-sample confirmation. That framing is correct, and it is unusual to find it written into a brief at all.
+
+The account constraints are right as verified against the firm's own pages: phase one 8 percent, phase two 5 percent, daily loss measured from the higher of opening balance or opening equity with floating losses included, a 10 percent static maximum loss, no time limit, and a minimum of three trading days per phase. The personal 8 percent halt sitting inside the firm's 10 percent floor leaves a 2 percent buffer, which is sensible.
+
+One arithmetic observation worth recording before any result is read. At 0.75 percent equity risk with a maximum of two trades a day, the 5 percent daily loss limit cannot be breached: it would take seven consecutive full-size losers inside one day. So the daily guard is inert at this risk size, and any daily P&L table will show zero breaches for a structural reason rather than because the strategy is safe. The binding constraints are the 8 percent personal halt and the firm's 10 percent floor.
+
+One mechanical feature to note rather than change. A 2R target combined with a break-even stop at 1R truncates the right tail: every winner that first reaches 1R and then retraces is stopped at zero, so the realised payoff distribution is narrower than 2R suggests while the loss distribution is unchanged. That is a legitimate design choice and has to be tested exactly as written, not adjusted, but it is the single feature most likely to explain a poor expectancy if one appears.
+
+The entry rules are genuinely untested by our prior work. What has been closed on these instruments is moving-average trend following on daily bars, Donchian breakout, opening range breakout, liquidity sweeps, hour-of-day direction, event drift, calendar structure, rate levels, rate revisions and cross-sectional currency information. An H4 EMA pullback with an ATR stop and a break-even rule is a different specification, and this brief is the first thing to arrive that is testable rather than asserted.
+
+Data and costs are available, so the brief's fourth condition, to stop and ask if the repository lacks them, is not triggered: we hold one-minute EURUSD and GBPUSD history from 2001, a news calendar, and verified spread, commission and swap figures for the account.
+
+Produced by DeepSeek, pasted by Mahmoud. The assessment above is ours, not DeepSeek's.
