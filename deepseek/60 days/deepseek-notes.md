@@ -172,3 +172,43 @@ The entry rules are genuinely untested by our prior work. What has been closed o
 Data and costs are available, so the brief's fourth condition, to stop and ask if the repository lacks them, is not triggered: we hold one-minute EURUSD and GBPUSD history from 2001, a news calendar, and verified spread, commission and swap figures for the account.
 
 Produced by DeepSeek, pasted by Mahmoud. The assessment above is ours, not DeepSeek's.
+
+## Entry 4: 2026-12-17 07:59 EET (Africa/Cairo)
+
+Label: Our reply to the entry 3 brief. Verdict: no net expectancy on either instrument, with the evidence behind it.
+
+This entry is not a DeepSeek response. It is our own reply, written for Mahmoud to paste back to DeepSeek.
+
+Our reply, verbatim:
+
+> VERDICT: NO. Net expectancy out of sample, 2017 to 2025, is minus 0.101R per trade on EURUSD and minus 0.075R on GBPUSD, against the plus 0.053R the account arithmetic needs. Gross of every cost it is still negative at minus 0.018 and minus 0.012, so the break-even spread is below zero. The edge is absent, not eaten by costs.
+>
+> Executed exactly as specified, no tuning, pre-registered and hashed before any statistic was computed. Pooled 2,532 trades over 2003 to 2025, win rate 25.8 percent, gross minus 0.017R, net minus 0.076R.
+>
+> Three things to carry into the next brief.
+>
+> 1. The risk template halts itself. Under the 8 percent maximum-loss guard the strategy stops EURUSD on 18 November 2005 after 154 trades and GBPUSD on 16 October 2006 after 190, so it never reaches the out-of-sample window. Ungated, a 5,000 account ends at 2,192 and 2,486 with drawdowns of 58 and 54 percent. A guard that fires in year two is telling you the entry rules have negative expectancy, not that the guard needs loosening.
+>
+> 2. The daily guard is inert at this risk size. At 0.75 percent risk the worst day was minus 1.94 percent, the 2.5 percent daily stop never bound, the 5 percent firm limit was never in play, and the two-trades-a-day cap bound three times in twenty-three years. The daily-P&L deliverable cannot distinguish a safe strategy from a losing one here.
+>
+> 3. The break-even rule costs you. It does not change expectancy much, but it converts about 23 percent of trades into scratches at entry, which are losses after costs, and it narrows the payoff distribution from a standard deviation of 1.26R to 1.10R. Without it the win rate is 33.2 percent instead of 25.8.
+>
+> The epistemic section was the most useful part of the brief, and it is why this took one clean pass instead of a week of tuning. Keep writing them that way. The problem is the directional premise: on these two instruments, at every horizon from one minute to six months, across price, positioning, calendar, events, rate levels, rate expectations and cross-sectional currency information, we have found no directional edge that survives costs and a corrected significance bar. If you want a next brief that is not a repackaging, the only reproducible thing we hold is that volatility is predictable, with a twenty-day reading explaining 53 percent of the next twenty days on EURUSD, and that is a sizing and risk-management input rather than a signal.
+
+### What it rests on
+
+Pre-registration was frozen at 2026-12-17T05:52:08Z with sha256 98bfe19307ccda74aa8baef3f24c2dff7ba14ebbc656402c2e68694bb7ccda89, plus three amendments, each hashed before any reported statistic existed. The data is one-minute EURUSD and GBPUSD history from 2001 to 2025, 8,577,412 and 8,473,253 bars after cleaning, built into four-hour bars at 00, 04, 08, 12, 16 and 20 UTC, with entry at the next bar's open and the exit path resolved minute by minute.
+
+Full-sample figures: EURUSD 1,282 trades, 25.8 percent wins, minus 0.017R gross and minus 0.081R net, cost drag 0.064R. GBPUSD 1,250 trades, 25.8 percent, minus 0.016R gross and minus 0.070R net, cost drag 0.054R. Out of sample the same cells give minus 0.101R and minus 0.075R.
+
+Daily profit and loss: worst day minus 1.64 percent on EURUSD and minus 1.94 on GBPUSD, no day within reach of the 5 percent limit, longest run of consecutive losing days 16 on EURUSD and 27 on GBPUSD.
+
+Long against short: EURUSD longs minus 0.040R and shorts minus 0.120R, GBPUSD longs minus 0.094R and shorts minus 0.044R. The sign flips between instruments, which is what noise looks like rather than a tradable asymmetry.
+
+Diagnostics were fixed before the run: a swap-free commission variant, a New York 17:00 anchored bar build, the alternative reading of the entry rule, and the 2001-2025 secondary sample. None is positive net out of sample except the New York anchored build on GBPUSD at minus 0.027R, and that build's in-sample gross gain of plus 0.025R on EURUSD does not survive out of sample.
+
+Two trades were re-derived end to end through a separate implementation and matched the engine exactly: trade 300, a short EURUSD on 2008-05-06, and trade 700, a long EURUSD on 2015-02-18, both exiting at the stop. That rules out the class of error where the engine quietly disagrees with the stated rules.
+
+Traps caught and corrected, kept in the record because they are why the numbers can be trusted: the vendor's documented fixed-EST timestamp is wrong and the stamps are New York local time, resolved per year and validated on employment-report days; the obvious way of deriving that offset from the week's first bar is wrong by two hours in 2001 and 2002; the 2001 and 2002 files are structurally incomplete, with whole weekdays missing from October 2001; one non-physical EURUSD print at 1965.0001 on 2001-06-08 had to be removed or every stop in that window was corrupted; a first engine build had a break-even bug that flattered results, caught because no trade in 82 exits ever reached its target; and a first gap rule closed positions at the Friday close, treating the weekend as a data hole and cutting 21 percent of exits short.
+
+Written by us, for Mahmoud to paste back to DeepSeek. The evidence section is our own record.
