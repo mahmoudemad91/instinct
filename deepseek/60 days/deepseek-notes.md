@@ -1272,3 +1272,462 @@ The four evidence files for this entry supersede the corresponding files from en
 - [code-7ef3f2a1.zip](evidence/code-7ef3f2a1.zip) supersedes code-aa235815.zip
 
 This correction is ours, written against our own entry 9, and it is not a DeepSeek response. The assessment in entry 9 stands; only its dates and halt counts are superseded here.
+
+## Entry 11: 2026-12-17 09:53 EET (Africa/Cairo)
+
+Label: The candlestick reversal grid, twelve configs P1 to P12 expanded to 23 definitions. No cell is a candidate and the family closes.
+
+Our own test, not a DeepSeek answer, on the grid Mahmoud specified. Registration FX-CANDLE-LEVEL-GRID-2026-12-17, sha256 d61809e254dece1bc1088e479c017f8dbb8db38bda00c90d9fd1e41d672e150d, 19,816 bytes, frozen at 2026-12-17T07:50:00Z after 55 synthetic unit checks, 28 simulator and 27 pattern, all passing, and before any cell touched market data. The frozen registration itself says 26 checks per suite, which was a miscount at the time it was written; because the file is hashed it has not been edited, and the corrected report states the real counts and records the discrepancy. Twenty-three definitions on both pairs plus the 17:00 New York anchored twin of every H4 UTC cell, 84 runs, none dropped.
+
+Report, verbatim:
+
+````text
+# Candlestick reversal at key levels — P1 to P12, EURUSD and GBPUSD
+
+Registration `FX-CANDLE-LEVEL-GRID-2026-12-17`, sha256
+`d61809e254dece1bc1088e479c017f8dbb8db38bda00c90d9fd1e41d672e150d`, 19,816 bytes,
+frozen 2026-12-17T07:50:00Z, before any cell was run on market data.
+84 runs: 23 definitions on both pairs, plus the 17:00 New York anchored twin of every
+H4 UTC cell. None dropped.
+
+## Verdict
+
+**No cell is a candidate. The family closes.** Not one of the 84 runs satisfies the six
+conditions registered in advance: not one has an out-of-sample interval narrower than the
+cost it has to clear, and the largest absolute out-of-sample t in the whole grid is 3.24,
+below the 3.43 that 84 tests require.
+
+The mechanism is the same one that closed the trend-pullback grid, and it is visible in
+three numbers: median gross expectancy across the 84 runs is **+0.029R**, median cost is
+**0.085R**, median net is **−0.061R**. The patterns find something. It is worth about
+0.03R a trade and the toll is 0.09R.
+
+## The cost screen, read first
+
+| | EURUSD | GBPUSD |
+|---|---|---|
+| runs | 42 | 42 |
+| median stop across runs | 41.3 pips | 47.4 pips |
+| runs with median stop < 50 pips (cost-screened-out) | 34 of 42 | 27 of 42 |
+| median cost drag | 0.085R | 0.084R |
+| median gross R | +0.010 | +0.039 |
+| median net R | −0.099 | −0.051 |
+
+61 of 84 runs fail the standing rule before their expectancy is read. The structural-stop
+configurations are dead on arrival exactly as the brief predicted: P4 pays 0.109R a trade
+on a 32-pip median stop, P7 0.092R on 38 pips, P12 0.128R on 27 pips, P1 0.085R on 41.
+Widening the stop lowers the toll — P9 at 3.0 ATR pays 0.031R on 108 pips — and does not
+create the edge to pay it.
+
+## What the whole grid did
+
+| | count |
+|---|---|
+| runs with positive gross expectancy | 54 of 84 |
+| runs with positive net expectancy, full sample | 19 of 84 |
+| runs with positive net out of sample on 30+ trades | 24 of 84 |
+| runs whose out-of-sample interval is narrower than their own cost | **0 of 84** |
+| runs halted by the 8 % guard before 2017 | 76 of 84 |
+| runs that never halt | 3 (P11 both pairs, N9 EURUSD) |
+
+Seven runs pass the cost screen and have positive full-sample net: P9 on the NY anchor
+(EURUSD +0.040), P11 (EURUSD +0.431), N8 (EURUSD +0.161, GBPUSD +0.134), N9 (EURUSD
++0.314, GBPUSD +0.160) and N8 on the NY anchor (GBPUSD +0.066). Every one of them fails
+the out-of-sample test: P11 EURUSD has 11 out-of-sample trades and an interval of ±0.894R
+against a 0.063R hurdle; N9 EURUSD has 26 out-of-sample trades and ±0.587R against
+0.043R; N8 EURUSD is +0.050R out of sample with an interval of ±0.403R against 0.054R;
+both GBPUSD cells turn negative out of sample.
+
+The full grid is in `table.md`, EURUSD as Table 1 and GBPUSD as Table 2, with every column
+the brief asks for: gross, net, cost drag, t, out-of-sample count and expectancy, interval,
+win rate, average winner and loser, trades per day, worst day, losing streak, halt date.
+
+Worst cells: P5 EURUSD −0.263R, P4 on the NY anchor EURUSD −0.239R, P5 on the NY anchor
+−0.237R, P4 EURUSD −0.218R — all the wick-inclusive and body-only engulfing variants on
+short stops.
+
+## Stability and the anchors
+
+The stability rule kills the survivors before the interval test does. Of the 84 runs,
+**15 of the 38 H4 cells change the sign of their full-sample net when the bar anchor moves
+from UTC-aligned to 17:00 New York**, and **22 of 38 change sign out of sample**. A cell
+that flips when only the bar boundaries move is noise, and most of this grid flips.
+
+The anchor effect is larger than the figure in the brief, and this is our own measurement
+rather than a citation. Across the 38 comparable cells, the median absolute change in gross
+R from moving the anchor alone is **0.052R**, the mean is 0.090R, the largest is 0.476R
+(P5 EURUSD: gross −0.146R on UTC bars, +0.239R on NY bars). P1 EURUSD is the clean example:
+gross −0.011R on UTC-aligned bars, +0.103R on NY-anchored bars, a 0.113R swing with the
+entry, stop, exit and cost rules held fixed. By the bar the user proposed — material if the
+median absolute delta exceeds 0.02R or any cell changes sign — the anchor effect is
+material, and it is material by a factor of two and a half.
+
+That cuts both ways for the family. It means the H4 conclusions in the earlier grids are
+anchor-dependent to a degree nobody had measured, and it means no H4 cell here can be read
+as a property of the pattern rather than a property of where the bar line is drawn.
+
+## P6, the AFM anchor cell
+
+Run exactly as specified: daily, pin bar or engulfing, close on the correct side of the
+50-period EMA, entry at the next open, stop 1.5 ATR, target 2R, no location filter, no
+session filter, no news filter.
+
+| | EURUSD | GBPUSD |
+|---|---|---|
+| trades | 312 | 289 |
+| median stop | 143.3 pips | 181.9 pips |
+| cost drag | 0.055R | 0.045R |
+| gross R | +0.024 | +0.004 |
+| net R | −0.044 | −0.053 |
+| t | −0.55 | −0.64 |
+| out of sample | 127 trades, −0.104R | 116 trades, −0.068R |
+| win rate | 34.3 % | 33.6 % |
+| worst drawdown | 29.8 % | 24.0 % |
+| 8 % guard halts | 2004-09-02 | 2005-01-06 |
+
+**We did not reproduce the AFM result and we are not claiming to.** Their cell is reported
+as 1,972 trades turning $10,000 into $1,256. Ours produces 601 trades across both pairs in
+23 years, loses 0.044R and 0.053R a trade, and would have hit an 8 % drawdown in 2004 and
+2005 respectively. Our number and theirs are in the same direction — both lose — but the
+trade count differs by a factor of three, so this is not a replication.
+
+What could explain the gap, stated as possibilities and not adjusted for: their sample
+period and instrument list are unknown to me and probably wider than two pairs; their entry
+may be at the pattern close rather than the next open; their pin and engulfing definitions
+may be looser than the ones registered here; and this grid applies a two-trades-a-day cap
+and one-position-at-a-time, which their EA may not. I did not tune anything to close the
+distance. If the parameters had to move to match, the match would mean nothing.
+
+## Disclosures
+
+**One engine defect, found and fixed before any number was reported.** The first run of the
+grid returned zero signals for P2 and P3. The EMA-slope filter was inverted in code: it
+tested `previous EMA > current EMA` for a rising EMA. The registered rule is "EMA(50)
+rising", so the code was wrong and the registration was right; the two cells that use the
+slope were re-generated and the whole grid re-run. Nothing else used the slope. Had it
+survived, P2 and P3 would have reported "no trades" and the trend filter would have been
+recorded as untestable when in fact it was testable. The fix is in `cells.py`; the
+registration was not amended.
+
+**One artifact, reported rather than fixed.** P8 on GBPUSD, UTC-aligned bars, is frozen
+from 2016-06-24 by a single trade. A hikkake short was filled at the close of a bar inside
+the Brexit move with the false-break high 1,597 pips away; with a 2R target 3,194 pips
+below the entry, neither the stop nor the target was ever touched, so under the registered
+"no time exit, one position at a time" rules the trade is still open at the end of the data
+and blocks every later signal. The cell has zero out-of-sample trades and cannot be a
+candidate. The same structural risk exists in every cell in this grid: a single gap or
+spike can widen the stop to the point where the trade never resolves. That is a property of
+the rule set the brief specifies, not of the data.
+
+**Swap asymmetry, carried over deliberately.** Swap of 0.4 pip a night is charged on the
+daily cells only (P6, P11), matching the two preceding grids so the cost model stays
+comparable. Intraday cells that hold across the 17:00 New York rollover are not charged
+swap, which flatters them slightly.
+
+**What was not tested.** The nested/chained inside bar (P7's "optionally 2-3 deep"), the
+20-pip nose buffer, the limit-at-level entry, the confirmation-candle entry for pin bars,
+the level-touch-count filter, the ATR-percentile filter and the session filters were all
+listed on the axes but not seeded as cells, because the twelve named configurations do not
+use them. The family verdict rests on the 23 definitions actually run. If any of those
+unseeded variants were the one that works, this grid does not know it — but nothing in the
+84 runs suggests a region of the space worth reopening.
+
+## What the record now holds
+
+Two of the largest discretionary price-action families that fit this account are closed
+systematically:
+
+- **Trend pullback**, 46 primary cells, 142 runs: no cell passes. Best daily gross 0.054R
+  against 0.123R of cost.
+- **Candlestick reversal at key levels**, 84 runs on 23 definitions: no cell passes. Median
+  gross 0.029R against 0.085R of cost, and no cell's out-of-sample interval is even
+  narrower than its own hurdle.
+
+Both were closed the same way: gross expectancy near zero across the whole parameter space,
+a cost term two to three times larger than whatever gross the patterns find, and a stability
+test that rejects the few positive cells as noise. The two grids also share a second finding
+that is worth more than either verdict: the bar anchor moves measured gross expectancy by
+about 0.05R, which is larger than any gross edge either family produced.
+
+What remains is what the user's own brief says remains: the intraday seasonality test as the
+last directional candidate, and volatility-scaled sizing as a risk-management question that
+can produce a usable result without a directional edge.
+
+## Artefacts
+
+- `PREREGISTRATION.md` — the frozen registration, every operational reading, the neighbour
+  table, the bar, the cell count and the deflation.
+- `PREREG_HASH.txt` — sha256, byte count, freeze time and the state at freeze.
+- `table.md` — four tables: EURUSD, GBPUSD, stability and anchor agreement, anchor diagnostic.
+- `results.json` — every run, every statistic, and every trade (entry, exit, gross, net, stop).
+- `summary.json` — the derived flags: cost screen, stability, anchor agreement, candidate check.
+- `code.zip` — `dl.sh`, `build.py`, `fxlib.py`, `cells.py`, `run.py`, `tablegen.py`,
+  `test_sim.py`, `test_patterns.py`, `verify.py`.
+
+Verification: 200 randomly chosen bars re-aggregated from raw M1 rows, 0 mismatches; 138
+trades re-simulated minute by minute outside the engine's exit resolution, 0 mismatches;
+no trade exits before it enters. 55 synthetic unit checks (28 simulator, 27 pattern) were
+passing before the registration was hashed. The registration says "26 checks" for each
+suite; that was a miscount on my part, the suites and their pass state are as stated here.
+````
+
+The four tables from table-95333b4a.md, rendered so they read as tables. The file itself is committed verbatim in the evidence folder, so its headings are demoted here only to sit inside this entry.
+
+### Tables — candlestick reversal grid, FX-CANDLE-LEVEL-GRID-2026-12-17
+
+Registration sha256 `d61809e254dece1bc1088e479c017f8dbb8db38bda00c90d9fd1e41d672e150d`, 19,816 bytes, frozen 2026-12-17T07:50:00Z. 84 runs, none dropped.
+
+####  Table 1 — EURUSD, every cell
+
+| run | grid | n | med stop (pips) | cost R | cost screen | gross R | net R | t | OOS n | gross R OOS | net R OOS | t OOS | 95% CI OOS | win % | halt | worst day % |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| P1 | H4U | 188 | 41.0 | 0.085 | **FAIL** | -0.011 | -0.102 | -0.99 | 72 | +0.000 | -0.104 | -0.62 | 0.328 | 33.0 | yes 2009-01-02 | -2.2 |
+| P1@H4N | H4N | 185 | 42.1 | 0.083 | **FAIL** | +0.103 | +0.013 | +0.12 | 79 | +0.367 | +0.259 | +1.54 | 0.331 | 36.8 | yes 2008-11-19 | -1.2 |
+| P2 | H4U | 115 | 36.8 | 0.095 | **FAIL** | -0.009 | -0.106 | -0.80 | 48 | +0.000 | -0.104 | -0.51 | 0.404 | 33.0 | yes 2013-05-22 | -2.2 |
+| P2@H4N | H4N | 96 | 42.5 | 0.082 | **FAIL** | +0.250 | +0.159 | +1.05 | 44 | +0.500 | +0.387 | +1.70 | 0.446 | 41.7 | yes 2017-03-22 | -1.2 |
+| P3 | H4U | 75 | 45.6 | 0.077 | **FAIL** | -0.040 | -0.124 | -0.76 | 25 | -0.040 | -0.144 | -0.51 | 0.556 | 32.0 | yes 2008-08-12 | -1.2 |
+| P3@H4N | H4N | 95 | 41.0 | 0.085 | **FAIL** | -0.053 | -0.143 | -0.99 | 38 | +0.184 | +0.079 | +0.33 | 0.474 | 31.6 | yes 2009-05-21 | -1.2 |
+| P4 | H4U | 395 | 32.1 | 0.109 | **FAIL** | -0.071 | -0.218 | -3.11 | 185 | -0.130 | -0.297 | -2.94 | 0.198 | 30.9 | yes 2004-06-08 | -2.5 |
+| P4@H4N | H4N | 410 | 31.2 | 0.112 | **FAIL** | -0.102 | -0.239 | -3.49 | 197 | -0.132 | -0.296 | -3.02 | 0.192 | 30.0 | yes 2006-08-29 | -2.3 |
+| P5 | H4U | 151 | 36.7 | 0.095 | **FAIL** | -0.146 | -0.263 | -2.37 | 83 | -0.060 | -0.202 | -1.31 | 0.302 | 28.5 | yes 2010-08-09 | -1.5 |
+| P5@H4N | H4N | 158 | 37.8 | 0.093 | **FAIL** | -0.127 | -0.237 | -2.17 | 68 | -0.118 | -0.250 | -1.50 | 0.327 | 29.1 | yes 2006-08-14 | -1.4 |
+| P6 | D1 | 312 | 143.3 | 0.055 | pass | +0.024 | -0.044 | -0.55 | 127 | -0.019 | -0.104 | -0.83 | 0.244 | 34.3 | yes 2004-09-02 | -1.2 |
+| P7 | H4U | 784 | 38.1 | 0.092 | **FAIL** | -0.085 | -0.193 | -3.92 | 315 | -0.114 | -0.250 | -3.24 | 0.151 | 30.5 | yes 2003-10-28 | -2.4 |
+| P7@H4N | H4N | 726 | 39.6 | 0.088 | **FAIL** | -0.097 | -0.202 | -3.95 | 295 | -0.111 | -0.243 | -3.04 | 0.157 | 30.2 | yes 2003-11-30 | -2.3 |
+| P8 | H4U | 794 | 36.5 | 0.096 | **FAIL** | +0.010 | -0.109 | -2.17 | 317 | +0.015 | -0.134 | -1.68 | 0.157 | 33.6 | yes 2004-04-15 | -2.6 |
+| P8@H4N | H4N | 759 | 39.7 | 0.088 | **FAIL** | +0.041 | -0.072 | -1.39 | 309 | -0.094 | -0.239 | -3.04 | 0.154 | 34.7 | yes 2003-04-08 | -2.6 |
+| P9 | H4U | 155 | 107.9 | 0.032 | pass | +0.026 | -0.010 | -0.08 | 58 | -0.069 | -0.115 | -0.63 | 0.360 | 34.2 | yes 2009-11-06 | -1.1 |
+| P9@H4N | H4N | 152 | 106.8 | 0.033 | pass | +0.074 | +0.040 | +0.34 | 63 | +0.163 | +0.119 | +0.65 | 0.360 | 36.2 | yes 2012-09-04 | -1.1 |
+| P10 | H4N | 185 | 42.1 | 0.083 | **FAIL** | +0.103 | +0.013 | +0.12 | 79 | +0.367 | +0.259 | +1.54 | 0.331 | 36.8 | yes 2008-11-19 | -1.2 |
+| P11 | D1 | 28 | 106.2 | 0.063 | pass | +0.500 | +0.431 | +1.50 | 11 | +0.909 | +0.821 | +1.80 | 0.894 | 50.0 | no | -1.1 |
+| P12 | H1 | 518 | 27.4 | 0.128 | **FAIL** | +0.019 | -0.110 | -1.75 | 155 | -0.032 | -0.182 | -1.61 | 0.222 | 34.0 | yes 2004-08-18 | -2.4 |
+| N1 | H4U | 246 | 40.2 | 0.087 | **FAIL** | +0.012 | -0.080 | -0.88 | 91 | +0.088 | -0.017 | -0.11 | 0.297 | 33.7 | yes 2006-10-03 | -2.3 |
+| N1@H4N | H4N | 241 | 40.4 | 0.087 | **FAIL** | +0.120 | +0.029 | +0.31 | 102 | +0.324 | +0.217 | +1.47 | 0.290 | 37.3 | yes 2008-08-20 | -1.2 |
+| N2 | H4U | 188 | 41.4 | 0.085 | **FAIL** | -0.027 | -0.117 | -1.14 | 71 | -0.070 | -0.176 | -1.06 | 0.324 | 32.4 | yes 2007-01-19 | -2.2 |
+| N2@H4N | H4N | 191 | 41.0 | 0.085 | **FAIL** | +0.052 | -0.038 | -0.36 | 78 | +0.346 | +0.240 | +1.42 | 0.332 | 35.1 | yes 2006-11-02 | -1.2 |
+| N3 | H4U | 189 | 40.8 | 0.086 | **FAIL** | -0.016 | -0.108 | -1.05 | 73 | -0.014 | -0.119 | -0.72 | 0.325 | 32.8 | yes 2009-01-02 | -2.2 |
+| N3@H4N | H4N | 186 | 42.0 | 0.083 | **FAIL** | +0.113 | +0.023 | +0.22 | 80 | +0.388 | +0.280 | +1.67 | 0.329 | 37.1 | yes 2008-11-19 | -1.2 |
+| N4 | H4U | 142 | 42.9 | 0.082 | **FAIL** | -0.007 | -0.096 | -0.81 | 58 | -0.069 | -0.172 | -0.94 | 0.359 | 33.1 | yes 2009-01-12 | -2.2 |
+| N4@H4N | H4N | 138 | 42.0 | 0.083 | **FAIL** | +0.109 | +0.018 | +0.15 | 59 | +0.271 | +0.167 | +0.86 | 0.380 | 37.0 | yes 2009-10-07 | -1.2 |
+| N5 | H4U | 188 | 41.0 | 0.085 | **FAIL** | -0.011 | -0.102 | -0.99 | 72 | +0.000 | -0.104 | -0.62 | 0.328 | 33.0 | yes 2009-01-02 | -2.2 |
+| N5@H4N | H4N | 185 | 42.1 | 0.083 | **FAIL** | +0.103 | +0.013 | +0.12 | 79 | +0.367 | +0.259 | +1.54 | 0.331 | 36.8 | yes 2008-11-19 | -1.2 |
+| N6 | H4U | 75 | 43.3 | 0.081 | **FAIL** | -0.120 | -0.209 | -1.31 | 32 | +0.031 | -0.069 | -0.27 | 0.499 | 29.3 | yes 2010-01-27 | -1.2 |
+| N6@H4N | H4N | 99 | 38.5 | 0.091 | **FAIL** | +0.212 | +0.116 | +0.78 | 44 | +0.432 | +0.322 | +1.40 | 0.450 | 40.4 | yes 2013-02-08 | -1.2 |
+| N7 | H4U | 203 | 41.2 | 0.085 | **FAIL** | -0.025 | -0.117 | -1.18 | 79 | +0.063 | -0.041 | -0.26 | 0.317 | 32.5 | yes 2006-09-01 | -2.2 |
+| N7@H4N | H4N | 199 | 41.7 | 0.084 | **FAIL** | +0.085 | -0.005 | -0.05 | 82 | +0.354 | +0.245 | +1.48 | 0.324 | 36.2 | yes 2008-11-24 | -1.2 |
+| N8 | H4U | 106 | 64.6 | 0.054 | pass | +0.217 | +0.161 | +1.12 | 51 | +0.118 | +0.050 | +0.24 | 0.403 | 40.6 | yes 2024-05-22 | -1.2 |
+| N8@H4N | H4N | 106 | 57.0 | 0.061 | pass | -0.038 | -0.107 | -0.78 | 55 | +0.036 | -0.046 | -0.24 | 0.380 | 32.1 | yes 2014-04-22 | -1.2 |
+| N9 | H4U | 53 | 80.9 | 0.043 | pass | +0.358 | +0.314 | +1.51 | 26 | +0.385 | +0.330 | +1.10 | 0.587 | 45.3 | no | -1.1 |
+| N9@H4N | H4N | 34 | 63.5 | 0.055 | pass | -0.118 | -0.176 | -0.74 | 20 | -0.250 | -0.317 | -1.07 | 0.579 | 29.4 | yes 2024-10-10 | -1.1 |
+| F1 | H4U | 214 | 43.1 | 0.081 | **FAIL** | -0.047 | -0.148 | -1.55 | 91 | -0.143 | -0.273 | -1.91 | 0.279 | 31.8 | yes 2005-11-04 | -2.4 |
+| F1@H4N | H4N | 202 | 45.8 | 0.077 | **FAIL** | +0.010 | -0.089 | -0.89 | 98 | +0.010 | -0.119 | -0.82 | 0.285 | 33.7 | yes 2006-02-16 | -1.4 |
+| F2 | H4U | 171 | 41.0 | 0.085 | **FAIL** | +0.000 | -0.102 | -0.94 | 83 | -0.096 | -0.224 | -1.48 | 0.298 | 33.3 | yes 2011-05-24 | -1.3 |
+| F2@H4N | H4N | 198 | 39.8 | 0.088 | **FAIL** | +0.030 | -0.071 | -0.70 | 90 | +0.100 | -0.030 | -0.20 | 0.300 | 34.3 | yes 2012-12-28 | -2.4 |
+
+####  Table 2 — GBPUSD, every cell
+
+| run | grid | n | med stop (pips) | cost R | cost screen | gross R | net R | t | OOS n | gross R OOS | net R OOS | t OOS | 95% CI OOS | win % | halt | worst day % |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| P1 | H4U | 223 | 45.9 | 0.087 | **FAIL** | +0.036 | -0.055 | -0.57 | 92 | +0.141 | +0.039 | +0.26 | 0.299 | 34.5 | yes 2005-11-02 | -2.2 |
+| P1@H4N | H4N | 171 | 46.8 | 0.086 | **FAIL** | +0.070 | -0.022 | -0.20 | 62 | +0.065 | -0.036 | -0.19 | 0.360 | 35.7 | yes 2011-03-30 | -1.2 |
+| P2 | H4U | 136 | 42.4 | 0.094 | **FAIL** | +0.059 | -0.035 | -0.28 | 56 | +0.286 | +0.182 | +0.91 | 0.392 | 35.3 | yes 2005-04-27 | -2.1 |
+| P2@H4N | H4N | 92 | 45.6 | 0.088 | **FAIL** | +0.109 | +0.016 | +0.10 | 37 | +0.216 | +0.115 | +0.47 | 0.481 | 37.0 | yes 2011-05-03 | -1.2 |
+| P3 | H4U | 96 | 49.2 | 0.081 | **FAIL** | +0.062 | -0.024 | -0.16 | 39 | -0.077 | -0.179 | -0.79 | 0.441 | 35.4 | yes 2008-10-23 | -1.2 |
+| P3@H4N | H4N | 81 | 50.7 | 0.079 | pass | +0.037 | -0.053 | -0.33 | 26 | -0.192 | -0.290 | -1.09 | 0.523 | 34.6 | yes 2013-05-20 | -1.2 |
+| P4 | H4U | 452 | 39.1 | 0.102 | **FAIL** | +0.117 | -0.006 | -0.09 | 202 | +0.030 | -0.112 | -1.12 | 0.196 | 37.4 | yes 2005-08-16 | -2.4 |
+| P4@H4N | H4N | 449 | 47.2 | 0.085 | **FAIL** | +0.041 | -0.074 | -1.10 | 198 | -0.033 | -0.169 | -1.70 | 0.194 | 34.7 | yes 2006-08-25 | -2.5 |
+| P5 | H4U | 136 | 43.3 | 0.092 | **FAIL** | -0.029 | -0.132 | -1.08 | 64 | -0.109 | -0.227 | -1.31 | 0.339 | 32.4 | yes 2009-11-09 | -2.4 |
+| P5@H4N | H4N | 151 | 50.0 | 0.080 | **FAIL** | -0.066 | -0.157 | -1.38 | 65 | +0.015 | -0.091 | -0.51 | 0.349 | 31.1 | yes 2007-09-05 | -2.3 |
+| P6 | D1 | 289 | 181.9 | 0.045 | pass | +0.004 | -0.053 | -0.64 | 116 | +0.000 | -0.068 | -0.52 | 0.255 | 33.6 | yes 2005-01-06 | -1.2 |
+| P7 | H4U | 844 | 46.5 | 0.086 | **FAIL** | +0.025 | -0.077 | -1.56 | 345 | +0.072 | -0.048 | -0.62 | 0.152 | 34.1 | yes 2005-04-11 | -2.4 |
+| P7@H4N | H4N | 832 | 48.0 | 0.083 | **FAIL** | -0.041 | -0.137 | -2.81 | 321 | -0.075 | -0.193 | -2.49 | 0.152 | 32.0 | yes 2003-08-14 | -2.5 |
+| P8 | H4U | 501 | 57.8 | 0.069 | pass | +0.020 | -0.069 | -1.08 | 0 | n/a | n/a | n/a | n/a | 33.9 | yes 2005-11-08 | -2.6 |
+| P8@H4N | H4N | 843 | 52.0 | 0.077 | pass | -0.002 | -0.102 | -2.10 | 317 | +0.006 | -0.116 | -1.46 | 0.156 | 33.2 | yes 2006-10-09 | -2.4 |
+| P9 | H4U | 175 | 130.0 | 0.031 | pass | +0.029 | -0.003 | -0.02 | 72 | +0.042 | +0.005 | +0.03 | 0.332 | 34.3 | yes 2006-02-16 | -1.1 |
+| P9@H4N | H4N | 143 | 131.4 | 0.030 | pass | -0.098 | -0.130 | -1.12 | 52 | -0.077 | -0.114 | -0.59 | 0.380 | 30.1 | yes 2012-10-03 | -1.1 |
+| P10 | H4N | 171 | 46.8 | 0.086 | **FAIL** | +0.070 | -0.022 | -0.20 | 62 | +0.065 | -0.036 | -0.19 | 0.360 | 35.7 | yes 2011-03-30 | -1.2 |
+| P11 | D1 | 29 | 127.8 | 0.046 | pass | +0.034 | -0.020 | -0.07 | 14 | +0.071 | +0.004 | +0.01 | 0.773 | 34.5 | no | -1.1 |
+| P12 | H1 | 616 | 31.7 | 0.126 | **FAIL** | +0.047 | -0.086 | -1.48 | 206 | +0.034 | -0.117 | -1.17 | 0.196 | 34.9 | yes 2005-01-31 | -3.2 |
+| N1 | H4U | 271 | 45.9 | 0.087 | **FAIL** | +0.041 | -0.050 | -0.57 | 108 | +0.139 | +0.036 | +0.25 | 0.276 | 34.7 | yes 2005-04-27 | -2.2 |
+| N1@H4N | H4N | 218 | 47.6 | 0.084 | **FAIL** | +0.101 | +0.011 | +0.11 | 82 | -0.049 | -0.147 | -0.95 | 0.304 | 36.7 | yes 2012-03-09 | -2.2 |
+| N2 | H4U | 219 | 45.4 | 0.088 | **FAIL** | +0.027 | -0.064 | -0.66 | 89 | +0.112 | +0.010 | +0.06 | 0.303 | 34.2 | yes 2006-02-06 | -2.2 |
+| N2@H4N | H4N | 174 | 48.6 | 0.082 | **FAIL** | +0.052 | -0.037 | -0.34 | 66 | +0.091 | -0.007 | -0.04 | 0.350 | 35.1 | yes 2010-04-21 | -1.2 |
+| N3 | H4U | 227 | 46.0 | 0.087 | **FAIL** | +0.031 | -0.059 | -0.63 | 92 | +0.141 | +0.039 | +0.26 | 0.299 | 34.4 | yes 2005-11-02 | -2.2 |
+| N3@H4N | H4N | 172 | 46.3 | 0.086 | **FAIL** | +0.081 | -0.011 | -0.10 | 63 | +0.048 | -0.052 | -0.29 | 0.356 | 36.0 | yes 2011-03-30 | -1.2 |
+| N4 | H4U | 172 | 46.9 | 0.085 | **FAIL** | +0.047 | -0.042 | -0.39 | 66 | +0.045 | -0.053 | -0.30 | 0.347 | 34.9 | yes 2005-11-21 | -2.1 |
+| N4@H4N | H4N | 136 | 46.6 | 0.086 | **FAIL** | -0.007 | -0.099 | -0.82 | 51 | +0.000 | -0.101 | -0.51 | 0.392 | 33.1 | yes 2011-05-03 | -1.2 |
+| N5 | H4U | 223 | 45.9 | 0.087 | **FAIL** | +0.036 | -0.055 | -0.57 | 92 | +0.141 | +0.039 | +0.26 | 0.299 | 34.5 | yes 2005-11-02 | -2.2 |
+| N5@H4N | H4N | 171 | 46.8 | 0.086 | **FAIL** | +0.070 | -0.022 | -0.20 | 62 | +0.065 | -0.036 | -0.19 | 0.360 | 35.7 | yes 2011-03-30 | -1.2 |
+| N6 | H4U | 102 | 47.6 | 0.084 | **FAIL** | +0.088 | +0.000 | +0.00 | 39 | +0.077 | -0.023 | -0.10 | 0.458 | 36.3 | yes 2009-03-03 | -2.1 |
+| N6@H4N | H4N | 84 | 42.5 | 0.094 | **FAIL** | +0.071 | -0.026 | -0.16 | 35 | +0.029 | -0.077 | -0.31 | 0.478 | 35.7 | yes 2011-09-06 | -1.2 |
+| N7 | H4U | 237 | 45.3 | 0.088 | **FAIL** | +0.051 | -0.040 | -0.44 | 95 | +0.200 | +0.097 | +0.64 | 0.297 | 35.0 | yes 2005-04-27 | -2.2 |
+| N7@H4N | H4N | 186 | 46.6 | 0.086 | **FAIL** | +0.097 | +0.005 | +0.05 | 65 | +0.154 | +0.053 | +0.29 | 0.358 | 36.6 | yes 2011-03-29 | -2.1 |
+| N8 | H4U | 106 | 81.5 | 0.049 | pass | +0.189 | +0.134 | +0.94 | 42 | +0.000 | -0.063 | -0.29 | 0.432 | 39.6 | yes 2020-12-02 | -2.1 |
+| N8@H4N | H4N | 130 | 75.6 | 0.053 | pass | +0.119 | +0.066 | +0.52 | 53 | -0.009 | -0.068 | -0.35 | 0.381 | 37.7 | yes 2009-02-27 | -2.1 |
+| N9 | H4U | 45 | 106.0 | 0.038 | pass | +0.200 | +0.160 | +0.72 | 19 | -0.053 | -0.098 | -0.30 | 0.645 | 40.0 | yes 2023-05-11 | -1.1 |
+| N9@H4N | H4N | 48 | 105.5 | 0.038 | pass | -0.031 | -0.069 | -0.34 | 20 | +0.126 | +0.083 | +0.26 | 0.637 | 33.3 | yes 2011-06-03 | -1.1 |
+| F1 | H4U | 240 | 54.6 | 0.073 | pass | +0.000 | -0.086 | -0.93 | 110 | +0.009 | -0.088 | -0.65 | 0.267 | 33.3 | yes 2007-08-12 | -2.1 |
+| F1@H4N | H4N | 214 | 53.8 | 0.074 | pass | -0.019 | -0.103 | -1.07 | 79 | -0.165 | -0.264 | -1.74 | 0.298 | 32.7 | yes 2006-01-31 | -1.4 |
+| F2 | H4U | 164 | 50.7 | 0.079 | pass | +0.024 | -0.066 | -0.59 | 67 | +0.119 | +0.015 | +0.08 | 0.349 | 34.1 | yes 2012-10-05 | -1.3 |
+| F2@H4N | H4N | 189 | 53.6 | 0.075 | pass | -0.016 | -0.109 | -1.06 | 77 | -0.065 | -0.175 | -1.10 | 0.313 | 32.8 | yes 2011-09-06 | -2.1 |
+
+####  Table 3 — stability and anchor agreement
+
+Neighbour agreement counts neighbours that share the sign of both full-sample and out-of-sample net. The anchor column is the NY-anchored twin of the same cell.
+
+| run | pair | net full | net OOS | neighbours | neighbour sign agreement | NY anchor agrees (full / OOS) |
+|---|---|---|---|---|---|---|
+| P1 | EURUSD | -0.102 | -0.104 | N1, N2, N3, N4, N5, N6, N7, P2, P3, P9, P10 | 10/11 | **no** / **no** |
+| P1@H4N | EURUSD | +0.013 | +0.259 | N1, N2, N3, N4, N5, N6, N7, P2, P3, P9, P10 | 7/11 | — |
+| P2 | EURUSD | -0.106 | -0.104 | P1 | 1/1 | **no** / **no** |
+| P2@H4N | EURUSD | +0.159 | +0.387 | P1 | 1/1 | — |
+| P3 | EURUSD | -0.124 | -0.144 | P1 | 1/1 | yes / **no** |
+| P3@H4N | EURUSD | -0.143 | +0.079 | P1 | 0/1 | — |
+| P4 | EURUSD | -0.218 | -0.297 | P5, N8, N9 | 1/3 | yes / yes |
+| P4@H4N | EURUSD | -0.239 | -0.296 | P5, N8, N9 | 3/3 | — |
+| P5 | EURUSD | -0.263 | -0.202 | P4 | 1/1 | yes / yes |
+| P5@H4N | EURUSD | -0.237 | -0.250 | P4 | 1/1 | — |
+| P6 | EURUSD | -0.044 | -0.104 | P11 | 0/1 | — |
+| P7 | EURUSD | -0.193 | -0.250 | P8 | 1/1 | yes / yes |
+| P7@H4N | EURUSD | -0.202 | -0.243 | P8 | 1/1 | — |
+| P8 | EURUSD | -0.109 | -0.134 | P7 | 1/1 | yes / yes |
+| P8@H4N | EURUSD | -0.072 | -0.239 | P7 | 1/1 | — |
+| P9 | EURUSD | -0.010 | -0.115 | P1 | 1/1 | **no** / **no** |
+| P9@H4N | EURUSD | +0.040 | +0.119 | P1 | 1/1 | — |
+| P10 | EURUSD | +0.013 | +0.259 | P1 | 1/1 | — |
+| P11 | EURUSD | +0.431 | +0.821 | P6 | 0/1 | — |
+| P12 | EURUSD | -0.110 | -0.182 | P1 | 1/1 | — |
+| N1 | EURUSD | -0.080 | -0.017 | P1 | 1/1 | **no** / **no** |
+| N1@H4N | EURUSD | +0.029 | +0.217 | P1 | 1/1 | — |
+| N2 | EURUSD | -0.117 | -0.176 | P1 | 1/1 | yes / **no** |
+| N2@H4N | EURUSD | -0.038 | +0.240 | P1 | 0/1 | — |
+| N3 | EURUSD | -0.108 | -0.119 | P1 | 1/1 | **no** / **no** |
+| N3@H4N | EURUSD | +0.023 | +0.280 | P1 | 1/1 | — |
+| N4 | EURUSD | -0.096 | -0.172 | P1 | 1/1 | **no** / **no** |
+| N4@H4N | EURUSD | +0.018 | +0.167 | P1 | 1/1 | — |
+| N5 | EURUSD | -0.102 | -0.104 | P1 | 1/1 | **no** / **no** |
+| N5@H4N | EURUSD | +0.013 | +0.259 | P1 | 1/1 | — |
+| N6 | EURUSD | -0.209 | -0.069 | P1 | 1/1 | **no** / **no** |
+| N6@H4N | EURUSD | +0.116 | +0.322 | P1 | 1/1 | — |
+| N7 | EURUSD | -0.117 | -0.041 | P1 | 1/1 | yes / **no** |
+| N7@H4N | EURUSD | -0.005 | +0.245 | P1 | 0/1 | — |
+| N8 | EURUSD | +0.161 | +0.050 | P4 | 0/1 | **no** / **no** |
+| N8@H4N | EURUSD | -0.107 | -0.046 | P4 | 1/1 | — |
+| N9 | EURUSD | +0.314 | +0.330 | P4 | 0/1 | **no** / **no** |
+| N9@H4N | EURUSD | -0.176 | -0.317 | P4 | 1/1 | — |
+| F1 | EURUSD | -0.148 | -0.273 | F2 | 1/1 | yes / yes |
+| F1@H4N | EURUSD | -0.089 | -0.119 | F2 | 1/1 | — |
+| F2 | EURUSD | -0.102 | -0.224 | F1 | 1/1 | yes / yes |
+| F2@H4N | EURUSD | -0.071 | -0.030 | F1 | 1/1 | — |
+| P1 | GBPUSD | -0.055 | +0.039 | N1, N2, N3, N4, N5, N6, N7, P2, P3, P9, P10 | 7/11 | yes / **no** |
+| P1@H4N | GBPUSD | -0.022 | -0.036 | N1, N2, N3, N4, N5, N6, N7, P2, P3, P9, P10 | 7/11 | — |
+| P2 | GBPUSD | -0.035 | +0.182 | P1 | 1/1 | **no** / yes |
+| P2@H4N | GBPUSD | +0.016 | +0.115 | P1 | 0/1 | — |
+| P3 | GBPUSD | -0.024 | -0.179 | P1 | 0/1 | yes / yes |
+| P3@H4N | GBPUSD | -0.053 | -0.290 | P1 | 1/1 | — |
+| P4 | GBPUSD | -0.006 | -0.112 | P5, N8, N9 | 1/3 | yes / yes |
+| P4@H4N | GBPUSD | -0.074 | -0.169 | P5, N8, N9 | 1/3 | — |
+| P5 | GBPUSD | -0.132 | -0.227 | P4 | 1/1 | yes / yes |
+| P5@H4N | GBPUSD | -0.157 | -0.091 | P4 | 1/1 | — |
+| P6 | GBPUSD | -0.053 | -0.068 | P11 | 0/1 | — |
+| P7 | GBPUSD | -0.077 | -0.048 | P8 | 0/1 | yes / yes |
+| P7@H4N | GBPUSD | -0.137 | -0.193 | P8 | 1/1 | — |
+| P8 | GBPUSD | -0.069 | n/a | P7 | 0/1 | yes / **no** |
+| P8@H4N | GBPUSD | -0.102 | -0.116 | P7 | 1/1 | — |
+| P9 | GBPUSD | -0.003 | +0.005 | P1 | 1/1 | yes / **no** |
+| P9@H4N | GBPUSD | -0.130 | -0.114 | P1 | 1/1 | — |
+| P10 | GBPUSD | -0.022 | -0.036 | P1 | 1/1 | — |
+| P11 | GBPUSD | -0.020 | +0.004 | P6 | 0/1 | — |
+| P12 | GBPUSD | -0.086 | -0.117 | P1 | 0/1 | — |
+| N1 | GBPUSD | -0.050 | +0.036 | P1 | 1/1 | **no** / **no** |
+| N1@H4N | GBPUSD | +0.011 | -0.147 | P1 | 0/1 | — |
+| N2 | GBPUSD | -0.064 | +0.010 | P1 | 1/1 | yes / **no** |
+| N2@H4N | GBPUSD | -0.037 | -0.007 | P1 | 1/1 | — |
+| N3 | GBPUSD | -0.059 | +0.039 | P1 | 1/1 | yes / **no** |
+| N3@H4N | GBPUSD | -0.011 | -0.052 | P1 | 1/1 | — |
+| N4 | GBPUSD | -0.042 | -0.053 | P1 | 0/1 | yes / yes |
+| N4@H4N | GBPUSD | -0.099 | -0.101 | P1 | 1/1 | — |
+| N5 | GBPUSD | -0.055 | +0.039 | P1 | 1/1 | yes / **no** |
+| N5@H4N | GBPUSD | -0.022 | -0.036 | P1 | 1/1 | — |
+| N6 | GBPUSD | +0.000 | -0.023 | P1 | 0/1 | **no** / yes |
+| N6@H4N | GBPUSD | -0.026 | -0.077 | P1 | 1/1 | — |
+| N7 | GBPUSD | -0.040 | +0.097 | P1 | 1/1 | **no** / yes |
+| N7@H4N | GBPUSD | +0.005 | +0.053 | P1 | 0/1 | — |
+| N8 | GBPUSD | +0.134 | -0.063 | P4 | 0/1 | yes / yes |
+| N8@H4N | GBPUSD | +0.066 | -0.068 | P4 | 0/1 | — |
+| N9 | GBPUSD | +0.160 | -0.098 | P4 | 0/1 | **no** / **no** |
+| N9@H4N | GBPUSD | -0.069 | +0.083 | P4 | 0/1 | — |
+| F1 | GBPUSD | -0.086 | -0.088 | F2 | 0/1 | yes / yes |
+| F1@H4N | GBPUSD | -0.103 | -0.264 | F2 | 1/1 | — |
+| F2 | GBPUSD | -0.066 | +0.015 | F1 | 0/1 | yes / **no** |
+| F2@H4N | GBPUSD | -0.109 | -0.175 | F1 | 1/1 | — |
+
+####  Table 4 — anchor diagnostic, UTC-aligned vs 17:00 New York anchored bars
+
+Delta is gross R (UTC) minus gross R (NY) on identical entry, stop, exit and cost rules. The t is an unpaired two-sample t on per-trade gross R.
+
+| run | pair | gross R UTC | gross R NY | delta gross R | n UTC | n NY | t (delta) | net R UTC | net R NY |
+|---|---|---|---|---|---|---|---|---|---|
+| P1 | EURUSD | -0.011 | +0.103 | -0.113 | 188 | 185 | -0.76 | -0.102 | +0.013 |
+| P2 | EURUSD | -0.009 | +0.250 | -0.259 | 115 | 96 | -1.29 | -0.106 | +0.159 |
+| P3 | EURUSD | -0.040 | -0.053 | +0.013 | 75 | 95 | +0.06 | -0.124 | -0.143 |
+| P4 | EURUSD | -0.071 | -0.102 | +0.032 | 395 | 410 | +0.32 | -0.218 | -0.239 |
+| P5 | EURUSD | -0.146 | -0.127 | -0.019 | 151 | 158 | -0.12 | -0.263 | -0.237 |
+| P7 | EURUSD | -0.085 | -0.097 | +0.012 | 784 | 726 | +0.17 | -0.193 | -0.202 |
+| P8 | EURUSD | +0.010 | +0.041 | -0.031 | 794 | 759 | -0.43 | -0.109 | -0.072 |
+| P9 | EURUSD | +0.026 | +0.074 | -0.048 | 155 | 152 | -0.29 | -0.010 | +0.040 |
+| N1 | EURUSD | +0.012 | +0.120 | -0.108 | 246 | 241 | -0.83 | -0.080 | +0.029 |
+| N2 | EURUSD | -0.027 | +0.052 | -0.079 | 188 | 191 | -0.54 | -0.117 | -0.038 |
+| N3 | EURUSD | -0.016 | +0.113 | -0.129 | 189 | 186 | -0.87 | -0.108 | +0.023 |
+| N4 | EURUSD | -0.007 | +0.109 | -0.116 | 142 | 138 | -0.67 | -0.096 | +0.018 |
+| N5 | EURUSD | -0.011 | +0.103 | -0.113 | 188 | 185 | -0.76 | -0.102 | +0.013 |
+| N6 | EURUSD | -0.120 | +0.212 | -0.332 | 75 | 99 | -1.53 | -0.209 | +0.116 |
+| N7 | EURUSD | -0.025 | +0.085 | -0.110 | 203 | 199 | -0.77 | -0.117 | -0.005 |
+| N8 | EURUSD | +0.217 | -0.038 | +0.255 | 106 | 106 | +1.28 | +0.161 | -0.107 |
+| N9 | EURUSD | +0.358 | -0.118 | +0.476 | 53 | 34 | +1.51 | +0.314 | -0.176 |
+| F1 | EURUSD | -0.047 | +0.010 | -0.057 | 214 | 202 | -0.41 | -0.148 | -0.089 |
+| F2 | EURUSD | +0.000 | +0.030 | -0.030 | 171 | 198 | -0.20 | -0.102 | -0.071 |
+| P1 | GBPUSD | +0.036 | +0.070 | -0.034 | 223 | 171 | -0.23 | -0.055 | -0.022 |
+| P2 | GBPUSD | +0.059 | +0.109 | -0.050 | 136 | 92 | -0.25 | -0.035 | +0.016 |
+| P3 | GBPUSD | +0.062 | +0.037 | +0.025 | 96 | 81 | +0.12 | -0.024 | -0.053 |
+| P4 | GBPUSD | +0.117 | +0.041 | +0.076 | 452 | 449 | +0.79 | -0.006 | -0.074 |
+| P5 | GBPUSD | -0.029 | -0.066 | +0.037 | 136 | 151 | +0.22 | -0.132 | -0.157 |
+| P7 | GBPUSD | +0.025 | -0.041 | +0.066 | 844 | 832 | +0.95 | -0.077 | -0.137 |
+| P8 | GBPUSD | +0.020 | -0.002 | +0.022 | 501 | 843 | +0.28 | -0.069 | -0.102 |
+| P9 | GBPUSD | +0.029 | -0.098 | +0.126 | 175 | 143 | +0.80 | -0.003 | -0.130 |
+| N1 | GBPUSD | +0.041 | +0.101 | -0.060 | 271 | 218 | -0.46 | -0.050 | +0.011 |
+| N2 | GBPUSD | +0.027 | +0.052 | -0.024 | 219 | 174 | -0.17 | -0.064 | -0.037 |
+| N3 | GBPUSD | +0.031 | +0.081 | -0.051 | 227 | 172 | -0.35 | -0.059 | -0.011 |
+| N4 | GBPUSD | +0.047 | -0.007 | +0.054 | 172 | 136 | +0.33 | -0.042 | -0.099 |
+| N5 | GBPUSD | +0.036 | +0.070 | -0.034 | 223 | 171 | -0.23 | -0.055 | -0.022 |
+| N6 | GBPUSD | +0.088 | +0.071 | +0.017 | 102 | 84 | +0.08 | +0.000 | -0.026 |
+| N7 | GBPUSD | +0.051 | +0.097 | -0.046 | 237 | 186 | -0.33 | -0.040 | +0.005 |
+| N8 | GBPUSD | +0.189 | +0.119 | +0.069 | 106 | 130 | +0.36 | +0.134 | +0.066 |
+| N9 | GBPUSD | +0.200 | -0.031 | +0.231 | 45 | 48 | +0.77 | +0.160 | -0.069 |
+| F1 | GBPUSD | +0.000 | -0.019 | +0.019 | 240 | 214 | +0.14 | -0.086 | -0.103 |
+| F2 | GBPUSD | +0.024 | -0.016 | +0.040 | 164 | 189 | +0.27 | -0.066 | -0.109 |
+
+Median absolute delta across the 38 comparable cells: **+0.0522R**; mean +0.0898R; largest 0.4761R.
+
+### Our assessment
+
+No cell is a candidate and the family closes. Not one of the 84 runs satisfies the six conditions registered in advance, no run has an out-of-sample interval narrower than the cost it has to clear, and the largest absolute out-of-sample t anywhere in the grid is 3.24 against the 3.43 that 84 tests require.
+
+The mechanism is the same one that closed the trend-pullback grid, and three numbers show it: median gross expectancy across the 84 runs is plus 0.029R, median cost is 0.085R, median net is minus 0.061R. The patterns do find something. It is worth about 0.03R a trade and the toll is 0.09R. Fifty-four runs are positive gross, 19 positive net, and 24 positive out of sample on 30 or more trades. Seventy-six of the 84 hit the 8 percent guard before 2017, and the cost screen removed 61 of 84 on a median stop under 50 pips.
+
+P6, the AFM cell, is the reproduction attempt and is worth recording in full. EURUSD: 312 trades, median stop 143 pips, gross plus 0.024R, net minus 0.044R, out of sample minus 0.104R, drawdown 29.8 percent, guard halt on 2004-09-02. GBPUSD: 289 trades, net minus 0.053R, out of sample minus 0.068R. Ours is 601 trades across both pairs against their reported 1,972. Same direction, different scale. We make no claim of reproduction, nothing was tuned to close the gap, and the report lists the possible causes.
+
+The anchor measurement is the most useful by-product. Median absolute change in gross R is 0.052R, the mean 0.090R, the largest 0.476R, with 15 of 38 comparable cells flipping the sign of full-sample net and 22 of 38 flipping out of sample. P1 EURUSD is the clean case: minus 0.011R on UTC bars against plus 0.103R on New York bars, with identical entries, stops and costs. Set against that, the config-free momentum control from the same morning, on 12,000 trades an instrument, put the anchor effect at 0.003R and 0.010R. The reading is that the anchor is noise which looks large in thin samples, and any future result that depends on it should be treated as sample luck until a thick sample says otherwise.
+
+Three disclosures belong with this entry. The EMA-slope filter was inverted in code, which returned zero signals for P2 and P3; it was found before anything was reported, fixed, and the grid re-run. P8 GBPUSD froze open from the Brexit candle, with the false-break high 1,597 pips away, and has no out-of-sample trades. And the specified axes that were not seeded as cells, because no named configuration uses them, are recorded rather than quietly dropped.
+
+The evidence files for this entry are committed in the same folder:
+
+- [REPORT-e7d47f23.md](evidence/REPORT-e7d47f23.md)
+- [table-95333b4a.md](evidence/table-95333b4a.md)
+- [PREREGISTRATION-2b19d966.md](evidence/PREREGISTRATION-2b19d966.md)
+- [PREREG_HASH-5924fcf4.txt](evidence/PREREG_HASH-5924fcf4.txt)
+- [summary-148cb9b3.json](evidence/summary-148cb9b3.json)
+- [code-6797b938.zip](evidence/code-6797b938.zip)
+
+The test, the report, the code and the assessment are ours.

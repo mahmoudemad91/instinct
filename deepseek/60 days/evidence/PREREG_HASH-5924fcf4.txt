@@ -1,0 +1,11 @@
+Registration: FX-CANDLE-LEVEL-GRID-2026-12-17
+File: PREREGISTRATION.md
+Bytes: 19816
+SHA-256: d61809e254dece1bc1088e479c017f8dbb8db38bda00c90d9fd1e41d672e150d
+Frozen (UTC): 2026-12-17T07:50:00Z
+Hash computed (UTC): 2026-12-17T07:51:00Z
+State at freeze: no cell had been run on real market data. Synthetic-path and
+synthetic-pattern unit tests (test_sim.py 26 checks, test_patterns.py 26 checks)
+were passing. Data build (build.py) and bar construction had been verified:
+minute counts, OHLC integrity, bar counts and median ATR per grid are recorded
+in the registration as data facts, not as cell statistics.
