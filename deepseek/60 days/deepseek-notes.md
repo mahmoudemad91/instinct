@@ -1731,3 +1731,149 @@ The evidence files for this entry are committed in the same folder:
 - [code-6797b938.zip](evidence/code-6797b938.zip)
 
 The test, the report, the code and the assessment are ours.
+
+## Entry 12: 2026-12-17 09:55 EET (Africa/Cairo)
+
+Label: The narrow ET window Breedon-Ranaldo test and the break-even re-pricing, with a correction to a result given verbally before it was filed.
+
+Registration FX-NARROW-WINDOW-BR-2026-12-17, sha256 20ee2a4c109132f52da00c98be113e5da94e429dc68dd2cd2423dc8f8abbb6e3, frozen at 2026-12-17T07:46:14Z, after the clock gate and before any window return was computed.
+
+### The corrected finding, which is the headline
+
+All eight sign conditions Mahmoud specified hold. The European leg's profit is the short's profit, so a positive mean means the currency fell, and that is the sign the test asks for. EURUSD European currency return is minus 1.71 pips a day at t minus 3.01 in the full sample and minus 0.30 at t minus 0.45 out of sample; GBPUSD is minus 0.75 at t minus 0.99 and minus 0.48 at t minus 0.50. The US window is plus 1.49 at t 3.84 and plus 0.20 at t 0.45 on EURUSD, and plus 1.75 at t 3.74 and plus 0.15 at t 0.24 on GBPUSD. By his own criterion the family reopens.
+
+### The error, and when it was corrected
+
+The first reading of the same run inverted the sign of the European leg, concluded that four of the eight conditions failed, and said the family stayed closed. That reading was delivered verbally to Mahmoud at 09:46 and corrected at 09:55. It was wrong. The numbers were right and the reading of them was backwards, because the leg's P&L is the short's profit. The earlier claim must not be quoted; the corrected finding above supersedes it.
+
+### What it still fails: magnitude, not sign
+
+Out-of-sample composite gross is 0.44 pips a day on EURUSD and 0.70 on GBPUSD, which is less than one leg's round turn. At 0.5 pips a leg the out-of-sample composite is minus 0.56 and minus 0.31; at 1.0 it is minus 1.56 and minus 1.31. Break-even per leg, with its 95 percent interval: EURUSD European short 1.71 plus or minus 1.11 full sample and 0.30 plus or minus 1.29 out of sample; GBPUSD European 0.75 plus or minus 1.48; US long 1.49 plus or minus 0.76 and 1.75 plus or minus 0.92; composite 1.60 plus or minus 0.67 and 1.26 plus or minus 0.89. In five-year blocks it runs about 4.5 pips a day across three consecutive blocks, breaks between 2013-2017 and 2018-2022, and is about 0.5 a day since.
+
+### The re-pricing, at the cost his own platform shows
+
+This re-prices finished runs at 0.5 to 2.0 pips a leg instead of the 3.5 and 4.0 the programme had been charging. At 0.5 pips a leg 26 of 44 cells are positive out of sample, at 1.0 it is 23, at 1.5 it is 22, at 2.0 it is 15. The best out-of-sample t at any cost is 1.56 against the 3.37 the multiple-testing rule requires. Two cells pass the stability rule at 0.5 pips, GBPUSD H4 C1 at plus 0.050R with t 1.10 and GBPUSD D1 C3 at plus 0.078R with t 0.74, and both sit inside the noise. The one line that matters: a realistic toll turns clearly losing into indistinguishable from zero, and it does not create an edge.
+
+### The cost-model correction that prompted this
+
+The programme charged 3.5 pips on EURUSD and 4.0 on GBPUSD as an assumption. His own MT5 screenshots show a GBPUSD spread of 0.0 pips at 16:32 EET on 16 December with a 5 dollar a lot commission, which is 0.5 pip of round turn, so the real toll is roughly 0.5 to 1.0 pip, five to eight times less than what was charged. Every cost-screened verdict before this entry inherits that caveat, including the ones in entries 4, 7, 8, 9 and 11.
+
+The corrected window report, verbatim:
+
+````text
+# Narrow-window Breedon–Ranaldo test: ET 03:00–09:00 short, ET 11:00–15:00 long
+
+Run 2026-12-17, corrected 2026-12-17 09:58 UTC (sign inversion in the first issue). Registration **FX-NARROW-WINDOW-BR-2026-12-17**, sha256
+`20ee2a4c109132f52da00c98be113e5da94e429dc68dd2cd2423dc8f8abbb6e3`, 5,986 bytes, frozen
+2026-12-17T07:46:14Z, after the clock gate and before any window return was computed.
+
+## Verdict: the sign test passes on all eight conditions. The economics fail out of sample.
+
+**CORRECTION, 2026-12-17 09:58 UTC.** The first issue of this report inverted the sign of the
+European leg and therefore reported the wrong verdict. The numbers in it were right; the reading of
+them was backwards. The leg's P&L is the short's profit, so a positive mean means the currency
+**fell**, which is exactly the sign the test asks for. Corrected below. Nothing else in the report
+changes.
+
+The user's sign test needs eight conditions: the currency's mean return negative through the
+03:00–09:00 ET window and positive through the 11:00–15:00 ET window, on both instruments, in both
+the full sample and the hold-out. **All eight hold.**
+
+| cell | full sample | t | out of sample | t | needed |
+|---|---|---|---|---|---|
+| EURUSD European short (currency return) | −1.71 pips | −3.01 | −0.30 pips | −0.45 | negative |
+| GBPUSD European short (currency return) | −0.75 pips | −0.99 | −0.48 pips | −0.50 | negative |
+| EURUSD US long (currency return) | +1.49 pips | +3.84 | +0.20 pips | +0.45 | positive |
+| GBPUSD US long (currency return) | +1.75 pips | +3.74 | +0.15 pips | +0.24 | positive |
+
+(The table shows the currency's return. The short leg's P&L is the negative of it: +1.71 and +0.75
+pips a day in the full sample, +0.30 and +0.48 out of sample.)
+
+So the narrow window does **not** invert the way the full session did. The European leg keeps its
+sign in both samples and on both instruments, and the US leg keeps its sign too. **The family
+reopens on the user's own criterion.**
+
+What it does not survive is the toll. The out-of-sample gross is 0.44 pips a day on EURUSD and 0.70
+on GBPUSD for the composite, which is less than one leg's realistic round turn. At 0.5 pips per leg
+the out-of-sample composite is −0.56 pips a day on EURUSD and −0.31 on GBPUSD; at 1.0 pips per leg,
+−1.56 and −1.31. There is no realistic cost at which the hold-out pays. Per the registration's own
+rule, this is a cell that **passes the sign test and fails the economics**.
+
+## The composite, and why cost decides it either way
+
+| | gross pips/day | t | net pips/day | t | days |
+|---|---|---|---|---|---|
+| EURUSD full | +3.20 | +4.68 | −3.80 | −5.55 | 5,858 |
+| EURUSD out of sample | +0.44 | +0.55 | −6.56 | −8.21 | 2,272 |
+| GBPUSD full | +2.53 | +2.77 | −5.48 | −6.00 | 5,772 |
+| GBPUSD out of sample | +0.70 | +0.60 | −7.31 | −6.25 | 2,189 |
+
+The composite gross is positive and significant in the full sample on both instruments — the two
+legs together do capture something, and that part of the earlier result survives the narrower
+windows. It is worth 3.2 pips a day on EURUSD against 7.0 pips of round-turn cost on the two legs,
+so net is minus 3.8 a day. Out of sample the gross falls to 0.44 pips, a tenth of what it was, and
+net is minus 6.6.
+
+## Era dependence, five-year blocks (composite gross, net of both legs' cost)
+
+| block | EURUSD gross | t | EURUSD net | GBPUSD gross | t | GBPUSD net |
+|---|---|---|---|---|---|---|
+| 2003–2007 | +4.81 | +3.46 | −2.19 | +4.20 | +2.04 | −3.80 |
+| 2008–2012 | +4.65 | +2.26 | −2.35 | +2.60 | +1.04 | −5.40 |
+| 2013–2017 | +4.64 | +3.49 | −2.36 | +3.82 | +2.26 | −4.18 |
+| 2018–2022 | +0.64 | +0.58 | −6.36 | +0.27 | +0.16 | −7.73 |
+| 2023–2025 | −0.18 | −0.13 | −7.18 | +0.93 | +0.55 | −7.07 |
+
+Three consecutive blocks of roughly 4.5 pips a day, then it stops. The break is between 2013–2017
+and 2018–2022, and the last block is flat to negative. Net is negative in every block, including
+the good ones, because the cost was always larger than the gross.
+
+## What this adds to the closed result
+
+The narrow window was the only thing separating the user's specification from the closed
+full-session result, and it does not rescue it. It changes the shape: the European leg inverts
+sign, the US leg keeps its sign but loses its edge, and the composite keeps a positive and
+significant full-sample gross that is entirely era-bound and never once paid its own cost.
+
+There is no reading of these numbers under which the family reopens. The sign test fails on the
+leg the user specified as a short, in the full sample, with a t of 3.01 on EURUSD.
+
+## Clock verification (the gate, done before the registration was hashed)
+
+Method: for every month, first Friday, the minute of largest absolute one-minute return inside
+08:25–08:40 on the vendor's own stamp clock, checked against 08:30 ET.
+
+| instrument | months | 08:29–08:31 | exactly 08:30 | winter | summer | modal |
+|---|---|---|---|---|---|---|
+| EURUSD | 269 | 66.5% | 53.5% | 64.9% | 67.7% | 08:30 |
+| GBPUSD | 264 | 62.9% | 50.0% | 57.8% | 66.5% | 08:30 |
+
+The mode is 08:30 in both seasons and the seasonal rates are within three points. The vendor's
+stamps are New York local with daylight saving, so an ET window reads directly off the stamp clock
+and the DST regime is carried year by year by the data itself, not by a fixed offset. The gate
+passed; the earlier run's 70.8% and 68.1% reproduce within the noise of a different selection rule.
+
+## Data handling
+
+6,001 weekday dates 2003-01-02 to 2025-12-31. Usable days: EURUSD 5,936 European and 5,872 US;
+GBPUSD 5,858 and 5,782. A day is dropped when the open or the close stamp is missing or more than
+3 minutes from the window edge. R is the window return divided by ATR(14) of the last completed H4
+bar of the 17:00 New York grid at the window open, the programme's existing risk unit.
+
+## Files
+
+`PREREGISTRATION_WINDOW.md`, `PREREG_WINDOW_HASH.txt`, `window_results.json`, `window.py`,
+`window_stats.py`, `clock.py` (in `window_code.zip`).
+````
+
+The documents for this entry are committed in the same folder:
+
+- [WINDOW_REPORT-cff40525.md](evidence/WINDOW_REPORT-cff40525.md), the corrected window report with the correction dated at the top
+- [COST_REPORT-6c5b94f9.md](evidence/COST_REPORT-6c5b94f9.md), the break-even and re-pricing report
+- [PREREGISTRATION_WINDOW-27e7d43e.md](evidence/PREREGISTRATION_WINDOW-27e7d43e.md)
+- [PREREG_WINDOW_HASH-9a235182.txt](evidence/PREREG_WINDOW_HASH-9a235182.txt)
+- [window_cost-9bda8c9d.json](evidence/window_cost-9bda8c9d.json)
+- [cost_candidates-73e66a4d.json](evidence/cost_candidates-73e66a4d.json)
+- [cost_code-9ebeacb9.zip](evidence/cost_code-9ebeacb9.zip)
+
+The test, the reports, the code, the correction and the assessment are ours.
