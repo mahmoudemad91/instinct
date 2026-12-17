@@ -25,11 +25,6 @@ enum ENUM_EXIT_MODE
    EXIT_FIXED_BARS   = 1  // Fixed number of daily bars
   };
 
-// How long after the trigger moment an entry is still allowed. This is what
-// stops a terminal that starts mid-week from entering late: the trigger is a
-// single moment, not a state that stays true all week.
-#define ENTRY_WINDOW_SECONDS 300
-
 //+------------------------------------------------------------------+
 //| Inputs                                                           |
 //+------------------------------------------------------------------+
@@ -57,6 +52,9 @@ input bool            InpCloseBeforeNewWeek = true;               // Close any p
 input string          InpCsvFileName        = "EA_MondayLong_log.csv"; // CSV log file name
 // Also print every log line to the Experts tab.
 input bool            InpPrintLog           = true;               // Print log to Experts tab
+// Diagnostic mode: log every entry decision with the boundary time, tick time,
+// their distance, the stops level, the pip size and the computed lot size.
+input bool            InpVerbose            = false;              // Verbose entry diagnostics
 
 //+------------------------------------------------------------------+
 //| Globals                                                          |
@@ -73,6 +71,9 @@ bool     g_tradingEnabled = false;           // false when a precondition failed
 int      g_csv            = INVALID_HANDLE;  // open CSV log handle
 string   g_pendingReason  = "";              // reason for a close this EA requested
 string   g_gvName         = "";              // persisted "already entered this week" flag
+bool     g_d1Warned       = false;           // one-shot log when D1 history is not ready
+datetime g_lastWeekSeen   = 0;               // week start of the previous tick
+datetime g_skipLogged     = 0;               // week whose Monday-close skip was logged
 
 //+------------------------------------------------------------------+
 //| Logging                                                          |
@@ -86,6 +87,12 @@ void Log(const string text)
 void LogError(const string text)
   {
    Print("ERROR: " + text);   // errors are always printed
+  }
+
+void VLog(const string text)
+  {
+   if(InpVerbose)
+      Print("MondayLongEA diag: " + text);
   }
 
 //+------------------------------------------------------------------+
@@ -142,28 +149,36 @@ long WeekIndex(const datetime t)
    return(monday / 604800);
   }
 
-datetime WeekStartOf(const datetime t)
+// D1 bars as a series, index 0 = the bar still forming. CopyRates both loads
+// and syncs the higher timeframe. Bars() and iTime() on PERIOD_D1 can answer
+// nothing in the Strategy Tester before that series exists, and an empty answer
+// here used to end the tick with no log line at all: a silent dead end.
+bool GetD1(MqlRates &rates[], const int count)
   {
-   long     target = WeekIndex(t);
-   int      total  = Bars(_Symbol, PERIOD_D1);
+   ArraySetAsSeries(rates, true);
+   int copied = CopyRates(_Symbol, PERIOD_D1, 0, count, rates);
+   if(copied < 2)
+      return(false);
+   return(true);
+  }
+
+datetime WeekStartFrom(const MqlRates &rates[], const int n, const datetime now)
+  {
+   long     target = WeekIndex(now);
    datetime start  = 0;
-   for(int i = 0; i < total; i++)
+   for(int i = 0; i < n; i++)
      {
-      datetime bt = iTime(_Symbol, PERIOD_D1, i);
-      if(bt == 0)
+      if(WeekIndex(rates[i].time) != target)
          break;
-      if(WeekIndex(bt) != target)
-         break;
-      start = bt;
+      start = rates[i].time;
      }
    return(start);
   }
 
-int D1IndexByTime(const datetime t)
+int WeekBarIndex(const MqlRates &rates[], const int n, const datetime weekStart)
   {
-   int total = Bars(_Symbol, PERIOD_D1);
-   for(int i = 0; i < total; i++)
-      if(iTime(_Symbol, PERIOD_D1, i) == t)
+   for(int i = 0; i < n; i++)
+      if(rates[i].time == weekStart)
          return(i);
    return(-1);
   }
@@ -206,20 +221,22 @@ int OnInit()
 
    g_tradingEnabled = true;
 
+   // A zero tick value or tick size is re-checked on every entry attempt,
+   // because in the Strategy Tester they can still be zero at init and fill in
+   // once the first tick has priced the symbol. Init only reports.
    if(g_tickValue <= 0.0 || g_tickSize <= 0.0)
-     {
-      g_tradingEnabled = false;
-      LogError(StringFormat("tick value %.5f or tick size %.5f is zero, so the lot size cannot be derived; EA will not trade",
+      LogError(StringFormat("tick value %.5f or tick size %.5f is zero at init; the entry attempt will re-check it",
                             g_tickValue, g_tickSize));
-     }
+
    if(g_pip <= 0.0 || g_point <= 0.0)
      {
       g_tradingEnabled = false;
       LogError("pip size or point size is zero; EA will not trade");
      }
+
+   double stopPoints = (g_point > 0.0) ? (InpStopPips * g_pip) / g_point : 0.0;
    if(g_point > 0.0 && g_stopLevelPts > 0.0)
      {
-      double stopPoints = (InpStopPips * g_pip) / g_point;
       if(g_stopLevelPts >= stopPoints)
         {
          g_tradingEnabled = false;
@@ -231,6 +248,11 @@ int OnInit()
      }
    else
       Log("broker StopsLevel is zero: no minimum stop distance is enforced");
+
+   //--- what the diagnostics need to explain a refusal
+   VLog(StringFormat("init: symbol=%s d1Bars=%d stopDistancePoints=%.0f enteredWeekFlag=%s account=%s",
+                     _Symbol, Bars(_Symbol, PERIOD_D1), stopPoints,
+                     TimeToString(EnteredWeek(), TIME_DATE), IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))));
 
    CsvOpen();
    return(INIT_SUCCEEDED);
@@ -323,13 +345,22 @@ double CalcLots(const double stopPips)
 void TryEnter(const datetime weekStart, const string trigger)
   {
    if(!g_tradingEnabled)
+     {
+      VLog(trigger + ": blocked, trading is disabled, see the init error above");
       return;
+     }
 
    ulong existing = 0;
    if(FindOurPosition(existing))
-      return;                                        // one position at a time
+     {
+      VLog(trigger + ": blocked, a position is already open");
+      return;
+     }
    if((long)EnteredWeek() == (long)weekStart)
-      return;                                        // already entered this week
+     {
+      VLog(trigger + ": blocked, week " + TimeToString(weekStart, TIME_DATE) + " is already marked as entered");
+      return;
+     }
 
    double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
    if(ask <= 0.0)
@@ -346,9 +377,25 @@ void TryEnter(const datetime weekStart, const string trigger)
       return;
      }
 
+   //--- the broker's stop distance, re-read at the moment of entry
+   double stopsNow = (double)SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL);
+   if(g_point > 0.0 && stopsNow > 0.0 && stopsNow >= (InpStopPips * g_pip) / g_point)
+     {
+      LogError(StringFormat("entry skipped: StopsLevel %.0f points is not smaller than the %.0f point stop, so the stop would be rejected",
+                            stopsNow, (InpStopPips * g_pip) / g_point));
+      return;
+     }
+
    double lots = CalcLots(InpStopPips);
    if(lots <= 0.0)
       return;
+
+   VLog(StringFormat("%s: entering | weekStart=%s now=%s distance=%ds stopsLevel=%.0f pip=%.5f lots=%.2f ask=%.5f sl=%.5f tp=%.5f",
+                     trigger,
+                     TimeToString(weekStart, TIME_DATE | TIME_MINUTES),
+                     TimeToString(TimeCurrent(), TIME_DATE | TIME_MINUTES),
+                     (int)(TimeCurrent() - weekStart),
+                     stopsNow, g_pip, lots, ask, sl, tp));
 
    double margin = 0.0;
    if(!OrderCalcMargin(ORDER_TYPE_BUY, _Symbol, lots, ask, margin))
@@ -460,12 +507,14 @@ void CheckTimeExit()
      }
 
    //--- fixed bars: count COMPLETED daily bars opened after the entry
+   MqlRates d1[];
+   if(!GetD1(400, d1))
+      return;
    int barsHeld = 0;
-   int total    = Bars(_Symbol, PERIOD_D1);
+   int total    = ArraySize(d1);
    for(int i = 1; i < total; i++)                    // index 0 is still forming
      {
-      datetime bt = iTime(_Symbol, PERIOD_D1, i);
-      if(bt == 0 || bt <= entryTime)
+      if(d1[i].time <= entryTime)
          break;
       barsHeld++;
      }
@@ -563,10 +612,43 @@ void OnTradeTransaction(const MqlTradeTransaction &trans,
 //+------------------------------------------------------------------+
 void OnTick()
   {
-   datetime now       = TimeCurrent();
-   datetime weekStart = WeekStartOf(now);
+   datetime now = TimeCurrent();
+
+   //--- D1 series, loaded through CopyRates so the tester syncs it
+   MqlRates d1[];
+   if(!GetD1(400, d1))
+     {
+      if(!g_d1Warned)
+        {
+         g_d1Warned = true;
+         Log("waiting for D1 history: no daily bars yet, the entry gate stays shut until they arrive");
+        }
+      VLog("no D1 bars from CopyRates on this tick");
+      return;
+     }
+   g_d1Warned = false;
+
+   int      n         = ArraySize(d1);
+   datetime weekStart = WeekStartFrom(d1, n, now);
    if(weekStart == 0)
-      return;                                        // D1 history not ready yet
+     {
+      VLog("week start not resolved for tick " + TimeToString(now, TIME_DATE | TIME_MINUTES));
+      return;
+     }
+
+   int weekBar = WeekBarIndex(d1, n, weekStart);
+   if(weekBar < 0)
+      return;
+
+   if(weekStart != g_lastWeekSeen)
+     {
+      g_lastWeekSeen = weekStart;
+      VLog(StringFormat("new week | weekStart=%s tick=%s weekBarIndex=%d d1Bars=%d enteredFlag=%s",
+                        TimeToString(weekStart, TIME_DATE | TIME_MINUTES),
+                        TimeToString(now, TIME_DATE | TIME_MINUTES),
+                        weekBar, n,
+                        TimeToString(EnteredWeek(), TIME_DATE)));
+     }
 
    //--- safety switch: never carry a position across a week boundary
    if(InpCloseBeforeNewWeek)
@@ -582,25 +664,24 @@ void OnTick()
 
    if(InpEntryMode == ENTRY_FIRST_TICK)
      {
-      //--- the first tick at or after the week's first D1 bar open
-      if(now >= weekStart && (long)(now - weekStart) <= ENTRY_WINDOW_SECONDS)
+      //--- the week's first daily bar is still forming: this is the boundary
+      if(weekBar == 0)
          TryEnter(weekStart, "first tick of week " + TimeToString(weekStart, TIME_DATE));
+      else
+         VLog(StringFormat("entry window closed for this week: weekBarIndex=%d, the first daily bar has already closed", weekBar));
      }
    else
      {
-      //--- entry at the close of the Monday daily bar
-      static datetime skippedWeek = 0;
-      int      idx     = D1IndexByTime(weekStart);
-      datetime barOpen = iTime(_Symbol, PERIOD_D1, 0);
-      if(idx == 1 && barOpen > 0 && (long)(now - barOpen) <= ENTRY_WINDOW_SECONDS)
+      //--- the week's first daily bar has closed: that is the Monday bar close
+      if(weekBar == 1)
         {
          MqlDateTime st;
          TimeToStruct(weekStart, st);
          if(st.day_of_week == 1)
             TryEnter(weekStart, "Monday bar close " + TimeToString(weekStart, TIME_DATE));
-         else if(skippedWeek != weekStart)
+         else if(g_skipLogged != weekStart)
            {
-            skippedWeek = weekStart;
+            g_skipLogged = weekStart;
             Log("week starting " + TimeToString(weekStart, TIME_DATE) +
                 " has no Monday daily bar on this feed, so the Monday-close entry is skipped for that week");
            }

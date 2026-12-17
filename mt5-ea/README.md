@@ -45,6 +45,7 @@ Files:
 | Close any position before a new week | true | Safety switch: a position still open from an earlier week is closed at the first tick of the new week. |
 | CSV log file name | EA_MondayLong_log.csv | Written under `MQL5/Files`. |
 | Print log to Experts tab | true | Mirrors the log lines to the Experts tab. Errors are printed either way. |
+| Verbose entry diagnostics | false | Logs every entry decision with the boundary time, tick time, their distance, the stops level, the pip size and the computed lot size. Leave it off for a normal run. |
 
 ## Where the log lands
 
@@ -111,10 +112,10 @@ actually charges.
   the ask of the first tick it sees, plus any slippage up to the slippage input.
   On a real feed those differ, and a 30 pip stop/target pair is sensitive to a
   fraction of a pip.
-- **Entry timing window.** The trigger is a moment, not a state: the entry is
-  attempted only within 5 minutes of the week's first D1 bar opening (or of the
-  Monday bar closing). A terminal started later in the week therefore does not
-  enter late, which is what a restart mid-week must not do.
+- **Boundary bar.** The entry is attempted while the week's first daily bar is
+  still forming, so a terminal attached on the first day of the week enters at
+  the first tick it sees that day rather than exactly at the boundary. A
+  terminal started later in the week does not enter at all.
 - **The 1.8 pip round trip is a simulation assumption.** The EA does not model a
   cost; it records the prices it actually got. Compare costs, not just pips.
 - **Week boundary.** The boundary is the open time of the week's first D1 bar as
@@ -136,3 +137,31 @@ actually charges.
   variable (`MondayLongEA_<symbol>_<magic>_entered_week`). It survives a terminal
   restart. If you want to force a fresh start, delete that global variable in the
   terminal (Tools > Global Variables), or change the magic number.
+
+## If no trades appear
+
+Turn on **Verbose entry diagnostics** and run the tester for a few months. Every
+tick that reaches the entry gate then prints a line starting with
+`MondayLongEA diag:`. A working run prints this once per week:
+
+```
+MondayLongEA diag: new week | weekStart=2024.01.01 00:00 tick=2024.01.01 00:00 weekBarIndex=0 d1Bars=400 enteredFlag=1970.01.01 00:00
+MondayLongEA diag: first tick of week 2024.01.01: entering | weekStart=2024.01.01 00:00 now=2024.01.01 00:00 distance=0s stopsLevel=0 pip=0.00010 lots=0.33 ask=1.10432 sl=1.10132 tp=1.10732
+MondayLongEA diag: first tick of week 2024.01.01: blocked, week 2024.01.01 is already marked as entered
+```
+
+The third line is normal: once the trade is on, every later tick of that week is
+refused by the persisted guard. A week that never prints `entering` prints one
+`blocked` line instead, and that line names the gate:
+
+| Line in the log | What it means |
+| --- | --- |
+| `waiting for D1 history` | CopyRates returned no daily bars. The tester has not built the D1 series yet; it clears itself once it has. |
+| `week start not resolved` | Daily bars exist but none belong to the current week yet. |
+| `entry window closed for this week: weekBarIndex=N` | The week's first daily bar has already closed, so the boundary passed without an entry. Normal on a restart mid-week. |
+| `blocked, a position is already open` | The previous trade is still running. |
+| `blocked, week ... is already marked as entered` | The persisted weekly guard is doing its job. |
+| `blocked, trading is disabled` | The init gate refused; the `ERROR:` line above it says why. |
+| `entry skipped: StopsLevel ...` | The broker's minimum stop distance is at or above the stop, so no trade is taken. |
+| `entry skipped, margin ...` | Free margin is below the required margin. |
+| `buy failed retcode N` | The order was rejected; N is the broker's return code. |
