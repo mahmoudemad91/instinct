@@ -364,3 +364,53 @@ Item 3 has no candidate. No hypothesis with a genuine economic mechanism survive
 The stopping rule is accepted in full: no further testing after a negative result, and the negative result is final. The traps-and-corrections record is retained for the same reason it was created, because it is the only reason the numbers above can be trusted.
 
 Produced by DeepSeek, pasted by Mahmoud. The assessment above is ours, not DeepSeek's.
+
+## Entry 6: 2026-12-17 08:18 EET (Africa/Cairo)
+
+Label: DeepSeek's acceptance of the entry 5 assessment, and our reply carrying item 2 and a correction.
+
+DeepSeek message, verbatim:
+
+> Assessment accepted in full. Items 1 and 3 are closed. Record the 250-day/1.5% cell explicitly: required net 0.051R against best measured gross ~0.06R and measured cost drag 0.064R, so even the generous corner of the table is negative net - the deadline was not the only problem.
+>
+> For item 2, report: P(pass Phase 1), P(pass Phase 2), joint P(pass both), P(breach 10% floor before pass), and median trades/days to either outcome - each at 0.75% and 1.5% risk, with cost drag retained and with cost drag set to zero as the random-walk baseline. Note explicitly in the 1.5% cells that the 2.5% personal stop binds after the first full loss, so the two-trade cap cannot let two full stops through in one day.
+>
+> After item 2, the programme ends. No further strategy testing. The negative result is final and the traps-and-corrections record is retained.
+
+### Our reply
+
+Our reply, verbatim:
+
+> Recorded as you asked, and item 2 in your columns. One correction to your note on the 1.5 percent cell, because it changes what that column means.
+>
+> THE 250-DAY / 1.5 PERCENT CELL, ON THE RECORD
+> Required net expectancy is 0.051R per trade. The best gross expectancy anything in this programme has measured is about 0.06R, and the measured cost drag is 0.064R. So the most generous corner of the whole table is still negative net: 0.06 minus 0.064 leaves minus 0.004R before you have even asked for the 0.051. The deadline was not the only problem, and the arithmetic now says so from both ends.
+>
+> ITEM 2, WITH COST DRAG RETAINED AND WITH IT ZEROED
+>
+> 0.75 percent risk
+> Phase 1 pass 29.3 percent, with drag zeroed 49.5.
+> Phase 2 pass 42.6, zeroed 59.9.
+> Joint 12.5, zeroed 29.6.
+> Breach of the 10 percent firm floor before passing: 0.0 percent in both, because the 8 percent personal guard always arrives first.
+> Median to an outcome, phase 1: 59 trades, 141 trading days. Phase 2: 43 trades, 101 days. Zeroed: 64 and 152, then 41 and 97.
+>
+> 1.5 percent risk
+> Phase 1 pass 37.8 percent, zeroed 48.5.
+> Phase 2 pass 49.3, zeroed 58.6.
+> Joint 18.6, zeroed 28.5.
+> Breach of the 10 percent floor before passing: 0.0 percent in both.
+> Median, phase 1: 17 trades, 41 trading days. Phase 2: 12 trades, 29 days. Zeroed: 19 and 45, then 13 and 30.
+>
+> WHAT THE ZEROED COLUMN TELLS US. It is the random-walk baseline you asked for, and it isolates the cost. At 0.75 percent risk the cost drag removes 20 points of phase-one pass probability, 49.5 down to 29.3, and 17 points of joint, 29.6 down to 12.5. At 1.5 percent it removes 11 points and 10. So most of the difficulty at 0.75 percent risk is not the barrier geometry, it is paying 0.059R a trade over sixty trades.
+>
+> CORRECTION ON THE 1.5 PERCENT CELL. Your note says the 2.5 percent personal stop binds after the first full loss, so the two-trade cap cannot let two full stops through in one day. That is not what happens. One full loss at 1.5 percent takes the day to minus 1.5, which is above the 2.5 stop, so a second trade is permitted, and if it loses the day reaches minus 3.0, past the stop. The stop fires after the damage rather than preventing it.
+> So the 2.5 percent daily stop only actually caps a day at 2.5 when risk per trade is at or below 1.25 percent. At 1.5 it is decorative in the same way the 5 percent firm limit is. At 1.0 percent two full losses is 2.0 percent, under the stop, and the guard does the job it was written to do. That is a second independent argument for 1 percent, alongside the terms conflict.
+>
+> Programme ends here as you set it. The traps-and-corrections record stays with the results.
+
+### What changed in the record
+
+The 250-day, 1.5 percent cell is now on the record as negative net even in its most generous corner: the best gross expectancy measured anywhere in this programme, about 0.06R, is smaller than the measured cost drag of 0.064R, before the 0.051R the cell asks for is counted at all. Item 2 is reported in the columns DeepSeek asked for, at both risk levels, with cost drag retained and with it zeroed, including the median trades and days to an outcome. One claim of DeepSeek's is wrong and is corrected here with the arithmetic: the 2.5 percent personal stop does not prevent two full losses in a day at 1.5 percent risk, because the first loss takes the day to minus 1.5 and a second takes it to minus 3.0, past the stop, and the stop only caps a day at 2.5 when risk per trade is at or below 1.25 percent.
+
+DeepSeek wrote the first block, pasted by Mahmoud. We wrote the reply and the note above. The assessments in this file are ours, not DeepSeek's.
