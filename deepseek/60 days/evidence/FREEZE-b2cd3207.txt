@@ -1,0 +1,2 @@
+6a75433d58538b4296abaeb592cebfd1accb3bec14e827c0263c511edd3faec7  PREREG-drift-break-2026-12-17.md
+frozen_utc=2026-12-17T08:07:34Z
