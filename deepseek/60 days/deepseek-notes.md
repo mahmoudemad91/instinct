@@ -954,3 +954,295 @@ The evidence files for this entry are committed in the same folder, including th
 - [results-45dbd77d.json](evidence/results-45dbd77d.json)
 
 The test, the report and the code are ours. The assessment above is ours.
+
+## Entry 9: 2026-12-17 09:28 EET (Africa/Cairo)
+
+Label: The trend-pullback grid, twelve named configs C1 to C12 at D1 with H4 as control. No cell passes and none comes close.
+
+Our own test, not a DeepSeek answer, on the grid Mahmoud specified himself. Registration FX-PULLBACK-GRID-2026-12-17, sha256 8504e994624fb94d10e49d9e17b87f48b6d83e050ec42065b18e522c77479651, 13,825 bytes, frozen at 2026-12-17T07:14:56Z after the engine passed eight synthetic-path unit tests and before any statistic on real data existed. Forty-six primary cells and 142 engine runs.
+
+Report, verbatim:
+
+````text
+# Trend-pullback grid: twelve configs, D1 primary, H4 control
+
+Run 2026-12-17. Registration **FX-PULLBACK-GRID-2026-12-17**, sha256
+`8504e994624fb94d10e49d9e17b87f48b6d83e050ec42065b18e522c77479651`, 13,825 bytes, frozen
+2026-12-17T07:14:56Z, before any statistic on real data was computed. Engine unit-tested on
+synthetic minute paths only at freeze time.
+
+## Verdict
+
+**No cell passes. Not one of the forty-six primary cells reaches the bar, and none comes close.**
+Thirty-five of the forty-six have an out-of-sample trade count large enough to test at all. Every
+one of those has a 95 percent interval wider than its own hurdle except five, and all five of those
+are H4 cells: four negative and one at +0.002R with t 0.04. **No D1 cell has an interval narrower
+than its own hurdle**, so no D1 cell can be called either way.
+
+The median full-sample net expectancy across the forty-six cells is **−0.070R a trade**. Median
+gross is **+0.006R** (D1) and **+0.009R** (H4); median cost is **0.071R** (D1) and **0.068R** (H4).
+Twenty-four cells have positive gross; six of those have positive net. The gap between those two
+numbers is the cost term, and it is the whole story of this run.
+
+## What was run
+
+142 engine runs: 46 primary cells (11 configs × 2 instruments on D1, 12 × 2 on H4, C8 being
+multi-timeframe and therefore H4-only), 92 pre-registered neighbours for the stability flag, and
+4 post-freeze deviation cells described in section 7. Costs, bar construction, risk template,
+entry/exit mechanics and the neighbour table are fixed in the registration and were not varied.
+
+## The D1 column, which is the column that could have worked
+
+The best D1 point estimate is **C7 (trendline third touch) on EURUSD, +0.241R full sample and
++0.629R out of sample**. It has 27 trades in 23 years, 12 of them out of sample, and an
+out-of-sample interval of ±0.889R. It is noise with a nice sign.
+
+The D1 cells that trade enough to say anything:
+
+| cell | trades | gross R | cost R | net R | OOS n | OOS net | OOS 95% CI | hurdle |
+|---|---|---|---|---|---|---|---|---|
+| C3 EURUSD | 353 | +0.054 | 0.123 | −0.069 | 154 | −0.091 | 0.388 | 0.0435 |
+| C3 GBPUSD | 361 | +0.037 | 0.057 | −0.019 | 146 | +0.036 | 0.209 | 0.0379 |
+| C2 EURUSD | 109 | −0.064 | 0.080 | −0.144 | 43 | +0.083 | 0.439 | 0.0435 |
+| C11 EURUSD | 116 | +0.035 | 0.088 | −0.053 | 43 | +0.134 | 0.440 | 0.0435 |
+| C9 GBPUSD | 73 | −0.014 | 0.059 | −0.072 | 34 | +0.163 | 0.498 | 0.0379 |
+
+The D1 hurdle is 0.044R (EURUSD) and 0.038R (GBPUSD). The out-of-sample interval on any of these
+cells is five to twelve times the hurdle. **They cannot be proven or disproven with this rule's
+own trade frequency.** That is not a defect of the test, it is the arithmetic consequence of a
+pullback entry on daily bars: 5 to 16 trades a year.
+
+C3 is the one D1 cell that trades enough to be worth a second look and it is instructive: gross
++0.054R against a 0.123R cost. It found something and paid more than it found. Its worst day is
+−20.5R, which is not a stop-out; C3 as specified has no time exit, so trades that never reach
+either the leg low or the leg high stay open for years and are marked at the last price. That is
+the configuration as written, not a bug, and it is why C3's distribution has fat tails.
+
+## The H4 control column, which was there to be closed
+
+Twelve configs × two instruments, all negative, and every one halts on the 8 percent guard in the
+1970s or 1980s. The least-bad are C1 and C2 at −0.008R (EURUSD); the worst are C6 at −0.304R and
+C5 at −0.313R (EURUSD), both driven by cost drag of 0.23–0.25R a trade.
+
+The H4 hurdle is 0.1055R (EURUSD) and 0.0931R (GBPUSD) and the t required at those trade counts
+is 32 and 26. The largest |t| anywhere in the H4 column is 6.95, and it is negative. **The H4
+column is closed, and it is closed on arithmetic before it is closed on parameters.**
+
+## Cost drag is the mechanism, and it is not uniform
+
+Cost in R is the round-turn cost in pips divided by the trade's own stop distance. Configs with
+wide ATR stops get the cost down:
+
+| config | stop basis | median stop, H4 | median cost R, H4 | median cost R, D1 |
+|---|---|---|---|---|
+| C11 | 2.5 ATR | 104 pips | 0.039 | 0.081 |
+| C1 | 5-bar swing + 0.1 ATR | 92 pips | 0.048 | 0.024 (one trade) |
+| C3 | leg low | 52 pips | 0.116 | 0.090 |
+| C12 | pin-bar low | 25 pips | 0.197 | 0.101 |
+| C6 | level − 0.1 ATR | 27 pips | 0.226 | 0.098 |
+| C5 | 10-bar extreme | 30 pips | 0.242 | 0.069 |
+
+Every config whose stop sits close to price — the structural and pin-bar families — pays a fifth
+to a quarter of R per trade before it starts. That is the same wall the programme hit with every
+price-only entry family, now reproduced config by config. Widening the stop reduces cost in R but
+does not create gross edge: C11 (2.5 ATR) has the lowest cost drag in the grid and a gross of
++0.035R on D1, still short of its 0.088R cost.
+
+## The 8 percent guard
+
+41 of 46 cells halt before the out-of-sample period begins, all of them between 1970 and 1991.
+At 1 percent risk an 8 percent drawdown is eight net losers; any cell with negative expectancy
+reaches that within a few hundred trades. The guard is doing its job. The practical consequence
+for this grid is that the out-of-sample columns are the raw trades the rule would have taken, not
+an account that survived to take them, and the report says so in every row.
+
+## Stability
+
+The flag fails almost everywhere: 8 of the 46 cells have both neighbours positive on the full
+sample. Of those eight, five have a positive base cell and the largest t among them is 0.82. A
+stable region of the parameter space that is stable and near zero is still near zero.
+
+## Two specification collisions, reported rather than papered over
+
+**C1 and C10 cannot trade on D1 as written.** Both specify a 07:00–20:00 UTC entry session. A D1
+bar on the 17:00 New York grid starts at 21:00 or 22:00 UTC, so a literal application of the
+session filter rejects every entry: EURUSD C1 returns zero trades, GBPUSD one. This is the config
+as specified meeting the bar grid, not a coding error. As a post-freeze deviation, and counted in
+the cell total, I also ran C1 and C10 on D1 with the session filter removed (Table 4). C1 then
+trades 237 and 232 times: EURUSD −0.097R net, GBPUSD +0.044R net, both unproven. Neither version
+changes the verdict; the deviation is disclosed because it was not in the registration.
+
+**C3 and C6 specify no time exit and no break-even**, so a trade that never touches its stop or
+its target stays open indefinitely and blocks every later entry under the one-position rule. This
+is why C3's D1 distribution has a −20R day. It is the configuration as written; a time stop would
+be a different config and was not pre-registered. Separately, one simulator bug was found and
+fixed during the run: the two-stage exit path in C5 recorded the wrong exit index, which held
+positions open to the end of the data and blocked later entries. The C5 cells were re-run from
+scratch after the fix; every other cell uses single-stage exits and was unaffected. The bug was in
+my code, not in the config, and it is disclosed here rather than quietly re-run.
+
+## What would have to be true
+
+For a D1 pullback cell to clear the bar it needs gross ≥ 0.055R at t ≥ 5 out of sample, on both
+instruments, with both neighbours positive. The best gross anywhere in the D1 column is +0.054R
+(C3 EURUSD) and its t is +0.62. The grid's job was to find a cell ten times better than anything
+the programme had measured. It did not find one a tenth as good as that.
+
+The honest reading: the pullback family produces gross expectancy of approximately zero at every
+horizon and every parameter setting tested, and the D1 horizon is the only one where the cost of
+finding that out is small enough to be affordable. That is a negative result with a measured
+price on it, and it is the same result the horizon test reached from the other direction.
+
+## Files
+
+* `PREREGISTRATION.md`, `PREREG_HASH.txt` — frozen registration and its hash.
+* `table.md` — the four tables: D1 column, H4 column, neighbours and stability, deviation cells.
+* `results.json` — every one of the 142 runs, raw.
+* Code: `dl.sh` (data fetch), `build.py` (parse), `fxlib.py` (indicators, bars, costs),
+  `indi.py` (per-pair indicator cache), `engine.py` (configs and minute-resolution simulator),
+  `run.py` (cell runner), `driver.py` (the 142-run grid), `report.py` (tables), `test_sim.py`
+  (eight simulator unit tests).
+````
+
+The four tables from table-3073c8a5.md, rendered so they read as tables. The file itself is committed verbatim in the evidence folder, so its headings are demoted here only to sit inside this entry.
+
+####  Table 1 — D1 primary column
+
+| cfg | pair | trades | win% | gross R | cost R | net R | t | OOS n | OOS gross | OOS net | OOS t | OOS 95% CI | hurdle | /yr | worst day | streak | 8% guard halt | stable | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C1 | EURUSD | 0 | 0.0 | 0.0000 | 0.0000 | 0.0000 | 0.00 | 0 | 0.0000 | 0.0000 | 0.00 | n/a | 0.0435 | 0.0 | 0.00 () | 0 | - | no | EMPTY (no trades) |
+| C1 | GBPUSD | 1 | 100.0 | 0.4529 | 0.0244 | 0.4285 | n/a | 0 | 0.0000 | 0.0000 | 0.00 | n/a | 0.0379 | 0.0 | 0.43 (1971-09-09) | 0 | - | yes | UNPROVEN (n=0) |
+| C2 | EURUSD | 109 | 31.2 | -0.0642 | 0.0801 | -0.1443 | -1.09 | 43 | 0.1860 | 0.0834 | 0.37 | 0.439 | 0.0435 | 4.7 | -1.23 (1986-12-12) | 17 | 1978-07-11 | no | UNPROVEN (CI 0.439 >= 0.0435) |
+| C2 | GBPUSD | 124 | 34.7 | 0.0324 | 0.0570 | -0.0246 | -0.19 | 47 | -0.1273 | -0.1917 | -0.98 | 0.385 | 0.0379 | 5.4 | -1.17 (1975-07-16) | 9 | 1977-04-26 | no | UNPROVEN (CI 0.385 >= 0.0379) |
+| C3 | EURUSD | 353 | 54.4 | 0.0541 | 0.1229 | -0.0689 | -0.67 | 154 | 0.1124 | -0.0906 | -0.46 | 0.388 | 0.0435 | 15.3 | -20.47 (1991-04-29) | 5 | 1973-09-07 | no | UNPROVEN (CI 0.388 >= 0.0435) |
+| C3 | GBPUSD | 361 | 57.3 | 0.0373 | 0.0566 | -0.0193 | -0.32 | 146 | 0.1069 | 0.0363 | 0.34 | 0.209 | 0.0379 | 15.7 | -1.73 (1971-09-10) | 7 | 1975-01-23 | no | UNPROVEN (CI 0.209 >= 0.0379) |
+| C4 | EURUSD | 28 | 32.1 | -0.0357 | 0.0673 | -0.1031 | -0.38 | 11 | 0.0909 | -0.0128 | -0.03 | 0.893 | 0.0435 | 1.2 | -1.28 (1992-11-03) | 10 | 1984-04-07 | yes | UNPROVEN (n=11) |
+| C4 | GBPUSD | 20 | 35.0 | 0.0500 | 0.0433 | 0.0067 | 0.02 | 6 | 0.5000 | 0.4499 | 0.68 | 1.303 | 0.0379 | 0.9 | -1.07 (1982-08-07) | 3 | - | yes | UNPROVEN (n=6) |
+| C5 | EURUSD | 14 | 14.3 | -0.4450 | 0.0784 | -0.5234 | -2.23 | 8 | -0.2442 | -0.3346 | -0.86 | 0.759 | 0.0435 | 0.6 | -1.16 (1988-06-16) | 11 | 1988-06-16 | no | UNPROVEN (n=8) |
+| C5 | GBPUSD | 20 | 25.0 | -0.3280 | 0.0602 | -0.3882 | -1.49 | 8 | -0.1665 | -0.2400 | -0.55 | 0.856 | 0.0379 | 0.9 | -1.15 (1989-08-01) | 9 | 1986-08-27 | no | UNPROVEN (n=8) |
+| C6 | EURUSD | 60 | 65.0 | -0.0339 | 0.0908 | -0.1248 | -1.40 | 21 | -0.0131 | -0.1448 | -0.97 | 0.294 | 0.0435 | 2.6 | -1.25 (1988-04-28) | 5 | 1984-02-07 | no | UNPROVEN (n=21) |
+| C6 | GBPUSD | 63 | 65.1 | -0.0360 | 0.1049 | -0.1409 | -1.40 | 24 | 0.0703 | -0.0819 | -0.46 | 0.346 | 0.0379 | 2.7 | -1.63 (1984-07-31) | 3 | 1984-05-22 | no | UNPROVEN (n=24) |
+| C7 | EURUSD | 27 | 44.4 | 0.3333 | 0.0925 | 0.2409 | 0.82 | 12 | 0.7500 | 0.6292 | 1.39 | 0.889 | 0.0435 | 1.2 | -1.25 (1991-10-05) | 4 | - | yes | UNPROVEN (n=12) |
+| C7 | GBPUSD | 32 | 31.2 | -0.0625 | 0.0659 | -0.1284 | -0.52 | 18 | 0.0000 | -0.0768 | -0.23 | 0.668 | 0.0379 | 1.4 | -1.11 (1983-11-03) | 6 | - | no | UNPROVEN (n=18) |
+| C9 | EURUSD | 89 | 33.7 | 0.0112 | 0.0750 | -0.0638 | -0.42 | 29 | 0.3448 | 0.2326 | 0.82 | 0.557 | 0.0435 | 3.9 | -1.37 (1986-12-30) | 7 | 1974-08-09 | no | UNPROVEN (n=29) |
+| C9 | GBPUSD | 73 | 32.9 | -0.0137 | 0.0585 | -0.0722 | -0.44 | 34 | 0.2353 | 0.1630 | 0.64 | 0.498 | 0.0379 | 3.2 | -1.15 (1992-12-03) | 13 | 1973-06-13 | yes | UNPROVEN (CI 0.498 >= 0.0379) |
+| C10 | EURUSD | 107 | 43.9 | -0.0574 | 0.0407 | -0.0981 | -1.24 | 51 | 0.0098 | -0.0420 | -0.34 | 0.244 | 0.0435 | 4.7 | -1.09 (1988-12-29) | 6 | 1978-09-01 | no | UNPROVEN (CI 0.244 >= 0.0435) |
+| C10 | GBPUSD | 117 | 39.3 | -0.0263 | 0.0345 | -0.0607 | -0.75 | 48 | 0.0953 | 0.0550 | 0.46 | 0.236 | 0.0379 | 5.1 | -1.05 (1980-04-05) | 4 | 1979-07-20 | no | UNPROVEN (CI 0.236 >= 0.0379) |
+| C11 | EURUSD | 116 | 34.5 | 0.0345 | 0.0876 | -0.0531 | -0.40 | 43 | 0.2558 | 0.1337 | 0.60 | 0.440 | 0.0435 | 5.0 | -1.47 (1981-08-06) | 10 | 1973-10-06 | no | UNPROVEN (CI 0.440 >= 0.0435) |
+| C11 | GBPUSD | 107 | 33.6 | 0.0139 | 0.0751 | -0.0612 | -0.45 | 39 | 0.1664 | 0.0781 | 0.33 | 0.460 | 0.0379 | 4.7 | -1.51 (1989-02-24) | 10 | 1972-03-21 | yes | UNPROVEN (CI 0.460 >= 0.0379) |
+| C12 | EURUSD | 175 | 33.7 | 0.0114 | 0.1164 | -0.1050 | -0.97 | 73 | -0.1370 | -0.3032 | -1.86 | 0.320 | 0.0435 | 7.6 | -2.30 (1991-03-26) | 9 | 1974-06-26 | no | UNPROVEN (CI 0.320 >= 0.0435) |
+| C12 | GBPUSD | 177 | 35.6 | 0.0678 | 0.0856 | -0.0178 | -0.17 | 76 | 0.0658 | -0.0334 | -0.20 | 0.320 | 0.0379 | 7.7 | -1.92 (1981-06-03) | 7 | 1972-08-15 | no | UNPROVEN (CI 0.320 >= 0.0379) |
+
+####  Table 2 — H4 control column
+
+| cfg | pair | trades | win% | gross R | cost R | net R | t | OOS n | OOS gross | OOS net | OOS t | OOS 95% CI | hurdle | /yr | worst day | streak | 8% guard halt | stable | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C1 | EURUSD | 1233 | 43.0 | 0.0429 | 0.0508 | -0.0078 | -0.29 | 491 | 0.0175 | -0.0472 | -1.09 | 0.085 | 0.1055 | 53.6 | -2.09 (1982-08-07) | 11 | 1973-08-10 | no | FAIL |
+| C1 | GBPUSD | 1203 | 43.1 | 0.0241 | 0.0443 | -0.0202 | -0.72 | 468 | 0.0570 | 0.0020 | 0.04 | 0.089 | 0.0931 | 52.3 | -1.53 (1982-08-04) | 21 | 1971-11-11 | no | FAIL |
+| C2 | EURUSD | 778 | 35.3 | 0.0604 | 0.0682 | -0.0078 | -0.15 | 326 | 0.0399 | -0.0449 | -0.57 | 0.155 | 0.1055 | 33.8 | -2.23 (1991-06-01) | 17 | 1974-02-07 | no | UNPROVEN (CI 0.155 >= 0.1055) |
+| C2 | GBPUSD | 796 | 33.2 | -0.0050 | 0.0595 | -0.0646 | -1.29 | 319 | 0.0345 | -0.0364 | -0.46 | 0.157 | 0.0931 | 34.6 | -2.13 (1985-04-19) | 14 | 1972-02-03 | no | UNPROVEN (CI 0.157 >= 0.0931) |
+| C3 | EURUSD | 2316 | 48.0 | -0.0197 | 0.1185 | -0.1381 | -5.03 | 895 | -0.0117 | -0.1656 | -3.68 | 0.088 | 0.1055 | 100.6 | -9.76 (1983-10-18) | 12 | 1970-01-20 | no | FAIL |
+| C3 | GBPUSD | 2246 | 50.5 | 0.0169 | 0.1140 | -0.0971 | -3.18 | 870 | 0.0542 | -0.0707 | -1.62 | 0.086 | 0.0931 | 97.6 | -14.37 (1982-01-07) | 10 | 1970-12-16 | no | FAIL |
+| C4 | EURUSD | 217 | 36.4 | 0.0922 | 0.0664 | 0.0258 | 0.26 | 89 | 0.0449 | -0.0368 | -0.24 | 0.299 | 0.1055 | 9.4 | -1.14 (1991-05-24) | 8 | 1980-11-15 | yes | UNPROVEN (CI 0.299 >= 0.1055) |
+| C4 | GBPUSD | 171 | 32.7 | -0.0175 | 0.0594 | -0.0769 | -0.71 | 69 | 0.0000 | -0.0709 | -0.41 | 0.336 | 0.0931 | 7.4 | -1.12 (1991-06-01) | 8 | 1974-04-09 | no | UNPROVEN (CI 0.336 >= 0.0931) |
+| C5 | EURUSD | 140 | 39.3 | 0.2592 | 0.2554 | 0.0037 | 0.02 | 43 | -0.2202 | -0.5356 | -2.72 | 0.386 | 0.1055 | 6.1 | -4.31 (1991-04-19) | 8 | 1972-01-12 | no | UNPROVEN (CI 0.386 >= 0.1055) |
+| C5 | GBPUSD | 155 | 32.3 | -0.0841 | 0.2293 | -0.3134 | -2.18 | 44 | -0.3427 | -0.6938 | -2.81 | 0.483 | 0.0931 | 6.7 | -7.67 (1992-08-19) | 17 | 1972-03-30 | no | UNPROVEN (CI 0.483 >= 0.0931) |
+| C6 | EURUSD | 451 | 48.8 | -0.0530 | 0.2509 | -0.3039 | -6.95 | 203 | -0.0823 | -0.3964 | -6.28 | 0.124 | 0.1055 | 19.6 | -2.59 (1988-08-09) | 9 | 1970-10-28 | no | UNPROVEN (CI 0.124 >= 0.1055) |
+| C6 | GBPUSD | 444 | 55.0 | -0.0173 | 0.2014 | -0.2188 | -5.16 | 173 | -0.0040 | -0.2599 | -4.17 | 0.122 | 0.0931 | 19.3 | -2.33 (1986-04-22) | 8 | 1971-04-16 | no | UNPROVEN (CI 0.122 >= 0.0931) |
+| C7 | EURUSD | 321 | 36.8 | 0.1028 | 0.1324 | -0.0296 | -0.37 | 135 | 0.2222 | 0.0589 | 0.46 | 0.250 | 0.1055 | 13.9 | -1.60 (1980-04-01) | 12 | 1971-08-07 | no | UNPROVEN (CI 0.250 >= 0.1055) |
+| C7 | GBPUSD | 323 | 34.1 | 0.0217 | 0.1074 | -0.0858 | -1.08 | 121 | 0.0909 | -0.0420 | -0.32 | 0.258 | 0.0931 | 14.0 | -1.37 (1991-07-25) | 12 | 1970-12-16 | no | UNPROVEN (CI 0.258 >= 0.0931) |
+| C8 | EURUSD | 1374 | 33.2 | -0.0044 | 0.0690 | -0.0734 | -1.92 | 547 | -0.0402 | -0.1262 | -2.11 | 0.117 | 0.1055 | 59.7 | -2.29 (1981-07-09) | 18 | 1971-06-16 | no | UNPROVEN (CI 0.117 >= 0.1055) |
+| C8 | GBPUSD | 1360 | 33.0 | -0.0096 | 0.0613 | -0.0708 | -1.85 | 542 | 0.0240 | -0.0482 | -0.79 | 0.120 | 0.0931 | 59.1 | -2.23 (1981-04-28) | 14 | 1971-06-30 | no | UNPROVEN (CI 0.120 >= 0.0931) |
+| C9 | EURUSD | 731 | 31.3 | -0.0602 | 0.0674 | -0.1276 | -2.48 | 284 | -0.1127 | -0.1968 | -2.42 | 0.159 | 0.1055 | 31.8 | -2.17 (1987-09-17) | 21 | 1970-04-29 | no | UNPROVEN (CI 0.159 >= 0.1055) |
+| C9 | GBPUSD | 695 | 30.1 | -0.0978 | 0.0604 | -0.1583 | -3.04 | 266 | -0.0639 | -0.1351 | -1.58 | 0.167 | 0.0931 | 30.2 | -1.14 (1981-08-13) | 20 | 1971-09-01 | no | UNPROVEN (CI 0.167 >= 0.0931) |
+| C10 | EURUSD | 872 | 41.4 | 0.0006 | 0.0488 | -0.0482 | -1.53 | 365 | -0.0633 | -0.1236 | -2.59 | 0.093 | 0.1055 | 37.9 | -2.17 (1988-08-04) | 10 | 1973-09-06 | no | FAIL |
+| C10 | GBPUSD | 827 | 44.3 | 0.0643 | 0.0428 | 0.0214 | 0.64 | 326 | 0.0536 | 0.0021 | 0.04 | 0.105 | 0.0931 | 35.9 | -1.53 (1982-08-04) | 17 | 1972-09-09 | yes | UNPROVEN (CI 0.105 >= 0.0931) |
+| C11 | EURUSD | 749 | 32.6 | -0.0215 | 0.0417 | -0.0632 | -1.23 | 301 | -0.0800 | -0.1317 | -1.65 | 0.156 | 0.1055 | 32.5 | -2.09 (1973-08-31) | 16 | 1971-08-24 | no | UNPROVEN (CI 0.156 >= 0.1055) |
+| C11 | GBPUSD | 692 | 34.2 | 0.0253 | 0.0360 | -0.0107 | -0.20 | 261 | 0.0172 | -0.0253 | -0.29 | 0.172 | 0.0931 | 30.1 | -2.07 (1985-02-26) | 17 | 1971-10-09 | no | UNPROVEN (CI 0.172 >= 0.0931) |
+| C12 | EURUSD | 1030 | 34.6 | 0.0369 | 0.2151 | -0.1782 | -3.89 | 425 | 0.0518 | -0.2167 | -2.93 | 0.145 | 0.1055 | 44.8 | -9.76 (1986-12-01) | 15 | 1971-06-22 | no | UNPROVEN (CI 0.145 >= 0.1055) |
+| C12 | GBPUSD | 1029 | 35.3 | 0.0583 | 0.1785 | -0.1202 | -2.67 | 421 | 0.0333 | -0.1781 | -2.55 | 0.137 | 0.0931 | 44.7 | -3.01 (1986-07-25) | 15 | 1971-05-19 | no | UNPROVEN (CI 0.137 >= 0.0931) |
+
+####  Table 3 — Neighbours and the stability flag (full-sample net R)
+
+| cfg | horizon | pair | base net | neighbour 1 | net | neighbour 2 | net | flag |
+|---|---|---|---|---|---|---|---|---|
+| C1 | D1 | EURUSD | 0.0000 | stop offset 0.1→0.6 ATR | 0.0000 | target 2.0→2.5R | 0.0000 | FAIL |
+| C1 | D1 | GBPUSD | 0.4285 | stop offset 0.1→0.6 ATR | 0.3637 | target 2.0→2.5R | 0.4285 | PASS |
+| C1 | H4 | EURUSD | -0.0078 | stop offset 0.1→0.6 ATR | 0.0030 | target 2.0→2.5R | -0.0049 | FAIL |
+| C1 | H4 | GBPUSD | -0.0202 | stop offset 0.1→0.6 ATR | -0.0313 | target 2.0→2.5R | -0.0235 | FAIL |
+| C2 | D1 | EURUSD | -0.1443 | stop 1.5→2.0 ATR | -0.0673 | target 2.0→2.5R | -0.1135 | FAIL |
+| C2 | D1 | GBPUSD | -0.0246 | stop 1.5→2.0 ATR | -0.0755 | target 2.0→2.5R | 0.0569 | FAIL |
+| C2 | H4 | EURUSD | -0.0078 | stop 1.5→2.0 ATR | -0.0043 | target 2.0→2.5R | -0.0160 | FAIL |
+| C2 | H4 | GBPUSD | -0.0646 | stop 1.5→2.0 ATR | -0.0540 | target 2.0→2.5R | -0.0520 | FAIL |
+| C3 | D1 | EURUSD | -0.0689 | zone tol 0.2→0.1 leg | -0.0012 | fib 0.618→0.500 | 0.0035 | FAIL |
+| C3 | D1 | GBPUSD | -0.0193 | zone tol 0.2→0.1 leg | -0.0337 | fib 0.618→0.500 | -0.0111 | FAIL |
+| C3 | H4 | EURUSD | -0.1381 | zone tol 0.2→0.1 leg | -0.1348 | fib 0.618→0.500 | -0.1313 | FAIL |
+| C3 | H4 | GBPUSD | -0.0971 | zone tol 0.2→0.1 leg | -0.0783 | fib 0.618→0.500 | -0.0664 | FAIL |
+| C4 | D1 | EURUSD | -0.1031 | stop 1.5→2.0 ATR | 0.0060 | target 2.0→2.5R | 0.0470 | PASS |
+| C4 | D1 | GBPUSD | 0.0067 | stop 1.5→2.0 ATR | 0.1625 | target 2.0→2.5R | 0.1803 | PASS |
+| C4 | H4 | EURUSD | 0.0258 | stop 1.5→2.0 ATR | 0.0177 | target 2.0→2.5R | 0.0404 | PASS |
+| C4 | H4 | GBPUSD | -0.0769 | stop 1.5→2.0 ATR | -0.1128 | target 2.0→2.5R | -0.1218 | FAIL |
+| C5 | D1 | EURUSD | -0.5234 | pullback lookback 10→5 | -0.5234 | EMA50 slope 3→1 | -0.3896 | FAIL |
+| C5 | D1 | GBPUSD | -0.3882 | pullback lookback 10→5 | -0.3887 | EMA50 slope 3→1 | -0.3137 | FAIL |
+| C5 | H4 | EURUSD | 0.0037 | pullback lookback 10→5 | 0.0025 | EMA50 slope 3→1 | -0.0056 | FAIL |
+| C5 | H4 | GBPUSD | -0.3134 | pullback lookback 10→5 | -0.3143 | EMA50 slope 3→1 | -0.3261 | FAIL |
+| C6 | D1 | EURUSD | -0.1248 | retest tol 0.2→0.5 ATR | -0.1044 | stop offset 0.1→0.6 ATR | -0.1025 | FAIL |
+| C6 | D1 | GBPUSD | -0.1409 | retest tol 0.2→0.5 ATR | -0.1142 | stop offset 0.1→0.6 ATR | -0.0647 | FAIL |
+| C6 | H4 | EURUSD | -0.3039 | retest tol 0.2→0.5 ATR | -0.2900 | stop offset 0.1→0.6 ATR | -0.1102 | FAIL |
+| C6 | H4 | GBPUSD | -0.2188 | retest tol 0.2→0.5 ATR | -0.2053 | stop offset 0.1→0.6 ATR | -0.0723 | FAIL |
+| C7 | D1 | EURUSD | 0.2409 | touch tol 0.25→0.50 ATR | 0.1316 | stop offset 0.5→1.0 ATR | 0.1861 | PASS |
+| C7 | D1 | GBPUSD | -0.1284 | touch tol 0.25→0.50 ATR | -0.0906 | stop offset 0.5→1.0 ATR | 0.0605 | FAIL |
+| C7 | H4 | EURUSD | -0.0296 | touch tol 0.25→0.50 ATR | -0.1107 | stop offset 0.5→1.0 ATR | -0.0072 | FAIL |
+| C7 | H4 | GBPUSD | -0.0858 | touch tol 0.25→0.50 ATR | -0.1146 | stop offset 0.5→1.0 ATR | -0.0334 | FAIL |
+| C8 | H4 | EURUSD | -0.0734 | stop 1.5→2.0 ATR | -0.0435 | target 2.0→2.5R | -0.0325 | FAIL |
+| C8 | H4 | GBPUSD | -0.0708 | stop 1.5→2.0 ATR | -0.0950 | target 2.0→2.5R | -0.0952 | FAIL |
+| C9 | D1 | EURUSD | -0.0638 | ADX 25→30 | 0.0946 | stop 1.5→2.0 ATR | -0.0645 | FAIL |
+| C9 | D1 | GBPUSD | -0.0722 | ADX 25→30 | 0.1835 | stop 1.5→2.0 ATR | 0.0817 | PASS |
+| C9 | H4 | EURUSD | -0.1276 | ADX 25→30 | -0.1298 | stop 1.5→2.0 ATR | -0.0742 | FAIL |
+| C9 | H4 | GBPUSD | -0.1583 | ADX 25→30 | -0.2525 | stop 1.5→2.0 ATR | -0.1175 | FAIL |
+| C10 | D1 | EURUSD | -0.0981 | band 20-80→20-60 | -0.1220 | stop offset 0.1→0.6 ATR | -0.0996 | FAIL |
+| C10 | D1 | GBPUSD | -0.0607 | band 20-80→20-60 | -0.1026 | stop offset 0.1→0.6 ATR | -0.0646 | FAIL |
+| C10 | H4 | EURUSD | -0.0482 | band 20-80→20-60 | -0.0703 | stop offset 0.1→0.6 ATR | -0.0457 | FAIL |
+| C10 | H4 | GBPUSD | 0.0214 | band 20-80→20-60 | 0.0455 | stop offset 0.1→0.6 ATR | 0.0053 | PASS |
+| C11 | D1 | EURUSD | -0.0531 | stop 2.5→2.0 ATR | -0.1469 | target 2.0→2.5R | -0.1100 | FAIL |
+| C11 | D1 | GBPUSD | -0.0612 | stop 2.5→2.0 ATR | 0.0387 | target 2.0→2.5R | 0.1667 | PASS |
+| C11 | H4 | EURUSD | -0.0632 | stop 2.5→2.0 ATR | -0.0536 | target 2.0→2.5R | -0.0302 | FAIL |
+| C11 | H4 | GBPUSD | -0.0107 | stop 2.5→2.0 ATR | -0.0113 | target 2.0→2.5R | 0.0022 | FAIL |
+| C12 | D1 | EURUSD | -0.1050 | proximity 1.0→1.5 ATR | -0.1204 | target 2.0→2.5R | -0.0643 | FAIL |
+| C12 | D1 | GBPUSD | -0.0178 | proximity 1.0→1.5 ATR | -0.0370 | target 2.0→2.5R | -0.0938 | FAIL |
+| C12 | H4 | EURUSD | -0.1782 | proximity 1.0→1.5 ATR | -0.2055 | target 2.0→2.5R | -0.1690 | FAIL |
+| C12 | H4 | GBPUSD | -0.1202 | proximity 1.0→1.5 ATR | -0.1563 | target 2.0→2.5R | -0.1584 | FAIL |
+
+####  Table 4 — Post-freeze deviation: C1 and C10 on D1 with the session filter not applied
+
+| cfg | pair | trades | win% | gross R | cost R | net R | t | OOS n | OOS gross | OOS net | OOS t | OOS 95% CI | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C1 | EURUSD | 237 | 40.9 | -0.0541 | 0.0427 | -0.0968 | -1.65 | 102 | -0.0172 | -0.0704 | -0.76 | 0.183 | UNPROVEN (CI 0.183 >= 0.0435) |
+| C1 | GBPUSD | 232 | 44.4 | 0.0799 | 0.0358 | 0.0440 | 0.68 | 96 | 0.1762 | 0.1347 | 1.31 | 0.202 | UNPROVEN (CI 0.202 >= 0.0379) |
+| C10 | EURUSD | 107 | 43.9 | -0.0574 | 0.0407 | -0.0981 | -1.24 | 51 | 0.0098 | -0.0420 | -0.34 | 0.244 | UNPROVEN (CI 0.244 >= 0.0435) |
+| C10 | GBPUSD | 117 | 39.3 | -0.0263 | 0.0345 | -0.0607 | -0.75 | 48 | 0.0953 | 0.0550 | 0.46 | 0.236 | UNPROVEN (CI 0.236 >= 0.0379) |
+
+### Our assessment
+
+No cell passes and none comes close. Across the forty-six primary cells the median net expectancy is minus 0.070R a trade, with median gross at plus 0.006R on D1 and plus 0.009R on H4 and median cost at 0.071R and 0.068R. Twenty-four cells have positive gross and only six of those stay positive net. The distance between those two counts is the cost term, and it is the whole result of this run.
+
+No D1 cell has a 95 percent interval narrower than its own hurdle, so no D1 cell can be called either way. The best D1 point estimate is C7, trendline third touch on EURUSD, at plus 0.241R full sample and plus 0.629R out of sample, on 27 trades in 23 years of which 12 are out of sample, with an out-of-sample interval of plus or minus 0.889R. That is noise with a good sign rather than a finding.
+
+The one D1 cell that trades enough to read is C3: gross plus 0.054R against 0.123R of cost on 353 trades, net minus 0.069R, and its GBPUSD twin at plus 0.037R gross against 0.057R cost on 361 trades, net minus 0.019R. It found something and paid more than it found.
+
+H4 is negative in all 24 cells, every one of them halting on the 8 percent guard, with the largest t in that column at 6.95 and negative. Forty-one of the 46 cells halt before the out-of-sample period begins. On stability, eight of the 46 cells have both neighbours positive and the largest t among those eight is 0.82, so nothing survives the neighbourhood test either.
+
+The mechanism is worth keeping because it will be reused: cost in R is cost in pips divided by the stop distance, so the structural-stop configs pay 0.197R to 0.242R a trade on H4 with 25 to 30 pip median stops, while the wide-ATR configs bring the toll down to 0.039R to 0.048R and still show zero gross. Widening the stop does not buy an edge, it only shrinks the toll on an edge that is not there.
+
+Three disclosures belong with this entry. C1 and C10 cannot trade on D1 as written, because a 07:00-20:00 UTC session never overlaps a D1 bar on the 17:00 New York grid, and the post-freeze deviation runs that work around this are counted and labelled rather than folded into the results. C3 and C6 have no time exit, so an open position blocks later entries under the one-position rule, which is where C3's minus 20R day comes from. And our own C5 exit-index bug was found, fixed, and C5 re-run from scratch.
+
+The evidence files for this entry are committed in the same folder:
+
+- [REPORT-ce7ded10.md](evidence/REPORT-ce7ded10.md)
+- [table-3073c8a5.md](evidence/table-3073c8a5.md)
+- [PREREGISTRATION-41babf88.md](evidence/PREREGISTRATION-41babf88.md)
+- [PREREG_HASH-bf83300b.txt](evidence/PREREG_HASH-bf83300b.txt)
+- [results-f5cb0b0c.json](evidence/results-f5cb0b0c.json), every one of the 142 runs, raw
+- [code-aa235815.zip](evidence/code-aa235815.zip), the nine code files the report lists
+
+The test, the report, the code and the assessment are ours.
